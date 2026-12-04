@@ -126,15 +126,15 @@ Every factual claim on the built site, and where it came from. Positioning state
 | Worktree per repo per card, runner pushes branch, portal opens PR | ABP |
 | agentbox MCP server with kb tools; kb_note refuses tokens and env values | ABP |
 | Knowledge base pages cite repo@commit:path; check script finds stale pages without tokens | ABP |
-| Account pool moves sessions at usage limits | ABP |
-| Five Shuttle Health agents and a PHI check before code review | SHA |
+| At a usage limit a session pauses, waits for the reset and resumes on its own, and the card says when | ABP ("When every account is limited, the session waits for the earliest reset and continues on its own, the card says when") |
+| Five Shuttle Health agents named BA, Analyst, Developer, Code Review and QA (current portal names), and a PHI check before Code Review that sends changes back to the Developer | SHA ("In the portal the Refiner, Builder, Reviewer and Validator are now named BA, Developer, Code Review and QA") |
 | Chrome extension creates a card, session or idea from any page | AC |
 | Ports bind to 127.0.0.1, Tailscale only, socket proxy, agent socket for GitHub | ABP |
 | Env files encrypted with AES-256-GCM | ABP |
 | Eight sample cards as an evaluation set | SHA |
 | E2E scripts with a fake agent spend no tokens | ABP |
-| No AI footer on commits and PRs; every card stops in Review | ABP, SHA |
-| About 6,100 tokens of fixed text per card across three sessions (characters divided by 4) | SHA, cost table (original three-agent design) |
+| Every card stops in Review for a person | SHA |
+| About 6,100 tokens of fixed text per card across three sessions (characters divided by 4), stated on the site as the original three-agent design | SHA, cost table (original three-agent design) |
 | The larger fixed cost is the repo rule files each session imports | SHA ("The largest fixed cost is not in these files. Each repo's CLAUDE.md imports...") |
 | PHI check on a small model with about 530 tokens of fixed context; code review runs the full check on Opus | SHA |
 | Separate Shuttle Health agents because agents are global | SHA |
@@ -156,7 +156,7 @@ Every factual claim on the built site, and where it came from. Positioning state
 | TypeScript, Node.js, Angular, PostgreSQL | T |
 | AWS at Shuttle Health | SW |
 | AI projects since the LLM wave | T |
-| Shuttle Watch desktop app (ECS health, CloudWatch logs, Sentry, alarms, deploys) | SW |
+| Shuttle Watch desktop app (ECS health, CloudWatch logs, Sentry, alarms, deploys), listed under the Shuttle Health entry, not under AI work | SW |
 | Learning Upgrade, link and description | OS, link returns 200 (CHK) |
 | Gilgit-Baltistan tourism system, link | OS, link returns 200 (CHK) |
 | ZipClass, GSE Lingo, Shifa Pharmacy descriptions | OS. ZipClass and GSE Lingo domains no longer resolve (CHK), so they are listed without links |

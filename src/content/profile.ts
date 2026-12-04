@@ -12,7 +12,7 @@ export const profile: Profile = {
   github: 'https://github.com/mianmuneebajaz',
   siteUrl: 'https://mianmuneebajaz.com/',
   description:
-    'Muneeb Ajaz is a forward deployed AI engineer. He builds agents, agent harnesses, MCP tool servers and evals for real business workflows: email triage, healthcare order rules and patient follow up calls.',
+    'Muneeb Ajaz is a forward deployed AI engineer. He builds agents, agent harnesses, MCP tool servers and evals for real business workflows such as product email replies and patient follow up calls.',
   knowsAbout: [
     'AI agents',
     'Agent harnesses',
@@ -50,7 +50,7 @@ export const contributions: Contribution[] = [
     title: 'Build the harness around the model',
     body:
       'Agents need tools, permissions, sandboxes and a place to stop and ask. I build the containers, MCP tool servers, review steps and board that let agents keep working after the browser closes.',
-    evidence: { label: 'Anyway, the portal this site was built in', href: '#case-harness' },
+    evidence: { label: 'The Anyway portal, where this site was built', href: '#case-harness' },
   },
   {
     title: 'Own it in production',

@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
     constraints: [
       'The people who know what makes an order urgent are support staff, not engineers. They need to change the rules without a deploy.',
       'Healthcare data: patient information has to stay inside the platform\'s PHI and logging rules.',
-      'A card has to tell an agent what to do, not only that something is wrong.',
+      'A card has to tell a support agent what to do, not only that something is wrong.',
     ],
     built: [
       'A rule engine where support staff define rules over order data.',
@@ -85,7 +85,7 @@ export const caseStudies: CaseStudy[] = [
       'A view where support agents work the cards and act on each order.',
     ],
     architecture: {
-      caption: 'Rule engine flow. Staff own the rules, the engine applies them, agents act on the result.',
+      caption: 'Rule engine flow. Staff own the rules, the engine applies them, support agents act on the result.',
       rows: [
         ['staff', 'rules'],
         ['orders', 'engine', 'cards'],
@@ -108,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     quality: [
-      'People stay in charge of the logic. Staff define the rules and agents make the final call on each order.',
+      'People stay in charge of the logic. Staff define the rules and support agents make the final call on each order.',
       'The colour on a card comes from a rule a person wrote, so anyone can trace why a card looks the way it does.',
       'Work happens inside the Shuttle Health platform and its PHI rules.',
     ],
@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
       'Support agents work from cards that show which orders need action, and support staff change the rules behind those cards themselves.',
     decisions: [
       'Rules are data that staff edit, not code that engineers deploy. That moves the feedback loop to the people closest to the work.',
-      'Colour is the interface. An agent scanning a queue sees priority before reading a word.',
+      'Colour is the interface. A support agent scanning a queue sees priority before reading a word.',
     ],
     stack: ['Shuttle Health platform', 'Laravel API', 'PostgreSQL', 'Web frontend'],
     repoNote: 'Private Shuttle Health repository. Described here, not linked.',
@@ -132,7 +132,7 @@ export const caseStudies: CaseStudy[] = [
       'Some orders need information from the patient before they can move. Someone has to call, collect it, and agree on when the rest will arrive, and each use case needs different questions.',
     constraints: [
       'The caller talks to patients, so it handles personal health information and must stay inside the PHI rules.',
-      'Each use case asks different questions, so the call cannot be one fixed script.',
+      'Each use case asks different questions, so the questions are set per use case rather than fixed for every call.',
       'A call only helps if it ends with something concrete: the data, or a date the patient agreed to.',
     ],
     built: [
@@ -179,7 +179,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'case-harness',
     index: '04',
-    title: 'Anyway: an always-on agent harness',
+    title: 'The Anyway portal: an always-on agent harness',
     context: 'Agent infrastructure',
     summary:
       'A portal for an always-on box that runs Claude Code and Codex sessions in per-project containers, with a card board, MCP tools, knowledge bases and skills. This site was built by agents running on it.',
@@ -189,7 +189,7 @@ export const caseStudies: CaseStudy[] = [
       'Agents must not see SSH keys or the Docker socket.',
       'Sessions have to survive a closed browser and a container restart.',
       'Work goes through review before it merges, the same as a teammate\'s.',
-      'Subscription accounts hit usage limits mid task.',
+      'Sessions can hit a usage limit mid task.',
     ],
     built: [
       'One long-lived Docker container per project, with repos cloned under /work and no host mounts.',
@@ -197,12 +197,12 @@ export const caseStudies: CaseStudy[] = [
       'A board: a card gets a fresh git worktree per repo, the agent works, the runner pushes the branch and the portal opens the pull request.',
       'An agentbox MCP server with knowledge base, board, schedule and notification tools. kb_note refuses text that looks like a token or contains a project env value.',
       'Knowledge bases as markdown in git. Pages cite code as repo@commit:path, and a script finds stale pages from those citations without spending tokens.',
-      'A Claude account pool that moves a session to the next account at a usage limit and resumes it.',
-      'For Shuttle Health, five agents on one board (business analyst, analyst, developer, code review and QA) plus a PHI check that scans added lines before code review.',
+      'At a usage limit a session pauses, waits for the limit to reset and resumes on its own, and the card says when.',
+      'For Shuttle Health, five agents on one board (BA, Analyst, Developer, Code Review and QA) plus a PHI check that scans added lines before code review.',
       'A Chrome extension that turns any page into a backlog card, a session or an idea.',
     ],
     architecture: {
-      caption: 'Anyway. The browser talks only to the portal. Agents run in project containers and reach the portal through MCP tools.',
+      caption: 'The Anyway portal. The browser talks only to the portal. Agents run in project containers and reach the portal through MCP tools.',
       rows: [
         ['browser', 'portal', 'db'],
         ['board', 'runner', 'mcp'],
@@ -216,7 +216,7 @@ export const caseStudies: CaseStudy[] = [
         { id: 'runner', label: 'Runner', note: 'Agent SDK', kind: 'model' },
         { id: 'mcp', label: 'agentbox MCP', note: 'kb, board, schedules', kind: 'tool' },
         { id: 'container', label: 'Project container', note: 'worktree per card', kind: 'store' },
-        { id: 'review', label: 'Review and QA', note: 'PHI check first', kind: 'guard' },
+        { id: 'review', label: 'Code Review and QA', note: 'PHI check first', kind: 'guard' },
         { id: 'pr', label: 'Pull request', kind: 'output' },
       ],
       edges: [
@@ -233,9 +233,9 @@ export const caseStudies: CaseStudy[] = [
       'Isolation: every published port binds to 127.0.0.1, Tailscale is the only way in, only the API talks to Docker through a socket proxy, and containers reach GitHub through an agent socket without seeing the key.',
       'Env files are encrypted with AES-256-GCM.',
       'An evaluation set of eight sample cards, each with what a good run looks like, for the Shuttle Health agents.',
-      'A PHI check agent that approves a change to code review or sends it back to the builder.',
+      'A PHI check agent that approves a change to Code Review or sends it back to the Developer.',
       'End to end scripts that run a fake agent through usage limits and schedules without spending tokens.',
-      'Agent commits and pull requests carry no AI footer, and every card stops in Review for a person.',
+      'Every card stops in Review for a person before anything merges.',
     ],
     outcome:
       'Agents run cards from backlog to pull request while the browser is closed, and every card stops for a person before merge.',
@@ -243,8 +243,8 @@ export const caseStudies: CaseStudy[] = [
       'One container per project, not per session, so repos and caches persist and a session can resume after a restart.',
       'Separate Shuttle Health agents instead of editing the shared defaults, because agents are global and project wording would leak into every other project.',
       'Procedures live in skills that load only when used. Prompts keep one line per work type.',
-      'Measure fixed prompt cost per card. For the Shuttle Health agents it was estimated at about 6,100 tokens across three sessions, counted as characters divided by 4, and the larger cost turned out to be the repo rule files each session imports.',
-      'The PHI check runs on a small, fast model with about 530 tokens of fixed context, and code review still runs the full check on a larger model.',
+      'Measure fixed prompt cost per card. In the original three-agent Shuttle Health design it was estimated at about 6,100 tokens across three sessions, counted as characters divided by 4, and the larger cost turned out to be the repo rule files each session imports.',
+      'The PHI check runs on a small, fast model with about 530 tokens of fixed context, and Code Review still runs the full check on a larger model.',
     ],
     stack: [
       'TypeScript',

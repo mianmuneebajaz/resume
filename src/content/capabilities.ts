@@ -7,9 +7,9 @@ export const capabilities: CapabilityGroup[] = [
     outcome: 'Agents that run long tasks on their own and stop when they need a person.',
     items: [
       'Claude Code and Codex sessions in per-project containers',
-      'Multi-agent boards: analyst, builder, reviewer, QA',
+      'Multi-agent boards: BA, Analyst, Developer, Code Review and QA',
       'Worktree per task, branch and pull request at the end',
-      'Model and account routing at usage limits',
+      'Sessions that pause at a usage limit and resume on their own',
     ],
     seenIn: [{ label: 'Agent harness', href: '#case-harness' }],
   },
@@ -49,8 +49,8 @@ export const capabilities: CapabilityGroup[] = [
     outcome: 'The right workflow picked first, in the words of the people who run it.',
     items: [
       'Rules that support staff write and change themselves',
-      'Order queues as colour coded cards that agents act on',
-      'Patient follow up calls scripted per use case',
+      'Order queues as colour coded cards that support agents act on',
+      'Patient follow up calls with questions set per use case',
       'Mapping a team\'s ticket and release process onto agents',
     ],
     seenIn: [

@@ -6,10 +6,10 @@ Muneeb, please tick each line or correct it before this goes live. Each line is 
 
 - [ ] Email responder catalog has "about 100,000 products".
 - [ ] "More than seven years" of experience (ticket says about 7 to 8).
-- [ ] Anyway: fixed prompt text for a Shuttle Health card "estimated at about 6,100 tokens" across three sessions. This figure is from the original three-agent design note in shuttle-health-agents. Keep, update or remove.
-- [ ] Anyway: PHI check runs with "about 530 tokens of fixed context".
-- [ ] Anyway: "eight sample cards" in the evaluation set.
-- [ ] Anyway: "five agents" on the Shuttle Health board.
+- [ ] The Anyway portal: fixed prompt text for a Shuttle Health card "estimated at about 6,100 tokens" across three sessions. The site says this comes from the original three-agent design. Keep, update or remove.
+- [ ] The Anyway portal: PHI check runs with "about 530 tokens of fixed context".
+- [ ] The Anyway portal: "eight sample cards" in the evaluation set.
+- [ ] The Anyway portal: "five agents" on the Shuttle Health board, named BA, Analyst, Developer, Code Review and QA.
 - [ ] Education dates: Superior University April 2015 to December 2019; EVS Lahore February 2019 to August 2019.
 - [ ] Shuttle Health "2019 to now".
 
@@ -29,6 +29,8 @@ Muneeb, please tick each line or correct it before this goes live. Each line is 
 - [ ] Voice Ops: questions are set per use case as configuration, not a new agent per use case.
 - [ ] Voice Ops stack shown as "AI voice agent, Telephony, Shuttle Health platform". Which voice and telephony providers?
 - [ ] Voice Ops and rule engine: both operate under Shuttle Health's PHI rules.
+- [ ] Timeline: the rule engine and Shuttle Watch are listed as Shuttle Health work. The AI entry lists the email responder, Voice Ops and the Anyway portal, and does not say the others run on the harness.
+- [ ] The Anyway portal: at a usage limit a session pauses and resumes on its own after the reset.
 - [ ] React front end stage: "single page apps in React for client products".
 - [ ] .NET stage: the Shifa Pharmacy and Al-Haram Dyeing systems were yours.
 - [ ] Old site listed "AWS Certified Solutions Architect". It is not on the new site because nothing confirms it. Add it back only if you hold the certification, with the year.
@@ -40,7 +42,7 @@ These outcome lines have no metric because none was given. A number for any of t
 - [ ] Email responder: share of emails auto-drafted, share of drafts sent without edits, time saved, or price error rate.
 - [ ] Rule engine: number of rules, orders per day, or time to first action on an order.
 - [ ] Voice Ops: calls per week, share of calls that end with data or a committed deadline.
-- [ ] Anyway: cards completed, pull requests merged, or hours of agent work per week.
+- [ ] The Anyway portal: cards completed, pull requests merged, or hours of agent work per week.
 
 ## Named clients and companies
 
