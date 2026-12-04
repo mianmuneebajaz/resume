@@ -2,7 +2,9 @@ import type { Contribution, Profile } from './types';
 
 export const profile: Profile = {
   name: 'Muneeb Ajaz',
-  role: 'Forward Deployed AI Engineer',
+  alternateNames: ['Mian Muneeb Ajaz', 'mianmuneebajaz', 'Muhammad Muneeb Ajaz', 'M Muneeb Ajaz'],
+  role: 'Applied AI Engineering Lead',
+  focus: ['AI Solutions Architect', 'Enterprise AI Transformation', 'Intelligent Automation & AI Enablement'],
   headline: 'I learn how a business works, then build the AI agents that do part of that work.',
   pitch:
     'Full stack engineer turned AI engineer. I sit with the people who run a workflow, find the steps where an agent helps, and build the agents, harnesses, tool servers and evals that keep it reliable in production.',
@@ -12,8 +14,11 @@ export const profile: Profile = {
   github: 'https://github.com/mianmuneebajaz',
   siteUrl: 'https://mianmuneebajaz.com/',
   description:
-    'Muneeb Ajaz is a forward deployed AI engineer. He builds agents, agent harnesses, MCP tool servers and evals for real business workflows such as product email replies and patient follow up calls.',
+    'Muneeb Ajaz (Mian Muneeb Ajaz) is an applied AI engineering lead and AI solutions architect. He builds agents, agent harnesses, MCP tool servers and evals for real business workflows such as product email replies and patient follow up calls.',
   knowsAbout: [
+    'Enterprise AI transformation',
+    'Intelligent automation',
+    'AI enablement',
     'AI agents',
     'Agent harnesses',
     'Model Context Protocol',

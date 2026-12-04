@@ -69,4 +69,9 @@ export const openSource = [
     href: 'https://github.com/mianmuneebajaz/twentea',
     body: 'Free, open source eye-break app for macOS and Windows. Swift on the Mac, .NET on Windows.',
   },
+  {
+    name: 'Raycast script commands: Prayer Summary',
+    href: 'https://github.com/raycast/script-commands/pull/1013',
+    body: 'Menu bar command that shows the current prayer and a countdown to the next one, using the Aladhan API. Merged into the Raycast script-commands repo.',
+  },
 ];
