@@ -4,13 +4,11 @@ import { capabilities } from '../content/capabilities';
 
 <section class="section caps" id="capabilities" aria-labelledby="caps-title">
   <div class="wrap">
-    <p class="eyebrow">Capability map</p>
-    <h2 id="caps-title" class="reveal">Grouped by what gets delivered</h2>
-    <p class="lede reveal">Five things I deliver, what each one gives a team, and where you can see it in the work below.</p>
+    <h2 id="caps-title">What I deliver</h2>
     <div class="grid">
       {
-        capabilities.map((c, i) => (
-          <article class={`cap reveal cap-${c.id}`} style={`--d:${i * 70}ms`} aria-labelledby={`cap-${c.id}`}>
+        capabilities.map((c) => (
+          <article class="cap" aria-labelledby={`cap-${c.id}`}>
             <h3 id={`cap-${c.id}`}>{c.title}</h3>
             <p class="outcome">{c.outcome}</p>
             <ul>
@@ -37,30 +35,15 @@ import { capabilities } from '../content/capabilities';
   }
   .cap {
     grid-column: span 2;
-    padding: 26px;
+    padding: 24px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
-    position: relative;
-    overflow: hidden;
-    transition-delay: var(--d, 0ms);
   }
   .cap:nth-child(4),
   .cap:nth-child(5) {
     grid-column: span 3;
   }
-  .cap::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--c, var(--accent));
-  }
-  .cap-agents { --c: var(--model); }
-  .cap-tools { --c: var(--tool); }
-  .cap-evals { --c: var(--guard); }
-  .cap-discovery { --c: var(--human); }
-  .cap-production { --c: var(--ok); }
   .outcome {
     color: var(--text);
     font-weight: 500;

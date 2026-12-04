@@ -6,12 +6,12 @@ export const capabilities: CapabilityGroup[] = [
     title: 'Agents and harnesses',
     outcome: 'Agents that run long tasks on their own and stop when they need a person.',
     items: [
-      'Claude Code and Codex sessions in per-project containers',
-      'Multi-agent boards: BA, Analyst, Developer, Code Review and QA',
+      'Claude Code and Codex sessions in a workspace per project',
+      'Card boards that take work from backlog to a reviewed pull request',
       'Worktree per task, branch and pull request at the end',
       'Sessions that pause at a usage limit and resume on their own',
     ],
-    seenIn: [{ label: 'Agent harness', href: '#case-harness' }],
+    seenIn: [{ label: 'the Anyway portal', href: '#case-harness' }],
   },
   {
     id: 'tools',
@@ -24,7 +24,7 @@ export const capabilities: CapabilityGroup[] = [
       'Browser extension that sends work to the agent box',
     ],
     seenIn: [
-      { label: 'Agent harness', href: '#case-harness' },
+      { label: 'the Anyway portal', href: '#case-harness' },
       { label: 'Email responder', href: '#case-email' },
     ],
   },
@@ -34,19 +34,19 @@ export const capabilities: CapabilityGroup[] = [
     outcome: 'A clear pass or fail before anything reaches a customer or a patient.',
     items: [
       'Sample cards as an evaluation set for agent prompts',
-      'PHI scan on every change before code review',
+      'Data checks on every change before code review',
       'Draft-only and dry run modes before live sending',
-      'Evidence rules: every claim cites a file, line or command',
+      'Evidence rules that tie each claim to a file, line or command',
     ],
     seenIn: [
-      { label: 'Agent harness', href: '#case-harness' },
+      { label: 'the Anyway portal', href: '#case-harness' },
       { label: 'Email responder', href: '#case-email' },
     ],
   },
   {
     id: 'discovery',
     title: 'Workflow discovery inside a business',
-    outcome: 'The right workflow picked first, in the words of the people who run it.',
+    outcome: 'Workflows chosen with the people who run them.',
     items: [
       'Rules that support staff write and change themselves',
       'Order queues as colour coded cards that support agents act on',
@@ -61,7 +61,7 @@ export const capabilities: CapabilityGroup[] = [
   {
     id: 'production',
     title: 'Production full stack and cloud',
-    outcome: 'The product around the model, built and run by the same person.',
+    outcome: 'The app, database and cloud the model runs in.',
     items: [
       'TypeScript, Node.js, React, Angular, .NET',
       'PostgreSQL, Docker, AWS (ECS, CloudWatch, SSO)',

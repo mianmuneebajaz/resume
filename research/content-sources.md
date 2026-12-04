@@ -10,7 +10,7 @@ Every factual claim on the built site, and where it came from. Positioning state
 | OS | The old site, `resume@22e2bf3:docs/index.html` on the `site` branch |
 | MR | `resume@00b8583:README.md` on `master` |
 | ABP | `agent-box-portal@27898eb:README.md` (private) |
-| SHA | `shuttle-health-agents@8c2dd13:README.md` (private) |
+| SHA | Agent setup README for one employer project (private, not named here) |
 | AC | `anyway-chrome@30e52dd:README.md` (private) |
 | SW | `shuttle-watch@9ada1a0:README.md` (private) |
 | PA | `pr-autopilot` README (private), read 2026-12-04 |
@@ -32,7 +32,7 @@ Every factual claim on the built site, and where it came from. Positioning state
 | JSON-LD alumniOf Superior University | OS |
 | JSON-LD credential Certified .NET Specialist, EVS Lahore | OS, T |
 | JSON-LD worksFor Shuttle Health | OS ("2019 - Present"), T ("Shuttle Health since 2019") |
-| Hero graph nodes: inbox, orders, patient calls, catalog tool, rule engine, MCP server | T (the four projects), ABP (MCP server) |
+| Hero graph nodes: inbox, orders, patient calls, catalog tool, rule engine, MCP server | T (the four projects, MCP servers) |
 
 ## "What does an engineer add" section
 
@@ -46,28 +46,28 @@ Every factual claim on the built site, and where it came from. Positioning state
 
 | Item | Source |
 |---|---|
-| Claude Code and Codex sessions in per-project containers | ABP |
-| Multi-agent boards: analyst, builder, reviewer, QA | SHA (Analyst, Builder, Reviewer, Validator renamed QA) |
+| Claude Code and Codex sessions in a workspace per project | ABP |
+| Card boards that take work from backlog to a reviewed pull request | ABP |
 | Worktree per task, branch and pull request at the end | ABP |
-| Model and account routing at usage limits | ABP (Claude accounts section) |
-| MCP servers for knowledge bases, boards and notifications | ABP, and the agentbox MCP tools this card used |
+| Sessions that pause at a usage limit and resume on their own | ABP |
+| MCP servers for knowledge bases, boards and notifications | ABP, T ("MCP servers") |
 | Catalog lookup tools that ground answers in live data | T ("grounded in current prices from a catalog"), inferred that it is a tool |
-| Tools that refuse secrets and token-like text | ABP (kb_note refuses env values and token-like text) |
+| Tools that refuse secrets and token-like text | ABP |
 | Browser extension that sends work to the agent box | AC |
-| Sample cards as an evaluation set for agent prompts | SHA (`test-cards.md`, "the evaluation set") |
-| PHI scan on every change before code review | SHA (PHI Check after the Builder, scans added lines) |
+| Sample cards as an evaluation set for agent prompts | SHA |
+| Data checks on every change before code review | SHA |
 | Draft-only and dry run modes before live sending | T (demo mode drafts, live mode sends), PA (dry run on by default) |
-| Evidence rules: every claim cites a file, line or command | SHA ("an evidence rule on every Validator line", analysis "each claim with file and line") |
+| Evidence rules: every claim cites a file, line or command | SHA |
 | Rules that support staff write and change themselves | T (rule engine: support staff define rules). "Change themselves" inferred |
-| Order queues as colour coded cards that agents act on | T |
-| Patient follow up calls scripted per use case | T (use case specific questions) |
-| Mapping a team's ticket and release process onto agents | SHA (work types, Jira statuses, board routes) |
+| Order queues as colour coded cards that support agents act on | T |
+| Patient follow up calls with questions set per use case | T (use case specific questions) |
+| Mapping a team's ticket and release process onto agents | SHA |
 | TypeScript, Node.js, React, Angular, .NET | T, OS |
-| PostgreSQL | T, ABP |
-| Docker | OS, ABP |
-| AWS (ECS, CloudWatch, SSO) | SW, OS (AWS skills) |
+| PostgreSQL | T |
+| Docker | OS |
+| AWS (ECS, CloudWatch, SSO) | OS (AWS skills), SW |
 | Monitoring: logs, alarms, Sentry issues, deploys | SW |
-| Healthcare data rules (HIPAA, PHI logging) | OS (HIPAA Compliance), SHA (PHI Logging Guidelines, HIPAA alignment table) |
+| Healthcare data rules (HIPAA, PHI logging) | OS (HIPAA Compliance) |
 
 ## Agent run demo
 
@@ -91,56 +91,56 @@ Every factual claim on the built site, and where it came from. Positioning state
 | A wrong price in a sent email is costly; team must trust drafts first | inferred (constraint framing) |
 | Stack: LLM classification and drafting, catalog lookup, inbox integration | inferred from T |
 
-## Case study 02: Shuttle Health rule engine
+## Case study 02: order rule engine
+
+The site does not name the employer for this project, and neither does this map.
 
 | Claim | Source |
 |---|---|
-| Shuttle Health digitizes documentation, communication and workflow between provider, supplier and patient | OS |
 | Support staff define rules | T |
 | Orders render as colour coded cards that support agents act on | T |
 | Card colour comes from the rules an order matches | inferred |
 | Staff change rules without a deploy | inferred |
-| Work stays inside the platform's PHI rules | SHA (PHI rules for Shuttle Health repos), inferred for this project |
-| Stack: Laravel API, PostgreSQL | SHA (API `CLAUDE.md` says Laravel 11; Postgres with pgvector). That is the main API; that the rule engine uses it is inferred. SHA also names a separate `shuttle-health-rule-engine` checkout |
+| Orders carry personal data; rules run inside the platform | inferred |
+| Stack: web app, rules stored as editable data, order database | inferred from T |
 
 ## Case study 03: Voice Ops
+
+The site does not name the employer for this project, and neither does this map.
 
 | Claim | Source |
 |---|---|
 | AI calling follow ups that phone patients | T |
 | Collect patient data, get a commitment to a deadline, ask use case specific questions | T |
 | Questions set per use case as configuration | inferred |
-| PHI rules apply | inferred from SHA and the healthcare context |
-| Stack: AI voice agent, telephony | inferred from T. SHA names a `shuttle-health-voice-agent` checkout |
+| Health data rules apply | inferred from "patients" in T |
+| Stack: AI voice agent, telephony, per use case question sets | inferred from T |
 
-## Case study 04: Anyway agent harness
+## Case study 04: the Anyway portal
+
+Described by features only. No architecture, framework, database, network, security scheme, model choice or prompt detail appears on the site or here.
 
 | Claim | Source |
 |---|---|
 | Name "Anyway" | ABP title, T ("called anyway by the user") |
-| Portal for an always-on box running Claude Code and Codex in per-project containers | ABP, GH description |
-| Card board, MCP servers, knowledge bases, skills | T, ABP |
+| Portal for an always-on machine running Claude Code and Codex sessions per project | ABP, T |
+| Card board, tool servers, knowledge bases, skills | T, ABP |
 | This site was built by agents running on it | T ("the agent harness this card runs in") |
-| Containers with repos under /work, no host mounts, no Docker socket | ABP |
-| Runner drives Claude Code through the Agent SDK, events in Postgres replay from last seq | ABP |
-| Worktree per repo per card, runner pushes branch, portal opens PR | ABP |
-| agentbox MCP server with kb tools; kb_note refuses tokens and env values | ABP |
-| Knowledge base pages cite repo@commit:path; check script finds stale pages without tokens | ABP |
-| At a usage limit a session pauses, waits for the reset and resumes on its own, and the card says when | ABP ("When every account is limited, the session waits for the earliest reset and continues on its own, the card says when") |
-| Five Shuttle Health agents named BA, Analyst, Developer, Code Review and QA (current portal names), and a PHI check before Code Review that sends changes back to the Developer | SHA ("In the portal the Refiner, Builder, Reviewer and Validator are now named BA, Developer, Code Review and QA") |
-| Chrome extension creates a card, session or idea from any page | AC |
-| Ports bind to 127.0.0.1, Tailscale only, socket proxy, agent socket for GitHub | ABP |
-| Env files encrypted with AES-256-GCM | ABP |
-| Eight sample cards as an evaluation set | SHA |
-| E2E scripts with a fake agent spend no tokens | ABP |
+| Workspace per project, so one project's agents cannot touch another | ABP |
+| Sessions keep running after the browser closes and resume after a restart | ABP |
+| Card moves from backlog through build, checks and review to a branch and pull request | ABP |
+| Tools for knowledge bases, the board, schedules and notifications | ABP |
+| Knowledge bases cite the code they describe, so stale pages can be found | ABP |
+| Skills load only when a task calls for them | ABP, SHA |
+| At a usage limit a session pauses, waits for the reset and resumes on its own, and the card says when | ABP |
+| Browser extension creates a card, session or idea from any page | AC |
 | Every card stops in Review for a person | SHA |
-| About 6,100 tokens of fixed text per card across three sessions (characters divided by 4), stated on the site as the original three-agent design | SHA, cost table (original three-agent design) |
-| The larger fixed cost is the repo rule files each session imports | SHA ("The largest fixed cost is not in these files. Each repo's CLAUDE.md imports...") |
-| PHI check on a small model with about 530 tokens of fixed context; code review runs the full check on Opus | SHA |
-| Separate Shuttle Health agents because agents are global | SHA |
-| Skills load only when used; one line per work type in prompts | SHA |
-| One container per project | ABP |
-| Stack: TypeScript, Fastify, Drizzle, Postgres, React, Vite, Chakra UI, Docker, dockerode, Agent SDK, MCP, Tailscale | ABP |
+| Checks before review can send a change back | SHA |
+| Sample cards with a description of a good run | SHA |
+| End to end tests with a stand-in agent, no model calls | ABP |
+| Secrets stay out of agents' reach; tools refuse credential-like text | ABP |
+| One workspace per project, not per session | ABP |
+| Agents set up per project instead of editing shared defaults | SHA |
 
 ## Experience and education
 
@@ -154,9 +154,9 @@ Every factual claim on the built site, and where it came from. Positioning state
 | React single page apps for client products | T (React front end), "for client products" inferred from OS project list |
 | Shuttle Health 2019 to now, full stack across API, web app and cloud | T, OS. Job title "Full stack engineer" inferred |
 | TypeScript, Node.js, Angular, PostgreSQL | T |
-| AWS at Shuttle Health | SW |
+| AWS at Shuttle Health | OS (AWS skills), SW |
 | AI projects since the LLM wave | T |
-| Shuttle Watch desktop app (ECS health, CloudWatch logs, Sentry, alarms, deploys), listed under the Shuttle Health entry, not under AI work | SW |
+| Shuttle Watch desktop app (service health, logs, error reports, alarms and deploys on one screen), listed under the Shuttle Health entry, not under AI work | SW |
 | Learning Upgrade, link and description | OS, link returns 200 (CHK) |
 | Gilgit-Baltistan tourism system, link | OS, link returns 200 (CHK) |
 | ZipClass, GSE Lingo, Shifa Pharmacy descriptions | OS. ZipClass and GSE Lingo domains no longer resolve (CHK), so they are listed without links |

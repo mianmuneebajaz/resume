@@ -17,17 +17,11 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
 
 <section class="section demo" id="demo" aria-labelledby="demo-title">
   <div class="wrap">
-    <p class="eyebrow">Scripted agent run</p>
-    <h2 id="demo-title" class="reveal">Watch the email responder handle one message</h2>
-    <p class="lede reveal">
-      A replay of the flow from case study 01: classify, decide, look up prices, draft, check, and hold the send because the run is in
-      demo mode. It plays from a static JSON file in your browser.
-    </p>
+    <h2 id="demo-title">Watch the email responder handle one message</h2>
     <p class="disclaimer">{run.disclaimer}</p>
 
     <div class="console" data-demo data-src="/data/agent-run.json">
       <div class="bar">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="run-title">{run.title}</span>
         <span class="mode">mode: {run.mode}</span>
       </div>
@@ -142,7 +136,7 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
         items.forEach((li) => li.classList.remove('sel'));
         $<HTMLElement>('[data-insp-kind]').textContent = 'Ready';
         $<HTMLElement>('[data-insp-title]').textContent = 'Press Play';
-        $<HTMLElement>('[data-insp-detail]').textContent = 'Each step shows its tool, arguments and result here.';
+        $<HTMLElement>('[data-insp-detail]').textContent = '';
         $<HTMLElement>('[data-insp-tool]').textContent = '';
         $<HTMLElement>('[data-insp-json]').textContent = '';
       }
@@ -229,8 +223,6 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
   .disclaimer {
     font-size: 0.88rem;
     color: var(--faint);
-    border-left: 3px solid var(--guard);
-    padding-left: 12px;
     max-width: 70ch;
   }
   .console {
@@ -238,28 +230,17 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
     border: 1px solid var(--line-2);
     border-radius: 18px;
     background: #0b0d12;
-    box-shadow: 0 30px 80px -40px rgb(94 234 212 / 0.25);
     overflow: hidden;
   }
   .bar {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     padding: 12px 16px;
     border-bottom: 1px solid var(--line);
     font-family: var(--mono);
     font-size: 0.8rem;
     color: var(--muted);
-  }
-  .dots {
-    display: inline-flex;
-    gap: 6px;
-  }
-  .dots i {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--line-2);
   }
   .run-title {
     flex: 1;
@@ -289,7 +270,7 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 16px 18px;
+    padding: 16px 20px;
     font-size: 0.95rem;
   }
   .email p {
@@ -303,7 +284,7 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
     font-size: 0.78rem;
   }
   .email .text {
-    margin: 10px 0 0;
+    margin: 12px 0 0;
     color: var(--muted);
   }
   .controls {
@@ -311,7 +292,7 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin: 16px 0 6px;
+    margin: 16px 0 8px;
   }
   .controls .btn {
     padding: 0.5em 1em;
@@ -349,7 +330,7 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
     --c: var(--muted);
   }
   .ev + .ev {
-    margin-top: 6px;
+    margin-top: 8px;
   }
   .ev::before {
     content: '';
@@ -499,7 +480,7 @@ const fmt = (v: unknown) => JSON.stringify(v, null, 2);
       border-top: 1px solid var(--line);
     }
     .left {
-      padding: 14px;
+      padding: 16px;
     }
   }
 </style>

@@ -4,14 +4,13 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
 
 <section class="section exp" id="experience" aria-labelledby="exp-title">
   <div class="wrap">
-    <p class="eyebrow">Experience</p>
-    <h2 id="exp-title" class="reveal">From .NET to front end to full stack to AI</h2>
-    <p class="lede reveal">More than seven years of shipping software. Each step moved closer to the people who use it.</p>
+    <h2 id="exp-title">From .NET to front end to full stack to AI</h2>
+    <p class="lede">More than seven years of shipping software.</p>
 
     <ol class="tl">
       {
         timeline.map((t) => (
-          <li class="tl-item reveal">
+          <li class="tl-item">
             <p class="period">{t.period}</p>
             <div class="tl-card">
               <h3>
@@ -38,7 +37,7 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
     </ol>
 
     <div class="cols">
-      <section aria-labelledby="clients-title" class="reveal">
+      <section aria-labelledby="clients-title">
         <h3 id="clients-title">Earlier client projects</h3>
         <ul class="plain">
           {
@@ -71,7 +70,7 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
         </ul>
       </section>
 
-      <section aria-labelledby="edu-title" id="education" class="reveal">
+      <section aria-labelledby="edu-title" id="education">
         <h3 id="edu-title">Education</h3>
         <ul class="plain">
           {
@@ -103,7 +102,7 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(var(--line-2), var(--accent));
+    background: var(--line-2);
   }
   .tl-item {
     display: grid;
@@ -113,7 +112,7 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
     position: relative;
   }
   .tl-item + .tl-item {
-    margin-top: 22px;
+    margin-top: 24px;
   }
   .tl-item::before {
     content: '';
@@ -135,7 +134,7 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
     margin: 0;
   }
   .tl-card {
-    padding: 20px 22px;
+    padding: 20px 24px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
@@ -144,7 +143,7 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
     font-size: 1.2rem;
   }
   .org {
-    font-weight: 700;
+    font-weight: 600;
   }
   .tl-card p {
     color: var(--muted);
@@ -189,7 +188,7 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
     .tl-item {
       grid-template-columns: 1fr;
       gap: 6px;
-      padding-left: 30px;
+      padding-left: 32px;
     }
     .tl-item::before {
       left: 2px;

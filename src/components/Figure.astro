@@ -90,7 +90,6 @@ const ordered = fig.rows.flat().map(node);
         return (
           <g transform={`translate(${p.x - BW / 2} ${p.y - BH / 2})`}>
             <rect width={BW} height={BH} rx="10" fill="#12151c" stroke={c} stroke-width="1.4" />
-            <rect width="4" height={BH - 20} x="0" y="10" rx="2" fill={c} />
             <text x={BW / 2} y={n.note ? 25 : 34} text-anchor="middle" font-size="14.5" font-weight="600" fill="#eceef3" font-family="ui-sans-serif, system-ui, sans-serif">
               {n.label}
             </text>
@@ -121,7 +120,7 @@ const ordered = fig.rows.flat().map(node);
 <style>
   .arch {
     margin: 0;
-    padding: 18px;
+    padding: 16px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background:
@@ -142,9 +141,8 @@ const ordered = fig.rows.flat().map(node);
   .arch-list li {
     position: relative;
     margin: 0;
-    padding: 10px 12px 10px 14px;
+    padding: 10px 12px;
     border: 1px solid var(--line-2);
-    border-left: 4px solid var(--c);
     border-radius: 10px;
     background: var(--panel);
     display: flex;
@@ -153,14 +151,14 @@ const ordered = fig.rows.flat().map(node);
     align-items: baseline;
   }
   .arch-list li + li {
-    margin-top: 18px;
+    margin-top: 16px;
   }
   .arch-list li + li::before {
     content: '';
     position: absolute;
     left: 22px;
-    top: -18px;
-    height: 18px;
+    top: -16px;
+    height: 16px;
     width: 2px;
     background: var(--line-2);
   }

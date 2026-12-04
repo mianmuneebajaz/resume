@@ -20,8 +20,8 @@ So the site argues four things an engineer adds, in this order, each with a case
 | What the engineer adds | Posting language | Evidence on the site |
 |---|---|---|
 | Find the work worth automating | "translate ambiguous business problems into agentic workflows" (#10, #11) | Rule engine: support staff own the rules |
-| Decide what correct means | "evaluation pipelines", "acceptance criteria" (#1, #9) | Harness: eight sample cards as an eval set, PHI check agent |
-| Build the harness | "MCP servers", "tool-use systems" (#4, #9) | Harness: containers, agentbox MCP server, board |
+| Decide what correct means | "evaluation pipelines", "acceptance criteria" (#1, #9) | The Anyway portal: sample cards as an eval set, checks before review |
+| Build the harness | "MCP servers", "tool-use systems" (#4, #9) | The Anyway portal: workspace per project, tool servers, board |
 | Own it in production | "observability", "guardrails", "production rollout" (#1, #7, #13) | Email responder: demo mode and live mode; Shuttle Watch monitoring app |
 
 ## Headline, pitch and narrative chosen
@@ -42,8 +42,8 @@ So the site argues four things an engineer adds, in this order, each with a case
 These are honest gaps between Muneeb's real projects and what the postings stress. The proposals in [proposed-case-studies.md](proposed-case-studies.md) close them. None of them is on the site.
 
 1. Python. Most postings pair Python with TypeScript (#2, #3, #8, #9, #12, #15). His public work is TypeScript, C# and Swift.
-2. Quantified evals. LLM-as-judge, golden datasets and regression suites are named by Meta #4 and Scale #11. The harness has an eval set of eight sample cards, but no scored eval pipeline is documented.
-3. Tracing and cost metrics. Google #1 and #2 ask for tracing across services and token and cost metrics. The harness stores session events and measured fixed prompt cost, which is a start.
+2. Quantified evals. LLM-as-judge, golden datasets and regression suites are named by Meta #4 and Scale #11. The Anyway portal has a set of sample cards used as an eval set, but no scored eval pipeline is documented.
+3. Tracing and cost metrics. Google #1 and #2 ask for tracing across services and token and cost metrics. The Anyway portal keeps a log of each session, which is a start.
 4. RAG and retrieval. Named by seven postings. The email responder grounds replies in catalog lookups, which is retrieval, but no vector search is documented.
 5. Written outcomes. No case study has a sourced metric yet. See [claims-to-confirm.md](claims-to-confirm.md).
 

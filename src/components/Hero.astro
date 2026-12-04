@@ -8,37 +8,31 @@ const H = 520;
 const sx = (x: number) => W / 2 + x * 98;
 const sy = (y: number) => H / 2 - y * 98;
 const byId = Object.fromEntries(heroNodes.map((n) => [n.id, n]));
+// Keep each label inside the viewBox: shift its centre in from the edge by
+// an estimate of half its width at 17px (about 9px per character).
+const labelDx = (x: number, label: string) => {
+  const half = (label.length * 9) / 2 + 6;
+  const cx = sx(x);
+  return Math.min(Math.max(cx, half), W - half) - cx;
+};
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">{profile.role}</p>
+      <p class="role">{profile.role}</p>
       <h1 id="hero-title">{profile.headline}</h1>
       <p class="lede">{profile.pitch}</p>
       <div class="cta">
         <a class="btn primary" href="#work">Read the case studies</a>
         <a class="btn" href="#demo">Watch an agent run</a>
       </div>
-      <p class="meta">
-        <span>{profile.name}</span>
-        <span aria-hidden="true">·</span>
-        <span>{profile.location}</span>
-        <span aria-hidden="true">·</span>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </p>
+      <p class="meta"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
     </div>
 
     <figure class="hero-graph" data-hero-graph>
       <div class="stage" aria-hidden="true">
         <svg class="fallback" viewBox={`0 0 ${W} ${H}`} role="presentation" focusable="false">
-          <defs>
-            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#5eead4" stop-opacity="0.22"></stop>
-              <stop offset="100%" stop-color="#5eead4" stop-opacity="0"></stop>
-            </radialGradient>
-          </defs>
-          <circle cx={sx(-0.6)} cy={sy(0)} r="200" fill="url(#glow)"></circle>
           {
             heroEdges.map(([a, b]) => (
               <line
@@ -56,7 +50,7 @@ const byId = Object.fromEntries(heroNodes.map((n) => [n.id, n]));
               <g transform={`translate(${sx(n.pos[0])} ${sy(n.pos[1])})`}>
                 <circle r={n.kind === 'model' ? 26 : 14} fill={kindColor[n.kind]} fill-opacity="0.18" stroke={kindColor[n.kind]} stroke-width="2" />
                 <circle r={n.kind === 'model' ? 9 : 5} fill={kindColor[n.kind]} />
-                <text y={n.kind === 'model' ? 48 : 34} text-anchor="middle" fill="#c9ced9" font-size="17" font-family="ui-sans-serif, system-ui, sans-serif">
+                <text x={labelDx(n.pos[0], n.label)} y={n.kind === 'model' ? 48 : 34} text-anchor="middle" fill="#c9ced9" font-size="17" font-family="ui-sans-serif, system-ui, sans-serif">
                   {n.label}
                 </text>
               </g>
@@ -68,9 +62,6 @@ const byId = Object.fromEntries(heroNodes.map((n) => [n.id, n]));
           {heroNodes.map((n) => <span data-label={n.id} style={`--c:${kindColor[n.kind]}`}>{n.label}</span>)}
         </div>
       </div>
-      <figcaption>
-        Work from the business enters on the left, the agent calls its tools, guards check the result, and a person or production gets it. Scroll to run it.
-      </figcaption>
     </figure>
   </div>
 </section>
@@ -119,9 +110,11 @@ const byId = Object.fromEntries(heroNodes.map((n) => [n.id, n]));
     position: relative;
     padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 110px);
     overflow: hidden;
-    background:
-      radial-gradient(1200px 600px at 75% 40%, rgb(94 234 212 / 0.07), transparent 60%),
-      radial-gradient(800px 500px at 10% 10%, rgb(180 165 255 / 0.07), transparent 60%);
+  }
+  .role {
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 16px;
   }
   .hero-grid {
     display: grid;
@@ -141,10 +134,6 @@ const byId = Object.fromEntries(heroNodes.map((n) => [n.id, n]));
     margin: 1.6rem 0 1.4rem;
   }
   .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    color: var(--faint);
     font-size: 0.92rem;
     margin: 0;
   }
@@ -190,7 +179,7 @@ const byId = Object.fromEntries(heroNodes.map((n) => [n.id, n]));
     border-radius: 999px;
     background: rgb(8 9 12 / 0.6);
     border: 1px solid transparent;
-    transition: color 0.4s, border-color 0.4s;
+    transition: color 150ms ease-out, border-color 150ms ease-out;
   }
   .labels span.on {
     color: var(--text);
@@ -201,12 +190,6 @@ const byId = Object.fromEntries(heroNodes.map((n) => [n.id, n]));
   }
   :global(.live) .labels {
     display: block;
-  }
-  figcaption {
-    margin-top: 10px;
-    color: var(--faint);
-    font-size: 0.88rem;
-    text-align: center;
   }
   @media (max-width: 900px) {
     .hero-grid {

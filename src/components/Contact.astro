@@ -5,18 +5,16 @@ import { profile } from '../content/profile';
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-title" class="reveal">Hiring an AI engineer or forward deployed engineer?</h2>
-      <p class="lede reveal">If your team is hiring for AI engineer, applied AI or forward deployed roles, I would like to hear about it. Email me or use the form, and I will reply by email.</p>
+      <h2 id="contact-title">Hiring an AI engineer or forward deployed engineer?</h2>
       <ul class="links">
-        <li><span>Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-        <li><span>LinkedIn</span><a href={profile.linkedin} rel="noopener me">linkedin.com/in/muneebajaz</a></li>
-        <li><span>GitHub</span><a href={profile.github} rel="noopener me">github.com/mianmuneebajaz</a></li>
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={profile.linkedin} rel="noopener me">linkedin.com/in/muneebajaz</a></li>
+        <li><a href={profile.github} rel="noopener me">github.com/mianmuneebajaz</a></li>
       </ul>
     </div>
 
     <form
-      class="form reveal"
+      class="form"
       name="contact"
       method="POST"
       action="/thanks/"
@@ -71,7 +69,7 @@ import { profile } from '../content/profile';
   .grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(28px, 5vw, 72px);
+    gap: clamp(32px, 5vw, 72px);
     align-items: start;
   }
   .links {
@@ -80,22 +78,12 @@ import { profile } from '../content/profile';
     margin: 2rem 0 0;
   }
   .links li {
-    display: flex;
-    gap: 16px;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
     margin: 0;
-    flex-wrap: wrap;
-  }
-  .links span {
-    width: 80px;
-    color: var(--faint);
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    padding-top: 2px;
   }
   .form {
-    padding: 28px;
+    padding: 32px;
     border: 1px solid var(--line-2);
     border-radius: 18px;
     background: var(--panel);
@@ -107,7 +95,7 @@ import { profile } from '../content/profile';
     display: block;
     font-weight: 600;
     font-size: 0.92rem;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   input,
   textarea {
@@ -133,7 +121,7 @@ import { profile } from '../content/profile';
     overflow: hidden;
   }
   .status {
-    margin: 14px 0 0;
+    margin: 16px 0 0;
     color: var(--ok);
     min-height: 1.6em;
   }

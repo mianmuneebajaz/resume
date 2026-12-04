@@ -20,14 +20,14 @@ export const timeline: TimelineEntry[] = [
     title: 'Full stack engineer at',
     org: { label: 'Shuttle Health', href: 'https://www.shuttle.health/' },
     body:
-      'Shuttle Health digitizes the documentation, communication and workflow between provider, supplier and patient. Full stack work across the API, the web app and the cloud it runs on, under healthcare data rules. This includes the rule engine behind its order queues, and Shuttle Watch, a desktop app that puts ECS health, CloudWatch logs, Sentry issues, alarms and deploys for every Shuttle Health environment on one screen.',
+      'Shuttle Health digitizes the documentation, communication and workflow between provider, supplier and patient. Full stack work across the API, the web app and the cloud it runs on, under healthcare data rules. Also Shuttle Watch, a desktop app that puts service health, logs, error reports, alarms and deploys for every environment on one screen.',
     tags: ['TypeScript', 'Node.js', 'Angular', 'PostgreSQL', 'AWS', 'HIPAA'],
   },
   {
     period: 'Since the LLM wave',
     title: 'AI engineer',
     body:
-      'AI work since the LLM launch wave: an email responder that drafts replies with prices from a product catalog, Shuttle Health Voice Ops follow up calls to patients, and the Anyway portal, an agent harness for Claude Code and Codex sessions.',
+      'AI work since the LLM launch wave: an email responder that drafts replies with prices from a product catalog, Voice Ops follow up calls to patients, and the Anyway portal, an agent harness for Claude Code and Codex sessions.',
     tags: ['Agents', 'MCP', 'Evals', 'Claude Code', 'Voice'],
   },
 ];

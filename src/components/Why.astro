@@ -4,21 +4,17 @@ import { contributions } from '../content/profile';
 
 <section class="section why" id="why" aria-labelledby="why-title">
   <div class="wrap">
-    <p class="eyebrow">The question</p>
-    <h2 id="why-title" class="reveal">When AI writes and validates the code, what does an engineer add?</h2>
-    <p class="lede reveal">
+    <h2 id="why-title">When AI writes and validates the code, what does an engineer add?</h2>
+    <p class="lede">
       Writing the code was never the slow part. The slow part is knowing which work to hand to a model, what a right answer looks
       like, and what happens when the model is wrong. Companies know their own process, but most do not know which AI workflow
-      fits it. That gap is the job. I go into the business, learn how the work runs, and ship the agent with its tools, guards
+      fits it. I go into the business, learn how the work runs, and ship the agent with its tools, guards
       and evals.
     </p>
     <ol class="steps">
       {
-        contributions.map((c, i) => (
-          <li class="step reveal" style={`--d:${i * 80}ms`}>
-            <span class="num" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
+        contributions.map((c) => (
+          <li class="step">
             <h3>{c.title}</h3>
             <p>{c.body}</p>
             <a class="evidence" href={c.evidence.href}>
@@ -42,7 +38,6 @@ import { contributions } from '../content/profile';
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    counter-reset: s;
   }
   .step {
     margin: 0;
@@ -52,16 +47,9 @@ import { contributions } from '../content/profile';
     border-radius: var(--radius);
     display: flex;
     flex-direction: column;
-    transition-delay: var(--d, 0ms);
   }
   .step + .step {
     margin-top: 0;
-  }
-  .num {
-    font-family: var(--mono);
-    color: var(--accent);
-    font-size: 0.85rem;
-    margin-bottom: 1.2rem;
   }
   .step h3 {
     font-size: 1.15rem;

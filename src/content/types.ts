@@ -58,18 +58,17 @@ export interface ArchitectureFigure {
 
 export interface CaseStudy {
   id: string;
-  index: string;
   title: string;
-  context: string;
   summary: string;
   problem: string;
   constraints: string[];
   built: string[];
-  architecture: ArchitectureFigure;
+  /** Left out for internal tools, which are described by features only. */
+  architecture?: ArchitectureFigure;
   quality: string[];
   outcome: string;
   decisions: string[];
-  stack: string[];
+  stack?: string[];
   repoNote?: string;
 }
 

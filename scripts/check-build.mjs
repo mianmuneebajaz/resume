@@ -16,6 +16,20 @@ must(html.includes('name="form-name" value="contact"'), 'form-name input missing
 must(html.includes('"@type":"Person"'), 'Person JSON-LD missing');
 must(!/\+92|3081694965|tel:/.test(html), 'phone number found');
 must(!/relocat|visa|work authori[sz]ation|sponsorship/i.test(html), 'relocation or work authorization text found');
+// Internal tools are described by features only.
+const internals = /tailscale|fastify|drizzle|dockerode|chakra|socket proxy|AES-256|127\.0\.0\.1|agent sdk|agentbox|kb_note|6,100|claude-(haiku|opus|sonnet)/i;
+for (const f of walk(out).filter((f) => /\.(html|json)$/.test(f))) {
+  const m = readFileSync(f, 'utf8').match(internals);
+  if (m) errors.push(`internal detail "${m[0]}" in ${f}`);
+}
+// The rule engine and Voice Ops case studies name no employer.
+for (const id of ['case-rule-engine', 'case-voice']) {
+  const art = html.match(new RegExp(`<article[^>]*id="${id}"[\\s\\S]*?</article>`))?.[0] ?? '';
+  must(art.length > 0, `${id} missing`);
+  must(!/shuttle/i.test(art), `${id} names Shuttle Health`);
+}
+must(!/id="case-harness-fig"/.test(html), 'Anyway portal case study has an architecture figure');
+
 for (const f of ['robots.txt', 'sitemap.xml', 'assets/img/og-image.png', 'data/agent-run.json', 'thanks/index.html']) {
   must(existsSync(join(out, f)), `${f} missing`);
 }

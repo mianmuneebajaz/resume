@@ -29,23 +29,7 @@ const title = `${profile.name} | ${profile.role}`;
 </Base>
 
 <script>
-  // Scroll driven sections: reveal on entry, page progress bar, active nav link.
-  const reveals = document.querySelectorAll<HTMLElement>('.reveal');
-  if (document.documentElement.classList.contains('js-motion') && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    );
-    reveals.forEach((el) => io.observe(el));
-  }
-
+  // Scroll driven page progress bar and active nav link.
   const bar = document.querySelector<HTMLElement>('.progress span');
   const links = new Map<string, HTMLAnchorElement>();
   document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="#"]').forEach((a) => links.set(a.hash.slice(1), a));

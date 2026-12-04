@@ -38,24 +38,24 @@ export const contributions: Contribution[] = [
     title: 'Find the work worth automating',
     body:
       'A company knows its own process but rarely knows which parts an agent can take on. I learn the workflow from the people who run it, then pick the steps where the input is messy but the decision is repeatable.',
-    evidence: { label: 'Shuttle Health rule engine', href: '#case-rule-engine' },
+    evidence: { label: 'Order rule engine', href: '#case-rule-engine' },
   },
   {
     title: 'Decide what "correct" means before shipping',
     body:
       'A model that writes code or email still needs someone to define a right answer. I write that down as evals, sample cards and guard checks, so a change either passes or it does not.',
-    evidence: { label: 'Agent harness: test cards and a PHI check', href: '#case-harness' },
+    evidence: { label: 'The Anyway portal: sample cards and review checks', href: '#case-harness' },
   },
   {
     title: 'Build the harness around the model',
     body:
-      'Agents need tools, permissions, sandboxes and a place to stop and ask. I build the containers, MCP tool servers, review steps and board that let agents keep working after the browser closes.',
+      'Agents need tools, permissions, sandboxes and a place to stop and ask. I build the workspaces, MCP tool servers, review steps and board that let agents keep working after the browser closes.',
     evidence: { label: 'The Anyway portal, where this site was built', href: '#case-harness' },
   },
   {
     title: 'Own it in production',
     body:
-      'Code breaks after release, whoever wrote it. I ship behind a draft or dry run mode first, watch logs and errors after release, and explain to the team what the agent does and where it stops.',
+      'I ship behind a draft or dry run mode first, watch logs and errors after release, and explain to the team what the agent does and where it stops.',
     evidence: { label: 'Email responder: demo mode and live mode', href: '#case-email' },
   },
 ];

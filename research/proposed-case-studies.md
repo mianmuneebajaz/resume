@@ -20,7 +20,7 @@ Posting numbers refer to [job-postings.md](job-postings.md). Gaps refer to [posi
 **Status: PROPOSAL.**
 
 - Targets: Google Senior FDE, GenAI (#2, "granular tracing", "tokens/sec, cost-per-request"); Google FDE IV (#1, "tracing conversation identifications (IDs) across microservices"); Decagon (#13, root cause from execution traces).
-- Build: OpenTelemetry spans for every session, tool call and model call in Anyway, one trace id per card carried from the board through the runner to the MCP server. Export to Cloud Trace or Grafana Tempo. A dashboard with tokens, cost and latency per card, per agent and per tool, and a view that jumps from a failed card to the failing span.
+- Build: OpenTelemetry spans for every session, tool call and model call in the Anyway portal, with one trace id per card carried through every step. Export to Cloud Trace or Grafana Tempo. A dashboard with tokens, cost and latency per card, per agent and per tool, and a view that jumps from a failed card to the failing span.
 - Proves: you can debug an agent in production from traces, not guesses. Closes gap 3.
 - Interview story: one slow or expensive card, what the trace showed, and the fix.
 
@@ -65,7 +65,7 @@ Posting numbers refer to [job-postings.md](job-postings.md). Gaps refer to [posi
 **Status: PROPOSAL.**
 
 - Targets: OpenAI FDE (#7, "discovery, technical scoping, system design, build, and production rollout"); Google Senior FDE (#2, "leading technical discovery sessions"); the decomposition rounds described in section 3 of job-postings.md.
-- Build: a two page scoping document for one real workflow (for example, Shuttle Health order follow ups): the users, the current steps, where time goes, which steps an agent should take, success criteria, risks, rollout plan and what you chose not to automate. Publish a redacted version.
+- Build: a two page scoping document for one real workflow (for example, order follow ups at a healthcare supplier): the users, the current steps, where time goes, which steps an agent should take, success criteria, risks, rollout plan and what you chose not to automate. Publish a redacted version.
 - Proves: the discovery half of the forward deployed role, in writing.
 - Interview story: practice material for the decomposition round.
 

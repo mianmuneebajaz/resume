@@ -6,10 +6,6 @@ Muneeb, please tick each line or correct it before this goes live. Each line is 
 
 - [ ] Email responder catalog has "about 100,000 products".
 - [ ] "More than seven years" of experience (ticket says about 7 to 8).
-- [ ] The Anyway portal: fixed prompt text for a Shuttle Health card "estimated at about 6,100 tokens" across three sessions. The site says this comes from the original three-agent design. Keep, update or remove.
-- [ ] The Anyway portal: PHI check runs with "about 530 tokens of fixed context".
-- [ ] The Anyway portal: "eight sample cards" in the evaluation set.
-- [ ] The Anyway portal: "five agents" on the Shuttle Health board, named BA, Analyst, Developer, Code Review and QA.
 - [ ] Education dates: Superior University April 2015 to December 2019; EVS Lahore February 2019 to August 2019.
 - [ ] Shuttle Health "2019 to now".
 
@@ -25,11 +21,13 @@ Muneeb, please tick each line or correct it before this goes live. Each line is 
 - [ ] Rule engine: card colour comes from the rules an order matches.
 - [ ] Rule engine: support staff change rules without an engineering deploy.
 - [ ] Rule engine: where is the AI in it? The ticket lists it as AI work. The site describes it as a rules system that support staff own and does not claim a model. If a model writes, suggests or applies rules, add that.
-- [ ] Rule engine stack shown as "Shuttle Health platform, Laravel API, PostgreSQL, Web frontend". The README only confirms that for the main API. What does the rule engine itself run on?
+- [ ] Rule engine stack shown as "Web app, rules stored as editable data, order database". What does it run on?
 - [ ] Voice Ops: questions are set per use case as configuration, not a new agent per use case.
-- [ ] Voice Ops stack shown as "AI voice agent, Telephony, Shuttle Health platform". Which voice and telephony providers?
-- [ ] Voice Ops and rule engine: both operate under Shuttle Health's PHI rules.
-- [ ] Timeline: the rule engine and Shuttle Watch are listed as Shuttle Health work. The AI entry lists the email responder, Voice Ops and the Anyway portal, and does not say the others run on the harness.
+- [ ] Voice Ops stack shown as "AI voice agent, telephony, per use case question sets". Which voice and telephony providers?
+- [ ] Rule engine: rules run inside the platform and order data never leaves it.
+- [ ] Voice Ops: patient data is handled under health data rules.
+- [ ] Timeline: Shuttle Watch is listed under the Shuttle Health entry. The AI entry lists the email responder, Voice Ops and the Anyway portal, with no employer, and does not say the others run on the harness. The rule engine is not in the timeline.
+- [ ] Rule engine and Voice Ops case studies name no employer. Confirm that is how you want them shown.
 - [ ] The Anyway portal: at a usage limit a session pauses and resumes on its own after the reset.
 - [ ] React front end stage: "single page apps in React for client products".
 - [ ] .NET stage: the Shifa Pharmacy and Al-Haram Dyeing systems were yours.
@@ -46,7 +44,7 @@ These outcome lines have no metric because none was given. A number for any of t
 
 ## Named clients and companies
 
-- [ ] Shuttle Health is named in the timeline, two case studies and JSON-LD (`worksFor`). OK to name publicly?
+- [ ] Shuttle Health is named only as your employer: in the timeline and JSON-LD (`worksFor`). OK to name publicly?
 - [ ] "Voice Ops" as a product name. OK to name publicly?
 - [ ] Earlier clients named: Learning Upgrade (linked), Tourism Management System for Gilgit-Baltistan (linked), ZipClass, GSE Lingo, Shifa Pharmacy. All were on the old site. ZipClass and GSE Lingo domains no longer resolve, so they have no link.
 
@@ -54,10 +52,10 @@ These outcome lines have no metric because none was given. A number for any of t
 
 The site describes these and links none of them. Confirm each may be described:
 
-- [ ] agent-box-portal ("Anyway"), including its security design (Tailscale only, socket proxy, AES-256-GCM env files).
-- [ ] shuttle-health-agents (five agents, PHI check, eval cards, token estimates).
+- [ ] agent-box-portal ("Anyway"), described by features only.
+- [ ] The agent setup for your employer project (sample cards, checks before review), described only as features of the Anyway portal.
 - [ ] anyway-chrome (Chrome extension).
-- [ ] shuttle-watch (desktop monitoring app for Shuttle Health, AWS ECS, CloudWatch, Sentry).
+- [ ] shuttle-watch (desktop app that shows service health, logs, error reports, alarms and deploys on one screen).
 - [ ] pr-autopilot (only as "dry run modes" in the capability map).
 
 Public repositories linked: twentea, and the site's own source (resume). Arlo is a fork, so it is not presented as your work.

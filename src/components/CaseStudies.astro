@@ -5,17 +5,12 @@ import Figure from './Figure.astro';
 
 <section class="section work" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <p class="eyebrow">Case studies</p>
-    <h2 id="work-title" class="reveal">Four systems, from problem to production</h2>
-    <p class="lede reveal">
-      Each one covers the problem, the constraints, what I built, how it fits together, how quality is guarded, and the decisions I
-      would defend in a design review.
-    </p>
+    <h2 id="work-title">Four case studies</h2>
     <nav class="toc" aria-label="Case studies">
       {
         caseStudies.map((c) => (
           <a href={`#${c.id}`}>
-            <span>{c.index}</span> {c.title}
+            {c.title}
           </a>
         ))
       }
@@ -26,21 +21,18 @@ import Figure from './Figure.astro';
     caseStudies.map((c) => (
       <article class="case" id={c.id} aria-labelledby={`${c.id}-title`}>
         <div class="wrap">
-          <header class="case-head reveal">
-            <p class="case-index">
-              {c.index} · {c.context}
-            </p>
+          <header class="case-head">
             <h3 id={`${c.id}-title`}>{c.title}</h3>
             <p class="summary">{c.summary}</p>
           </header>
 
           <div class="case-grid">
             <div class="col">
-              <section class="block reveal" aria-label="Problem">
+              <section class="block">
                 <h4>Problem</h4>
                 <p>{c.problem}</p>
               </section>
-              <section class="block reveal" aria-label="Constraints">
+              <section class="block">
                 <h4>Constraints</h4>
                 <ul>
                   {c.constraints.map((x) => (
@@ -48,21 +40,34 @@ import Figure from './Figure.astro';
                   ))}
                 </ul>
               </section>
-              <section class="block reveal" aria-label="What I built">
-                <h4>What I built</h4>
-                <ul>
-                  {c.built.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-              </section>
+              {c.architecture && (
+                <section class="block">
+                  <h4>What I built</h4>
+                  <ul>
+                    {c.built.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
             </div>
             <div class="col">
-              <section class="block reveal" aria-label="Architecture">
-                <h4>Architecture</h4>
-                <Figure fig={c.architecture} id={`${c.id}-fig`} />
-              </section>
-              <section class="block reveal guard" aria-label="Quality and guards">
+              {c.architecture ? (
+                <section class="block">
+                  <h4>Architecture</h4>
+                  <Figure fig={c.architecture} id={`${c.id}-fig`} />
+                </section>
+              ) : (
+                <section class="block">
+                  <h4>Features</h4>
+                  <ul>
+                    {c.built.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <section class="block guard">
                 <h4>How quality is guarded</h4>
                 <ul>
                   {c.quality.map((x) => (
@@ -74,11 +79,11 @@ import Figure from './Figure.astro';
           </div>
 
           <div class="case-foot">
-            <section class="block reveal" aria-label="Outcome">
+            <section class="block">
               <h4>Outcome</h4>
               <p>{c.outcome}</p>
             </section>
-            <section class="block reveal" aria-label="Decisions and tradeoffs">
+            <section class="block">
               <h4>Decisions and tradeoffs</h4>
               <ul>
                 {c.decisions.map((x) => (
@@ -86,15 +91,19 @@ import Figure from './Figure.astro';
                 ))}
               </ul>
             </section>
-            <section class="block reveal" aria-label="Stack">
-              <h4>Stack</h4>
-              <ul class="tags">
-                {c.stack.map((x) => (
-                  <li class="tag">{x}</li>
-                ))}
-              </ul>
-              {c.repoNote && <p class="note">{c.repoNote}</p>}
-            </section>
+            {c.stack ? (
+              <section class="block">
+                <h4>Stack</h4>
+                <ul class="tags">
+                  {c.stack.map((x) => (
+                    <li class="tag">{x}</li>
+                  ))}
+                </ul>
+                {c.repoNote && <p class="note">{c.repoNote}</p>}
+              </section>
+            ) : (
+              c.repoNote && <p class="note">{c.repoNote}</p>
+            )}
           </div>
         </div>
       </article>
@@ -106,7 +115,7 @@ import Figure from './Figure.astro';
   .toc {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     margin-top: 2rem;
   }
   .toc a {
@@ -122,11 +131,6 @@ import Figure from './Figure.astro';
   .toc a:hover {
     border-color: var(--accent);
   }
-  .toc span {
-    font-family: var(--mono);
-    color: var(--accent);
-    margin-right: 6px;
-  }
   .case {
     padding: clamp(56px, 8vw, 96px) 0 0;
   }
@@ -134,12 +138,7 @@ import Figure from './Figure.astro';
     margin-top: clamp(40px, 6vw, 72px);
     border-top: 1px dashed var(--line);
   }
-  .case-index {
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    color: var(--accent);
-    margin-bottom: 0.6rem;
-  }
+  
   .case-head h3 {
     font-size: clamp(1.6rem, 3.4vw, 2.4rem);
   }
@@ -151,17 +150,17 @@ import Figure from './Figure.astro';
   .case-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 28px;
+    gap: 32px;
     margin-top: 2rem;
   }
   .case-foot {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
-    gap: 28px;
+    gap: 32px;
     margin-top: 8px;
   }
   .block {
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
   .block h4 {
     font-family: var(--mono);
@@ -177,7 +176,7 @@ import Figure from './Figure.astro';
     font-size: 0.98rem;
   }
   .guard {
-    padding: 18px 20px;
+    padding: 16px 20px;
     border: 1px solid color-mix(in srgb, var(--guard) 35%, var(--line));
     border-radius: var(--radius);
     background: rgb(251 191 90 / 0.04);
@@ -190,7 +189,7 @@ import Figure from './Figure.astro';
     color: var(--muted);
   }
   .note {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 0.85rem !important;
     color: var(--faint) !important;
   }

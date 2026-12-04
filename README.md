@@ -16,7 +16,7 @@ src/
     profile.ts        Name, role, headline, pitch, links, JSON-LD fields, and the
                       "what does an engineer add" points
     capabilities.ts   Capability map, grouped by outcome
-    caseStudies.ts    The four case studies, including their architecture figures
+    caseStudies.ts    The four case studies, with architecture figures for all but the Anyway portal
     experience.ts     Timeline, earlier client projects, education, open source
     heroGraph.ts      Nodes and edges for the hero scene and its SVG fallback
   components/         One Astro component per section, plus Figure.astro, which
@@ -25,7 +25,7 @@ src/
                       Google Analytics (G-HMN2HP1N79), canonical
   pages/              index.astro, thanks.astro (form success page), 404.astro
   scripts/heroScene.ts  The Three.js scene, loaded as a separate lazy chunk
-  styles/global.css   Colour tokens, type, buttons, scroll reveal
+  styles/global.css   Colour tokens, type, buttons
 public/               Copied to docs/ as is
   data/agent-run.json The scripted agent run (also prerendered into the page)
   assets/img/og-image.png  1200x630 social image
@@ -41,7 +41,7 @@ docs/                 Build output, published by Netlify. Committed.
 
 ## Editing content
 
-Change the files in `src/content/`. A case study's architecture figure is data too: list its boxes in `nodes`, arrange them in `rows` (top to bottom, each row left to right) and connect them in `edges`. Before adding a factual claim, add its source to `research/content-sources.md`, and add anything Muneeb has not confirmed to `research/claims-to-confirm.md`.
+Change the files in `src/content/`. A case study's architecture figure is data too, and optional: internal tools such as the Anyway portal leave it out and list features only. List its boxes in `nodes`, arrange them in `rows` (top to bottom, each row left to right) and connect them in `edges`. Before adding a factual claim, add its source to `research/content-sources.md`, and add anything Muneeb has not confirmed to `research/claims-to-confirm.md`.
 
 To change the demo, edit `public/data/agent-run.json`. Each step has a time `t` in milliseconds, a `kind` (`input`, `decision`, `tool_call`, `guard`, `output`), a title, a detail line and optional `tool`, `args`, `result` and `status` (`hold` marks the step that stops the send).
 
@@ -57,7 +57,7 @@ npm ci
 npm run build
 ```
 
-`npm run build` runs `astro check` (type checks), `astro build` (writes the site to `docs/`), then `scripts/check-build.mjs`, which fails the build if any of these regress: the Netlify form and its honeypot, Google Analytics, canonical URL, Person JSON-LD, robots.txt, sitemap.xml, the og-image, a phone number or relocation text appearing, an em or en dash in the output, or first-load JavaScript (excluding the lazy Three.js chunk) reaching 250 KB gzipped.
+`npm run build` runs `astro check` (type checks), `astro build` (writes the site to `docs/`), then `scripts/check-build.mjs`, which fails the build if any of these regress: the Netlify form and its honeypot, Google Analytics, canonical URL, Person JSON-LD, robots.txt, sitemap.xml, the og-image, a phone number or relocation text appearing, an em or en dash in the output, internal details of private tools (network, security, framework, database, MCP tool or model names), the employer named in the rule engine or Voice Ops case studies, an architecture figure on the Anyway portal case study, or first-load JavaScript (excluding the lazy Three.js chunk) reaching 250 KB gzipped.
 
 To work on the site with hot reload:
 
