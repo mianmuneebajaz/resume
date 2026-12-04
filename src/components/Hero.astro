@@ -21,13 +21,13 @@ const labelDx = (x: number, label: string) => {
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="role">{profile.role}</p>
+      <p class="focus">{profile.focus.join(' | ')}</p>
       <h1 id="hero-title">{profile.headline}</h1>
       <p class="lede">{profile.pitch}</p>
       <div class="cta">
         <a class="btn primary" href="#work">Read the case studies</a>
         <a class="btn" href="#demo">Watch an agent run</a>
       </div>
-      <p class="meta"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
     </div>
 
     <figure class="hero-graph" data-hero-graph>
@@ -114,6 +114,11 @@ const labelDx = (x: number, label: string) => {
   .role {
     color: var(--accent);
     font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .focus {
+    color: var(--muted);
+    font-size: 0.9rem;
     margin: 0 0 16px;
   }
   .hero-grid {
@@ -131,11 +136,7 @@ const labelDx = (x: number, label: string) => {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin: 1.6rem 0 1.4rem;
-  }
-  .meta {
-    font-size: 0.92rem;
-    margin: 0;
+    margin: 1.6rem 0 0;
   }
   .hero-graph {
     margin: 0;

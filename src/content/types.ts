@@ -8,7 +8,11 @@ export interface Link {
 
 export interface Profile {
   name: string;
+  /** Other spellings people search for. Used in SEO tags only, never displayed. */
+  alternateNames: string[];
   role: string;
+  /** Secondary titles shown under the role in the hero. */
+  focus: string[];
   headline: string;
   pitch: string;
   location: string;

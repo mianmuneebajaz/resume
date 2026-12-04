@@ -12,16 +12,16 @@ interface Props {
 const { title, description, path = '/', noindex = false } = Astro.props;
 const canonical = new URL(path, profile.siteUrl).href;
 const ogImage = new URL('/assets/img/og-image.png', profile.siteUrl).href;
-const ogAlt = 'Muneeb Ajaz, Forward Deployed AI Engineer. An agent graph from inbound work through tools and guards to a person.';
+const ogAlt = 'Muneeb Ajaz, Applied AI Engineering Lead. An agent graph from inbound work through tools and guards to a person.';
 
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': `${profile.siteUrl}#person`,
   name: profile.name,
-  alternateName: 'Muhammad Muneeb Ajaz',
+  alternateName: profile.alternateNames,
   url: profile.siteUrl,
-  image: ogImage,
+  image: new URL('/assets/img/profile.webp', profile.siteUrl).href,
   jobTitle: profile.role,
   description: profile.description,
   email: `mailto:${profile.email}`,
@@ -35,6 +35,17 @@ const personLd = {
   worksFor: { '@type': 'Organization', name: 'Shuttle Health', url: 'https://www.shuttle.health/' },
   knowsAbout: profile.knowsAbout,
   sameAs: [profile.linkedin, profile.github],
+};
+
+// Lets search engines match the site name to the other spellings too.
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${profile.siteUrl}#website`,
+  name: profile.name,
+  alternateName: profile.alternateNames,
+  url: profile.siteUrl,
+  author: { '@id': `${profile.siteUrl}#person` },
 };
 ---
 
@@ -56,6 +67,7 @@ const personLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
+    <meta name="keywords" content={[profile.name, ...profile.alternateNames, profile.role, ...profile.focus].join(', ')} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="theme-color" content="#08090c" />
     <link rel="canonical" href={canonical} />
@@ -81,6 +93,7 @@ const personLd = {
     <meta name="twitter:image:alt" content={ogAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
 
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

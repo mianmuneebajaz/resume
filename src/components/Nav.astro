@@ -12,7 +12,7 @@ const links = [
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">MA</span>
+      <img class="brand-photo" src="/assets/img/profile.webp" width="256" height="261" alt="" fetchpriority="high" />
       <span class="brand-name">Muneeb Ajaz</span>
     </a>
     <nav aria-label="Sections">
@@ -50,16 +50,13 @@ const links = [
     font-weight: 600;
     flex-shrink: 0;
   }
-  .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    background: var(--accent);
-    color: #08090c;
-    font-size: 0.8rem;
-    font-weight: 600;
+  .brand-photo {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--line);
   }
   nav ul {
     display: flex;

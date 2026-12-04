@@ -1,6 +1,6 @@
 # mianmuneebajaz.com
 
-Personal site for Muneeb Ajaz, forward deployed AI engineer, live at [mianmuneebajaz.com](https://mianmuneebajaz.com).
+Personal site for Muneeb Ajaz, applied AI engineering lead, live at [mianmuneebajaz.com](https://mianmuneebajaz.com).
 
 It is a static single page built with [Astro](https://astro.build). Every section is prerendered to HTML, so crawlers and readers without JavaScript get the full text. Two small scripts add the interactive parts:
 
