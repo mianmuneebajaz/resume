@@ -21,7 +21,7 @@ So the site argues four things an engineer adds, in this order, each with a case
 |---|---|---|
 | Find the work worth automating | "translate ambiguous business problems into agentic workflows" (#10, #11) | Rule engine: support staff own the rules |
 | Decide what correct means | "evaluation pipelines", "acceptance criteria" (#1, #9) | The Anyway portal: sample cards as an eval set, checks before review |
-| Build the harness | "MCP servers", "tool-use systems" (#4, #9) | The Anyway portal: workspace per project, tool servers, board |
+| Build the harness | "MCP servers", "tool-use systems" (#4, #9) | The Anyway portal: workspace per project, knowledge bases, board |
 | Own it in production | "observability", "guardrails", "production rollout" (#1, #7, #13) | Email responder: demo mode and live mode; Shuttle Watch monitoring app |
 
 ## Headline, pitch and narrative chosen

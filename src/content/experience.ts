@@ -27,8 +27,8 @@ export const timeline: TimelineEntry[] = [
     period: 'Since the LLM wave',
     title: 'AI engineer',
     body:
-      'AI work since the LLM launch wave: an email responder that drafts replies with prices from a product catalog, Voice Ops follow up calls to patients, and the Anyway portal, an agent harness for Claude Code and Codex sessions.',
-    tags: ['Agents', 'MCP', 'Evals', 'Claude Code', 'Voice'],
+      'AI work since the LLM launch wave: an email responder that drafts replies with prices from a product catalog, Voice Ops follow up calls to patients, and the Anyway portal, an always-on agent harness that runs cards from backlog to pull request.',
+    tags: ['Agents', 'MCP', 'Evals', 'Voice'],
   },
 ];
 

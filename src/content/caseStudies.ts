@@ -174,7 +174,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'case-harness',
     title: 'The Anyway portal: an always-on agent harness',
     summary:
-      'A portal for an always-on machine that runs Claude Code and Codex sessions per project, with a card board, tool servers, knowledge bases and skills. Agents running on it built this site.',
+      'A portal for an always-on machine that runs coding agent sessions per project, with a card board, knowledge bases and skills. Agents running on it built this site.',
     problem:
       'Coding agents can work for long stretches, but a session tied to a laptop stops when the browser closes, an agent with broad access can reach things it should not, and its output still needs review before it merges.',
     constraints: [
@@ -196,16 +196,14 @@ export const caseStudies: CaseStudy[] = [
     quality: [
       'Every card stops in Review for a person before anything merges.',
       'Checks run before review and can send a change back for another pass.',
-      'Sample cards, each with a description of a good run, test changes to how the agents work.',
-      'End to end tests run a stand-in agent through usage limits and schedules, so the harness is tested without calling a model.',
-      'Secrets stay out of agents\' reach, and the tools refuse to save text that looks like a credential.',
+      'Each project\'s agents see only that project\'s workspace.',
     ],
     outcome:
       'Agents run cards from backlog to pull request while the browser is closed, and every card stops for a person before merge.',
     decisions: [
-      'One long-lived workspace per project, not per session, so repos and caches persist and a session can resume after a restart.',
-      'Agents set up per project instead of editing the shared defaults, so one project\'s wording does not leak into another.',
-      'Procedures live in skills that load only when used, so every session starts small.',
+      'A workspace belongs to the project, not to one session, so a new session picks up where the last one stopped.',
+      'Each project keeps its own instructions, so one project\'s rules do not leak into another.',
+      'Procedures live in reusable skills, so a team writes a process down once and every project can use it.',
       'A card ends in a pull request and a person, never in a direct merge.',
     ],
     repoNote: 'Private repository. Described here, not linked.',

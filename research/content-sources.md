@@ -46,18 +46,18 @@ Every factual claim on the built site, and where it came from. Positioning state
 
 | Item | Source |
 |---|---|
-| Claude Code and Codex sessions in a workspace per project | ABP |
+| An isolated workspace per project, so one project cannot reach another | ABP |
 | Card boards that take work from backlog to a reviewed pull request | ABP |
-| Worktree per task, branch and pull request at the end | ABP |
+| Work that keeps running after the browser closes | ABP |
 | Sessions that pause at a usage limit and resume on their own | ABP |
-| MCP servers for knowledge bases, boards and notifications | ABP, T ("MCP servers") |
+| A shared knowledge base and reusable skills for every project | T (knowledge bases and skills), ABP |
 | Catalog lookup tools that ground answers in live data | T ("grounded in current prices from a catalog"), inferred that it is a tool |
-| Tools that refuse secrets and token-like text | ABP |
-| Browser extension that sends work to the agent box | AC |
-| Sample cards as an evaluation set for agent prompts | SHA |
+| Follow ups and notifications so the owner hears when work needs them | ABP |
+| A browser extension that turns a page into a card | AC |
+| Every card stops for a person before merge | ABP |
 | Data checks on every change before code review | SHA |
 | Draft-only and dry run modes before live sending | T (demo mode drafts, live mode sends), PA (dry run on by default) |
-| Evidence rules: every claim cites a file, line or command | SHA |
+| Checks that can send a change back for another pass | ABP |
 | Rules that support staff write and change themselves | T (rule engine: support staff define rules). "Change themselves" inferred |
 | Order queues as colour coded cards that support agents act on | T |
 | Patient follow up calls with questions set per use case | T (use case specific questions) |
@@ -123,8 +123,8 @@ Described by features only. No architecture, framework, database, network, secur
 | Claim | Source |
 |---|---|
 | Name "Anyway" | ABP title, T ("called anyway by the user") |
-| Portal for an always-on machine running Claude Code and Codex sessions per project | ABP, T |
-| Card board, tool servers, knowledge bases, skills | T, ABP |
+| Portal for an always-on machine running coding agent sessions per project | ABP, T |
+| Card board, knowledge bases, skills | T, ABP |
 | This site was built by agents running on it | T ("the agent harness this card runs in") |
 | Workspace per project, so one project's agents cannot touch another | ABP |
 | Sessions keep running after the browser closes and resume after a restart | ABP |
@@ -136,11 +136,9 @@ Described by features only. No architecture, framework, database, network, secur
 | Browser extension creates a card, session or idea from any page | AC |
 | Every card stops in Review for a person | SHA |
 | Checks before review can send a change back | SHA |
-| Sample cards with a description of a good run | SHA |
-| End to end tests with a stand-in agent, no model calls | ABP |
-| Secrets stay out of agents' reach; tools refuse credential-like text | ABP |
-| One workspace per project, not per session | ABP |
-| Agents set up per project instead of editing shared defaults | SHA |
+| Each project's agents see only that project's workspace | ABP |
+| A workspace belongs to the project, so a new session picks up where the last stopped | ABP |
+| Each project keeps its own instructions | ABP |
 
 ## Experience and education
 

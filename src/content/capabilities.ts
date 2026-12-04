@@ -6,22 +6,22 @@ export const capabilities: CapabilityGroup[] = [
     title: 'Agents and harnesses',
     outcome: 'Agents that run long tasks on their own and stop when they need a person.',
     items: [
-      'Claude Code and Codex sessions in a workspace per project',
+      'An isolated workspace per project, so one project cannot reach another',
       'Card boards that take work from backlog to a reviewed pull request',
-      'Worktree per task, branch and pull request at the end',
+      'Work that keeps running after the browser closes',
       'Sessions that pause at a usage limit and resume on their own',
     ],
     seenIn: [{ label: 'the Anyway portal', href: '#case-harness' }],
   },
   {
     id: 'tools',
-    title: 'Tool servers and MCP',
+    title: 'Tools and integrations',
     outcome: 'Models that act on real systems through narrow, typed tools.',
     items: [
-      'MCP servers for knowledge bases, boards and notifications',
+      'A shared knowledge base and reusable skills for every project',
       'Catalog lookup tools that ground answers in live data',
-      'Tools that refuse secrets and token-like text',
-      'Browser extension that sends work to the agent box',
+      'Follow ups and notifications so the owner hears when work needs them',
+      'A browser extension that turns a page into a card',
     ],
     seenIn: [
       { label: 'the Anyway portal', href: '#case-harness' },
@@ -33,10 +33,10 @@ export const capabilities: CapabilityGroup[] = [
     title: 'Evals and guardrails',
     outcome: 'A clear pass or fail before anything reaches a customer or a patient.',
     items: [
-      'Sample cards as an evaluation set for agent prompts',
+      'Every card stops for a person before merge',
       'Data checks on every change before code review',
       'Draft-only and dry run modes before live sending',
-      'Evidence rules that tie each claim to a file, line or command',
+      'Checks that can send a change back for another pass',
     ],
     seenIn: [
       { label: 'the Anyway portal', href: '#case-harness' },

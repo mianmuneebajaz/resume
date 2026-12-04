@@ -19,7 +19,6 @@ export const profile: Profile = {
     'Model Context Protocol',
     'LLM evaluation',
     'Guardrails',
-    'Claude Code',
     'Voice agents',
     'Workflow automation',
     'TypeScript',
@@ -49,7 +48,7 @@ export const contributions: Contribution[] = [
   {
     title: 'Build the harness around the model',
     body:
-      'Agents need tools, permissions, sandboxes and a place to stop and ask. I build the workspaces, MCP tool servers, review steps and board that let agents keep working after the browser closes.',
+      'Agents need tools, permissions, sandboxes and a place to stop and ask. I build the workspaces, tools, review steps and board that let agents keep working after the browser closes.',
     evidence: { label: 'The Anyway portal, where this site was built', href: '#case-harness' },
   },
   {
