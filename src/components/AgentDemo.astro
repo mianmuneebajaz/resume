@@ -1,0 +1,505 @@
+---
+import trace from '../../public/data/agent-run.json';
+import type { AgentTrace } from '../content/types';
+
+const run = trace as AgentTrace;
+const kindLabel: Record<string, string> = {
+  input: 'Input',
+  thought: 'Thinking',
+  tool_call: 'Tool call',
+  tool_result: 'Tool result',
+  guard: 'Guard',
+  decision: 'Decision',
+  output: 'Draft',
+};
+const fmt = (v: unknown) => JSON.stringify(v, null, 2);
+---
+
+<section class="section demo" id="demo" aria-labelledby="demo-title">
+  <div class="wrap">
+    <p class="eyebrow">Scripted agent run</p>
+    <h2 id="demo-title" class="reveal">Watch the email responder handle one message</h2>
+    <p class="lede reveal">
+      A replay of the flow from case study 01: classify, decide, look up prices, draft, check, and hold the send because the run is in
+      demo mode. It plays from a static JSON file in your browser.
+    </p>
+    <p class="disclaimer">{run.disclaimer}</p>
+
+    <div class="console" data-demo data-src="/data/agent-run.json">
+      <div class="bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="run-title">{run.title}</span>
+        <span class="mode">mode: {run.mode}</span>
+      </div>
+
+      <div class="body">
+        <div class="left">
+          <article class="email" aria-label="Inbound email">
+            <p class="from"><span>From</span> {run.email.from}</p>
+            <p class="subject"><span>Subject</span> {run.email.subject}</p>
+            <p class="text">{run.email.body}</p>
+          </article>
+
+          <div class="controls" data-controls hidden>
+            <button class="btn primary" type="button" data-play aria-label="Play the run">Play</button>
+            <button class="btn" type="button" data-step>Next step</button>
+            <button class="btn" type="button" data-reset>Restart</button>
+            <span class="clock" aria-live="off" data-clock>0.0 s</span>
+          </div>
+          <p class="sr-only" aria-live="polite" data-announce></p>
+
+          <ol class="timeline" data-timeline>
+            {
+              run.steps.map((s, i) => (
+                <li class={`ev k-${s.kind} s-${s.status ?? 'ok'}`} data-i={i}>
+                  <button type="button" class="ev-btn" data-select={i} aria-controls="demo-inspector">
+                    <span class="ev-time">{(s.t / 1000).toFixed(1)} s</span>
+                    <span class="ev-kind">{kindLabel[s.kind]}</span>
+                    <span class="ev-title">{s.title}</span>
+                    {s.tool && <code class="ev-tool">{s.tool}</code>}
+                  </button>
+                  <div class="ev-detail">
+                    <p>{s.detail}</p>
+                    {s.args && (
+                      <details>
+                        <summary>Arguments and result</summary>
+                        <pre><code>{fmt({ args: s.args, result: s.result })}</code></pre>
+                      </details>
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <aside class="inspector" id="demo-inspector" aria-label="Step inspector" data-inspector hidden>
+          <p class="insp-kind" data-insp-kind></p>
+          <h3 data-insp-title></h3>
+          <p data-insp-detail></p>
+          <p class="insp-tool" data-insp-tool></p>
+          <pre data-insp-json></pre>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import type { AgentTrace } from '../content/types';
+
+  const root = document.querySelector<HTMLElement>('[data-demo]');
+  if (root) setup(root);
+
+  async function setup(root: HTMLElement) {
+    let run: AgentTrace;
+    try {
+      const res = await fetch(root.dataset.src!);
+      run = await res.json();
+    } catch {
+      return; // The prerendered timeline stays as a static list.
+    }
+
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+    const items = Array.from(root.querySelectorAll<HTMLLIElement>('[data-timeline] > li'));
+    const controls = $<HTMLElement>('[data-controls]');
+    const playBtn = $<HTMLButtonElement>('[data-play]');
+    const stepBtn = $<HTMLButtonElement>('[data-step]');
+    const resetBtn = $<HTMLButtonElement>('[data-reset]');
+    const clock = $<HTMLElement>('[data-clock]');
+    const announce = $<HTMLElement>('[data-announce]');
+    const insp = $<HTMLElement>('[data-inspector]');
+    const kindLabel: Record<string, string> = {
+      input: 'Input', thought: 'Thinking', tool_call: 'Tool call', tool_result: 'Tool result', guard: 'Guard', decision: 'Decision', output: 'Draft',
+    };
+
+    root.classList.add('interactive');
+    controls.hidden = false;
+    insp.hidden = false;
+
+    let shown = 0; // number of steps revealed
+    let playing = false;
+    let startAt = 0;
+    let offset = 0;
+    let timer = 0;
+
+    function select(i: number) {
+      const s = run.steps[i];
+      items.forEach((li, j) => li.classList.toggle('sel', j === i));
+      $<HTMLElement>('[data-insp-kind]').textContent = `${kindLabel[s.kind]} · ${(s.t / 1000).toFixed(1)} s`;
+      $<HTMLElement>('[data-insp-title]').textContent = s.title;
+      $<HTMLElement>('[data-insp-detail]').textContent = s.detail;
+      $<HTMLElement>('[data-insp-tool]').textContent = s.tool ? `tool: ${s.tool}` : '';
+      $<HTMLElement>('[data-insp-json]').textContent = s.args ? JSON.stringify({ args: s.args, result: s.result }, null, 2) : '';
+      insp.dataset.kind = s.kind;
+      insp.dataset.status = s.status ?? 'ok';
+    }
+
+    function render() {
+      items.forEach((li, j) => li.classList.toggle('on', j < shown));
+      if (shown > 0) select(shown - 1);
+      else {
+        items.forEach((li) => li.classList.remove('sel'));
+        $<HTMLElement>('[data-insp-kind]').textContent = 'Ready';
+        $<HTMLElement>('[data-insp-title]').textContent = 'Press Play';
+        $<HTMLElement>('[data-insp-detail]').textContent = 'Each step shows its tool, arguments and result here.';
+        $<HTMLElement>('[data-insp-tool]').textContent = '';
+        $<HTMLElement>('[data-insp-json]').textContent = '';
+      }
+      stepBtn.disabled = shown >= run.steps.length;
+    }
+
+    function reveal(n: number) {
+      shown = Math.min(n, run.steps.length);
+      render();
+      const s = run.steps[shown - 1];
+      if (s) announce.textContent = `Step ${shown} of ${run.steps.length}: ${s.title}. ${s.detail}`;
+    }
+
+    function tick() {
+      const elapsed = offset + (performance.now() - startAt);
+      clock.textContent = `${(elapsed / 1000).toFixed(1)} s`;
+      let n = 0;
+      while (n < run.steps.length && run.steps[n].t <= elapsed) n++;
+      if (n !== shown) reveal(n);
+      if (shown >= run.steps.length) return pause(true);
+      timer = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (shown >= run.steps.length) reset();
+      playing = true;
+      startAt = performance.now();
+      playBtn.textContent = 'Pause';
+      playBtn.setAttribute('aria-label', 'Pause the run');
+      timer = requestAnimationFrame(tick);
+    }
+
+    function pause(done = false) {
+      playing = false;
+      cancelAnimationFrame(timer);
+      offset = shown > 0 ? run.steps[Math.min(shown, run.steps.length) - 1].t : 0;
+      playBtn.textContent = done ? 'Replay' : 'Play';
+      playBtn.setAttribute('aria-label', done ? 'Replay the run' : 'Play the run');
+    }
+
+    function reset() {
+      pause();
+      offset = 0;
+      clock.textContent = '0.0 s';
+      reveal(0);
+      playBtn.textContent = 'Play';
+    }
+
+    playBtn.addEventListener('click', () => (playing ? pause() : play()));
+    stepBtn.addEventListener('click', () => {
+      if (playing) pause();
+      reveal(shown + 1);
+      offset = run.steps[shown - 1]?.t ?? 0;
+      clock.textContent = `${(offset / 1000).toFixed(1)} s`;
+      if (shown >= run.steps.length) playBtn.textContent = 'Replay';
+    });
+    resetBtn.addEventListener('click', reset);
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-select]');
+      if (!b) return;
+      const i = Number(b.dataset.select);
+      if (i < shown) select(i);
+    });
+
+    reset();
+
+    // Start once the console scrolls into view, unless motion is reduced.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            io.disconnect();
+            if (shown === 0 && !playing) play();
+          }
+        },
+        { threshold: 0.45 },
+      );
+      io.observe(root);
+    }
+  }
+</script>
+
+<style>
+  .disclaimer {
+    font-size: 0.88rem;
+    color: var(--faint);
+    border-left: 3px solid var(--guard);
+    padding-left: 12px;
+    max-width: 70ch;
+  }
+  .console {
+    margin-top: 2rem;
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    background: #0b0d12;
+    box-shadow: 0 30px 80px -40px rgb(94 234 212 / 0.25);
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line-2);
+  }
+  .run-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mode {
+    color: var(--guard);
+    border: 1px solid color-mix(in srgb, var(--guard) 50%, transparent);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interactive .body {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .left {
+    padding: 20px;
+    min-width: 0;
+  }
+  .email {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 0.95rem;
+  }
+  .email p {
+    margin: 0 0 6px;
+  }
+  .email span {
+    display: inline-block;
+    width: 64px;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  .email .text {
+    margin: 10px 0 0;
+    color: var(--muted);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 6px;
+  }
+  .controls .btn {
+    padding: 0.5em 1em;
+    font-size: 0.88rem;
+  }
+  .controls .btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .clock {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--line);
+  }
+  .ev {
+    position: relative;
+    margin: 0;
+    padding-left: 38px;
+    --c: var(--muted);
+  }
+  .ev + .ev {
+    margin-top: 6px;
+  }
+  .ev::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 15px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0b0d12;
+    border: 2px solid var(--c);
+  }
+  .k-tool_call { --c: var(--tool); }
+  .k-decision { --c: var(--model); }
+  .k-output { --c: var(--accent); }
+  .k-guard { --c: var(--guard); }
+  .s-hold { --c: var(--human); }
+  .ev-btn {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: default;
+  }
+  .ev-btn:focus-visible {
+    outline: 3px solid var(--guard);
+  }
+  .ev-time {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--faint);
+    min-width: 3.4em;
+  }
+  .ev-kind {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c);
+  }
+  .ev-title {
+    font-weight: 600;
+  }
+  .ev-tool {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--tool);
+    background: rgb(124 196 255 / 0.08);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+  .ev-detail {
+    padding: 0 10px 8px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .ev-detail p {
+    margin: 0;
+  }
+  details {
+    margin-top: 6px;
+  }
+  summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  pre {
+    margin: 8px 0 0;
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #cfd5e1;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  /* Interactive mode: steps appear one by one, details move to the inspector. */
+  /* Pending steps are dimmed by colour, not opacity, so text keeps 4.5:1 contrast. */
+  .interactive .ev:not(.on) {
+    --c: var(--line-2);
+  }
+  .interactive .ev:not(.on) .ev-title,
+  .interactive .ev:not(.on) .ev-kind,
+  .interactive .ev:not(.on) .ev-time,
+  .interactive .ev:not(.on) .ev-tool {
+    color: var(--faint);
+    background: none;
+  }
+  .interactive .ev.on .ev-btn {
+    cursor: pointer;
+  }
+  .interactive .ev.on .ev-btn:hover,
+  .interactive .ev.sel .ev-btn {
+    background: var(--panel);
+  }
+  .interactive .ev.on::before {
+    background: var(--c);
+  }
+  .interactive .ev-detail {
+    display: none;
+  }
+  .inspector {
+    border-left: 1px solid var(--line);
+    padding: 24px;
+    background: linear-gradient(180deg, #0e1117, #0b0d12);
+    min-width: 0;
+  }
+  .insp-kind {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .inspector[data-kind='guard'] .insp-kind { color: var(--guard); }
+  .inspector[data-status='hold'] .insp-kind { color: var(--human); }
+  .inspector h3 {
+    font-size: 1.25rem;
+  }
+  .inspector p {
+    color: var(--muted);
+  }
+  .insp-tool {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--tool) !important;
+  }
+  .inspector pre:empty {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .interactive .body {
+      grid-template-columns: 1fr;
+    }
+    .inspector {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .left {
+      padding: 14px;
+    }
+  }
+</style>

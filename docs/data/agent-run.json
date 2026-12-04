@@ -1,0 +1,156 @@
+{
+  "id": "email-responder-demo-run",
+  "title": "Email responder, one run in demo mode",
+  "disclaimer": "Scripted replay modelled on the email responder. The email, products, SKUs and prices are made up, and the tool and guard names are illustrative. No model is called.",
+  "mode": "demo",
+  "email": {
+    "from": "sara@example.com",
+    "subject": "Price for the 20 L dry bag and the trail stove?",
+    "body": "Hi, what do the 20 litre dry bag and the compact trail stove cost right now? If I buy both, is there anything else I need for the stove? Thanks, Sara"
+  },
+  "steps": [
+    {
+      "t": 0,
+      "kind": "input",
+      "title": "Email received",
+      "detail": "New message in the product queries inbox.",
+      "status": "ok"
+    },
+    {
+      "t": 700,
+      "kind": "tool_call",
+      "title": "Classify the email",
+      "tool": "classify_email",
+      "args": {
+        "subject": "Price for the 20 L dry bag and the trail stove?",
+        "labels": [
+          "product_query",
+          "order_status",
+          "complaint",
+          "spam",
+          "other"
+        ]
+      },
+      "result": {
+        "label": "product_query",
+        "products_mentioned": [
+          "20 litre dry bag",
+          "compact trail stove"
+        ]
+      },
+      "detail": "Labelled as a product query that names two products.",
+      "status": "ok"
+    },
+    {
+      "t": 1500,
+      "kind": "decision",
+      "title": "Should we reply?",
+      "detail": "Yes. It is a product query, it asks for prices, and the sender is a customer, not a mailing list.",
+      "status": "ok"
+    },
+    {
+      "t": 2300,
+      "kind": "tool_call",
+      "title": "Look up the dry bag",
+      "tool": "catalog.search",
+      "args": {
+        "query": "dry bag 20 litre",
+        "limit": 3
+      },
+      "result": [
+        {
+          "sku": "DB-20-BLK",
+          "name": "Roll-top dry bag, 20 L",
+          "price": 24.0,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "detail": "One exact match in the catalog.",
+      "status": "ok"
+    },
+    {
+      "t": 3200,
+      "kind": "tool_call",
+      "title": "Look up the stove",
+      "tool": "catalog.search",
+      "args": {
+        "query": "compact trail stove",
+        "limit": 3
+      },
+      "result": [
+        {
+          "sku": "ST-CMP-01",
+          "name": "Compact trail stove",
+          "price": 39.5,
+          "currency": "USD",
+          "in_stock": true,
+          "requires": [
+            "FUEL-230"
+          ]
+        }
+      ],
+      "detail": "Match found. The record says it needs a fuel canister.",
+      "status": "ok"
+    },
+    {
+      "t": 4000,
+      "kind": "tool_call",
+      "title": "Look up the required fuel",
+      "tool": "catalog.get",
+      "args": {
+        "sku": "FUEL-230"
+      },
+      "result": {
+        "sku": "FUEL-230",
+        "name": "Fuel canister, 230 g",
+        "price": 7.25,
+        "currency": "USD",
+        "in_stock": true
+      },
+      "detail": "Answers the second question with a catalog record, not a guess.",
+      "status": "ok"
+    },
+    {
+      "t": 5000,
+      "kind": "output",
+      "title": "Draft the reply",
+      "detail": "Hi Sara, the roll-top dry bag (20 L) is $24.00 and the compact trail stove is $39.50. The stove runs on a 230 g fuel canister, which is $7.25. All three are in stock. Best regards.",
+      "status": "ok"
+    },
+    {
+      "t": 6000,
+      "kind": "guard",
+      "title": "Price check",
+      "tool": "guard.prices_match_catalog",
+      "args": {
+        "prices_in_draft": [
+          24.0,
+          39.5,
+          7.25
+        ]
+      },
+      "result": {
+        "matched": 3,
+        "unmatched": 0
+      },
+      "detail": "Every price in the draft matches a catalog result from this run.",
+      "status": "ok"
+    },
+    {
+      "t": 6900,
+      "kind": "guard",
+      "title": "Mode check",
+      "tool": "guard.send_mode",
+      "args": {
+        "mode": "demo"
+      },
+      "result": {
+        "send": false,
+        "action": "save_draft_for_review"
+      },
+      "detail": "Demo mode. The draft is saved for a person to review. Nothing is sent.",
+      "status": "hold"
+    }
+  ]
+}

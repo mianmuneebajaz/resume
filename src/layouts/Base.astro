@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { profile } from '../content/profile';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path = '/', noindex = false } = Astro.props;
+const canonical = new URL(path, profile.siteUrl).href;
+const ogImage = new URL('/assets/img/og-image.png', profile.siteUrl).href;
+const ogAlt = 'Muneeb Ajaz, Forward Deployed AI Engineer. An agent graph from inbound work through tools and guards to a person.';
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${profile.siteUrl}#person`,
+  name: profile.name,
+  alternateName: 'Muhammad Muneeb Ajaz',
+  url: profile.siteUrl,
+  image: ogImage,
+  jobTitle: profile.role,
+  description: profile.description,
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Superior University' },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: 'Certified .NET Specialist',
+    recognizedBy: { '@type': 'Organization', name: 'EVS Lahore' },
+  },
+  worksFor: { '@type': 'Organization', name: 'Shuttle Health', url: 'https://www.shuttle.health/' },
+  knowsAbout: profile.knowsAbout,
+  sameAs: [profile.linkedin, profile.github],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HMN2HP1N79"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-HMN2HP1N79');
+    </script>
+    <script is:inline>
+      // Turn on scroll reveal only when JS runs and motion is allowed.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta name="theme-color" content="#08090c" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="profile:first_name" content="Muneeb" />
+    <meta property="profile:last_name" content="Ajaz" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <slot />
+  </body>
+</html>

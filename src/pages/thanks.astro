@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../content/profile';
+---
+
+<Base title={`Message sent | ${profile.name}`} description="Thank you for your message." path="/thanks/" noindex>
+  <main id="main" class="thanks wrap">
+    <p class="eyebrow">Message sent</p>
+    <h1>Thank you. I will reply by email.</h1>
+    <p class="lede">Your message reached me through the contact form. If it is urgent, email {profile.email}.</p>
+    <a class="btn primary" href="/">Back to the site</a>
+  </main>
+</Base>
+
+<style>
+  .thanks {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+</style>
