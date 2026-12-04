@@ -1,63 +1,93 @@
 # mianmuneebajaz.com
 
-Personal portfolio and resume site for Muneeb Ajaz, live at [mianmuneebajaz.com](https://mianmuneebajaz.com).
+Personal site for Muneeb Ajaz, forward deployed AI engineer, live at [mianmuneebajaz.com](https://mianmuneebajaz.com).
 
-It is a static, single page site based on the [Start Bootstrap Resume](https://startbootstrap.com/theme/resume) theme (Bootstrap 4, jQuery), with a custom skills section (filterable cards, search, keyboard shortcuts, orbit animation) and a tag cloud.
+It is a static single page built with [Astro](https://astro.build). Every section is prerendered to HTML, so crawlers and readers without JavaScript get the full text. Two small scripts add the interactive parts:
+
+- A Three.js scene in the hero: the agent graph (business inputs, agent, tools, guards, people) lights up as you scroll and tilts with the pointer. It loads after the page finishes loading, only when WebGL works and `prefers-reduced-motion` is not set. Otherwise an inline SVG of the same graph stays in place. The render loop stops when the hero is off screen or the tab is hidden, and the pixel ratio is capped at 2.
+- A scripted agent run: a replay of the email responder handling one message, played in the browser from `public/data/agent-run.json`. No model API is called.
 
 ## Layout
 
 ```
-docs/                 Deployed site (everything in here is served as is)
-  index.html          The page (skills grid and Core Expertise list are pre-rendered into it)
-  css/styles.css      GENERATED: purged + minified build of src/css/*.css plus icon CSS
-  webfonts/           GENERATED: Font Awesome subset fonts (only the icons the page uses)
-  js/scripts.js       Theme behaviour, skills section, tag cloud
-  assets/JQwcloud.js  jQuery word cloud plugin
-  assets/img/         profile.webp (sidebar photo), og-image.jpg (1200x630 social preview)
-  data/tags.txt       Words for the tag cloud, one per line
-  data/experiences.txt  Core Expertise items, one per line (pre-rendered into index.html)
-  robots.txt, sitemap.xml
-  favicon.ico         16/32/48 px icon
-  apple-touch-icon.png
-src/css/styles.css    Bootstrap 4.5 + Start Bootstrap Resume theme
-src/css/custom.css    Site specific styles, applied after the theme. Most edits go here.
-scripts/prerender.mjs Writes the skills grid and Core Expertise list into docs/index.html
-scripts/build.mjs     Builds docs/css/styles.css and docs/webfonts/
+src/
+  content/            Everything the page says. Edit these, not the components.
+    types.ts          Shapes for all content files (checked by `astro check`)
+    profile.ts        Name, role, headline, pitch, links, JSON-LD fields, and the
+                      "what does an engineer add" points
+    capabilities.ts   Capability map, grouped by outcome
+    caseStudies.ts    The four case studies, with architecture figures for all but the Anyway portal
+    experience.ts     Timeline, earlier client projects, education, open source
+    heroGraph.ts      Nodes and edges for the hero scene and its SVG fallback
+  components/         One Astro component per section, plus Figure.astro, which
+                      draws an architecture figure from case study data
+  layouts/Base.astro  <head>: title, meta, Open Graph, Twitter, Person JSON-LD,
+                      Google Analytics (G-HMN2HP1N79), canonical
+  pages/              index.astro, thanks.astro (form success page), 404.astro
+  scripts/heroScene.ts  The Three.js scene, loaded as a separate lazy chunk
+  styles/global.css   Colour tokens, type, buttons
+public/               Copied to docs/ as is
+  data/agent-run.json The scripted agent run (also prerendered into the page)
+  assets/img/og-image.png  1200x630 social image
+  robots.txt, sitemap.xml, favicon.ico, apple-touch-icon.png
+scripts/
+  check-build.mjs     Post-build checks (see below)
+  og-image.html       Source for the social image
+research/             Positioning, job posting and design research, the content
+                      source map, claims to confirm, proposed case studies.
+                      Not served.
+docs/                 Build output, published by Netlify. Committed.
 ```
 
-## Branches and deployment
+## Editing content
 
-- `site` holds the site code. Open pull requests against `site`; CI/CD deploys it automatically on merge.
-- `master` holds this README and the license only.
+Change the files in `src/content/`. A case study's architecture figure is data too, and optional: internal tools such as the Anyway portal leave it out and list features only. List its boxes in `nodes`, arrange them in `rows` (top to bottom, each row left to right) and connect them in `edges`. Before adding a factual claim, add its source to `research/content-sources.md`, and add anything Muneeb has not confirmed to `research/claims-to-confirm.md`.
 
-## Local development
+To change the demo, edit `public/data/agent-run.json`. Each step has a time `t` in milliseconds, a `kind` (`input`, `decision`, `tool_call`, `guard`, `output`), a title, a detail line and optional `tool`, `args`, `result` and `status` (`hold` marks the step that stops the send).
 
-Requirements: Node.js 18 or newer.
+## Build
 
-```sh
-npm install
-npm run build   # pre-render index.html, then regenerate docs/css/styles.css and docs/webfonts/
-npm run serve   # serve docs/ on http://localhost:5501
+Requirements: Node.js 22.23.4 or newer.
+
+```bash
+npm ci
 ```
 
-Any static file server works too, for example `python3 -m http.server 5501 --directory docs`. Serve from `docs/` so that `data/tags.txt` resolves.
+```bash
+npm run build
+```
 
-### When to rebuild
+`npm run build` runs `astro check` (type checks), `astro build` (writes the site to `docs/`), then `scripts/check-build.mjs`, which fails the build if any of these regress: the Netlify form and its honeypot, Google Analytics, canonical URL, Person JSON-LD, robots.txt, sitemap.xml, the og-image, a phone number or relocation text appearing, an em or en dash in the output, internal details of private tools (network, security, framework, database, MCP tool or model names), the employer named in the rule engine or Voice Ops case studies, an architecture figure on the Anyway portal case study, or first-load JavaScript (excluding the lazy Three.js chunk) reaching 250 KB gzipped.
 
-Run `npm run build` and commit the output whenever you:
+To work on the site with hot reload:
 
-- edit `skillsDatabase` / `categoryLabels` in `docs/js/scripts.js` or `docs/data/experiences.txt` (the pre-rendered HTML is regenerated so crawlers without JavaScript see the same content; `npm run prerender:check` fails if `index.html` is stale),
-- change anything in `src/css/`,
-- add or rename classes in `docs/index.html` or `docs/js/*.js` (unused CSS is purged, so new classes need a rebuild to get their styles),
-- use a new Font Awesome icon (`fas fa-*` / `fab fa-*`, v5.13 names). The build scans the HTML and JS for `fa-*` names and only ships those glyphs.
+```bash
+npm run dev
+```
 
-Classes that only appear at runtime and are not written literally in the HTML or JS must be added to the `safelist` in `scripts/build.mjs`.
+To serve the built site on http://localhost:5501:
 
-### Performance notes
+```bash
+npm run preview
+```
 
-- Third party scripts (jQuery, Bootstrap, jQuery Easing) load with `defer` and Subresource Integrity hashes. If you bump a version, update its `integrity` attribute (`curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A`).
-- Keep images close to their displayed size. The sidebar photo is a 256 px wide WebP with explicit `width`/`height` to avoid layout shift.
+## Deploy
+
+Netlify deploys the `site` branch. `netlify.toml` sets the build command to `npm run build`, the publish folder to `docs`, and Node 22. Open pull requests against `site`; merging deploys.
+
+The built `docs/` folder is also committed, so the site still deploys if the Netlify build command is ever turned off. Run `npm run build` and commit `docs/` with every change to keep the two in sync.
+
+The contact form is a Netlify Form named `contact`. Netlify finds it in the built HTML at deploy time. It has a honeypot field (`bot-field`). With JavaScript the form posts in place and shows a thank you message; without JavaScript it posts and lands on `/thanks/`. Submissions appear under Forms in the Netlify dashboard, where email notifications can be turned on.
+
+## Social image
+
+`public/assets/img/og-image.png` is a screenshot of `scripts/og-image.html` at 1200x630. After editing the HTML, open it in a browser with a 1200x630 viewport (for example Chrome DevTools device mode) and save a screenshot over the PNG.
+
+## Branches
+
+- `site` holds the site code and is what Netlify deploys.
+- `master` holds the old README and the license only.
 
 ## License
 
-GPL-3.0, see [LICENSE](LICENSE). Bootstrap and the Start Bootstrap theme are MIT licensed; Font Awesome Free fonts are SIL OFL 1.1.
+GPL-3.0, see [LICENSE](LICENSE). Astro and Three.js are MIT licensed.

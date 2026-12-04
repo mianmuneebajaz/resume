@@ -1,0 +1,205 @@
+---
+import { timeline, clientProjects, education, openSource } from '../content/experience';
+---
+
+<section class="section exp" id="experience" aria-labelledby="exp-title">
+  <div class="wrap">
+    <h2 id="exp-title">From .NET to front end to full stack to AI</h2>
+    <p class="lede">More than seven years of shipping software.</p>
+
+    <ol class="tl">
+      {
+        timeline.map((t) => (
+          <li class="tl-item">
+            <p class="period">{t.period}</p>
+            <div class="tl-card">
+              <h3>
+                {t.title}
+                {t.org && 'href' in t.org && (
+                  <>
+                    {' '}
+                    <a class="org" href={t.org.href} rel="noopener">
+                      {t.org.label}
+                    </a>
+                  </>
+                )}
+              </h3>
+              <p>{t.body}</p>
+              <ul class="tags">
+                {t.tags.map((x) => (
+                  <li class="tag">{x}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="cols">
+      <section aria-labelledby="clients-title">
+        <h3 id="clients-title">Earlier client projects</h3>
+        <ul class="plain">
+          {
+            clientProjects.map((p) => (
+              <li>
+                {p.href ? (
+                  <a href={p.href} rel="noopener">
+                    {p.name}
+                  </a>
+                ) : (
+                  <strong>{p.name}</strong>
+                )}
+                <span>{p.body}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="mt">Open source</h3>
+        <ul class="plain">
+          {
+            openSource.map((p) => (
+              <li>
+                <a href={p.href} rel="noopener">
+                  {p.name}
+                </a>
+                <span>{p.body}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="edu-title" id="education">
+        <h3 id="edu-title">Education</h3>
+        <ul class="plain">
+          {
+            education.map((e) => (
+              <li>
+                <strong>{e.school}</strong>
+                <span>{e.award}</span>
+                <span class="when">{e.period}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tl {
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 0;
+    position: relative;
+  }
+  .tl::before {
+    content: '';
+    position: absolute;
+    left: 150px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--line-2);
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 40px;
+    margin: 0;
+    position: relative;
+  }
+  .tl-item + .tl-item {
+    margin-top: 24px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 145px;
+    top: 26px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .period {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    padding-top: 20px;
+    margin: 0;
+  }
+  .tl-card {
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .tl-card h3 {
+    font-size: 1.2rem;
+  }
+  .org {
+    font-weight: 600;
+  }
+  .tl-card p {
+    color: var(--muted);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 4rem;
+  }
+  .cols h3 {
+    font-size: 1.15rem;
+  }
+  .mt {
+    margin-top: 2rem;
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+  }
+  .plain li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .plain span {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .plain .when {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--faint);
+  }
+  @media (max-width: 760px) {
+    .tl::before {
+      left: 7px;
+    }
+    .tl-item {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding-left: 32px;
+    }
+    .tl-item::before {
+      left: 2px;
+      top: 4px;
+    }
+    .period {
+      text-align: left;
+      padding-top: 0;
+    }
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

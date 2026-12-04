@@ -1,0 +1,203 @@
+---
+import { caseStudies } from '../content/caseStudies';
+import Figure from './Figure.astro';
+---
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 id="work-title">Four case studies</h2>
+    <nav class="toc" aria-label="Case studies">
+      {
+        caseStudies.map((c) => (
+          <a href={`#${c.id}`}>
+            {c.title}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  {
+    caseStudies.map((c) => (
+      <article class="case" id={c.id} aria-labelledby={`${c.id}-title`}>
+        <div class="wrap">
+          <header class="case-head">
+            <h3 id={`${c.id}-title`}>{c.title}</h3>
+            <p class="summary">{c.summary}</p>
+          </header>
+
+          <div class="case-grid">
+            <div class="col">
+              <section class="block">
+                <h4>Problem</h4>
+                <p>{c.problem}</p>
+              </section>
+              <section class="block">
+                <h4>Constraints</h4>
+                <ul>
+                  {c.constraints.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              </section>
+              {c.architecture && (
+                <section class="block">
+                  <h4>What I built</h4>
+                  <ul>
+                    {c.built.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+            <div class="col">
+              {c.architecture ? (
+                <section class="block">
+                  <h4>Architecture</h4>
+                  <Figure fig={c.architecture} id={`${c.id}-fig`} />
+                </section>
+              ) : (
+                <section class="block">
+                  <h4>Features</h4>
+                  <ul>
+                    {c.built.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <section class="block guard">
+                <h4>How quality is guarded</h4>
+                <ul>
+                  {c.quality.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <div class="case-foot">
+            <section class="block">
+              <h4>Outcome</h4>
+              <p>{c.outcome}</p>
+            </section>
+            <section class="block">
+              <h4>Decisions and tradeoffs</h4>
+              <ul>
+                {c.decisions.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            </section>
+            {c.stack ? (
+              <section class="block">
+                <h4>Stack</h4>
+                <ul class="tags">
+                  {c.stack.map((x) => (
+                    <li class="tag">{x}</li>
+                  ))}
+                </ul>
+                {c.repoNote && <p class="note">{c.repoNote}</p>}
+              </section>
+            ) : (
+              c.repoNote && <p class="note">{c.repoNote}</p>
+            )}
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+  .toc a {
+    padding: 10px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: var(--panel);
+  }
+  .toc a:hover {
+    border-color: var(--accent);
+  }
+  .case {
+    padding: clamp(56px, 8vw, 96px) 0 0;
+  }
+  .case + .case {
+    margin-top: clamp(40px, 6vw, 72px);
+    border-top: 1px dashed var(--line);
+  }
+  
+  .case-head h3 {
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  }
+  .summary {
+    font-size: 1.12rem;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .case-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 32px;
+    margin-top: 2rem;
+  }
+  .case-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: 32px;
+    margin-top: 8px;
+  }
+  .block {
+    margin-bottom: 24px;
+  }
+  .block h4 {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 0.8rem;
+  }
+  .block p,
+  .block li {
+    color: #cfd4de;
+    font-size: 0.98rem;
+  }
+  .guard {
+    padding: 16px 20px;
+    border: 1px solid color-mix(in srgb, var(--guard) 35%, var(--line));
+    border-radius: var(--radius);
+    background: rgb(251 191 90 / 0.04);
+  }
+  .guard h4 {
+    color: var(--guard);
+  }
+  .tags .tag {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .note {
+    margin-top: 12px;
+    font-size: 0.85rem !important;
+    color: var(--faint) !important;
+  }
+  @media (max-width: 960px) {
+    .case-grid,
+    .case-foot {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

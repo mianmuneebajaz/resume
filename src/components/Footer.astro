@@ -1,0 +1,35 @@
+---
+import { profile } from '../content/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="wrap row">
+    <p>© {year} {profile.name}. {profile.role}.</p>
+    <p>
+      <a href={profile.github} rel="noopener">GitHub</a>
+      <span aria-hidden="true"> · </span>
+      <a href={profile.linkedin} rel="noopener">LinkedIn</a>
+      <span aria-hidden="true"> · </span>
+      <a href="https://github.com/mianmuneebajaz/resume" rel="noopener">Site source</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    border-top: 1px solid var(--line);
+    padding: 32px 0;
+    color: var(--faint);
+    font-size: 0.9rem;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .row p {
+    margin: 0;
+  }
+</style>

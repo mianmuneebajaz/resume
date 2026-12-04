@@ -1,0 +1,76 @@
+---
+import { contributions } from '../content/profile';
+---
+
+<section class="section why" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title">When AI writes and validates the code, what does an engineer add?</h2>
+    <p class="lede">
+      Writing the code was never the slow part. The slow part is knowing which work to hand to a model, what a right answer looks
+      like, and what happens when the model is wrong. Companies know their own process, but most do not know which AI workflow
+      fits it. I go into the business, learn how the work runs, and ship the agent with its tools, guards
+      and evals.
+    </p>
+    <ol class="steps">
+      {
+        contributions.map((c) => (
+          <li class="step">
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+            <a class="evidence" href={c.evidence.href}>
+              Evidence: {c.evidence.label}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .why h2 {
+    max-width: 22ch;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .step {
+    margin: 0;
+    padding: 24px;
+    background: linear-gradient(180deg, var(--panel), var(--bg-2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+  }
+  .step + .step {
+    margin-top: 0;
+  }
+  .step h3 {
+    font-size: 1.15rem;
+  }
+  .step p {
+    color: var(--muted);
+    font-size: 0.97rem;
+    flex: 1;
+  }
+  .evidence {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  @media (max-width: 1000px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

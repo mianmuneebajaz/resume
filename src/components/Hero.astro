@@ -1,0 +1,203 @@
+---
+import { profile } from '../content/profile';
+import { heroNodes, heroEdges, kindColor } from '../content/heroGraph';
+
+// Project scene coordinates onto the fallback SVG.
+const W = 800;
+const H = 520;
+const sx = (x: number) => W / 2 + x * 98;
+const sy = (y: number) => H / 2 - y * 98;
+const byId = Object.fromEntries(heroNodes.map((n) => [n.id, n]));
+// Keep each label inside the viewBox: shift its centre in from the edge by
+// an estimate of half its width at 17px (about 9px per character).
+const labelDx = (x: number, label: string) => {
+  const half = (label.length * 9) / 2 + 6;
+  const cx = sx(x);
+  return Math.min(Math.max(cx, half), W - half) - cx;
+};
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="role">{profile.role}</p>
+      <h1 id="hero-title">{profile.headline}</h1>
+      <p class="lede">{profile.pitch}</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">Read the case studies</a>
+        <a class="btn" href="#demo">Watch an agent run</a>
+      </div>
+      <p class="meta"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    </div>
+
+    <figure class="hero-graph" data-hero-graph>
+      <div class="stage" aria-hidden="true">
+        <svg class="fallback" viewBox={`0 0 ${W} ${H}`} role="presentation" focusable="false">
+          {
+            heroEdges.map(([a, b]) => (
+              <line
+                x1={sx(byId[a].pos[0])}
+                y1={sy(byId[a].pos[1])}
+                x2={sx(byId[b].pos[0])}
+                y2={sy(byId[b].pos[1])}
+                stroke="#343a49"
+                stroke-width="2"
+              />
+            ))
+          }
+          {
+            heroNodes.map((n) => (
+              <g transform={`translate(${sx(n.pos[0])} ${sy(n.pos[1])})`}>
+                <circle r={n.kind === 'model' ? 26 : 14} fill={kindColor[n.kind]} fill-opacity="0.18" stroke={kindColor[n.kind]} stroke-width="2" />
+                <circle r={n.kind === 'model' ? 9 : 5} fill={kindColor[n.kind]} />
+                <text x={labelDx(n.pos[0], n.label)} y={n.kind === 'model' ? 48 : 34} text-anchor="middle" fill="#c9ced9" font-size="17" font-family="ui-sans-serif, system-ui, sans-serif">
+                  {n.label}
+                </text>
+              </g>
+            ))
+          }
+        </svg>
+        <div class="canvas-mount" data-canvas-mount></div>
+        <div class="labels" data-labels>
+          {heroNodes.map((n) => <span data-label={n.id} style={`--c:${kindColor[n.kind]}`}>{n.label}</span>)}
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<script>
+  // Load the Three.js scene after the page has loaded, only when WebGL works and the
+  // reader has not asked for reduced motion. Otherwise the SVG stays.
+  const root = document.querySelector<HTMLElement>('[data-hero-graph]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function webglOk(): boolean {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  }
+
+  function start() {
+    if (!root || reduce.matches || !webglOk()) return;
+    import('../scripts/heroScene').then((m) => m.mountHeroScene(root)).catch(() => {
+      root.classList.remove('live');
+    });
+  }
+
+  // Wait for the first sign of a reader (pointer, scroll, key or touch) after
+  // the page has loaded, so the 3D chunk never competes with first paint.
+  const events = ['pointermove', 'pointerdown', 'scroll', 'wheel', 'keydown', 'touchstart'] as const;
+  let started = false;
+  function once() {
+    if (started) return;
+    started = true;
+    events.forEach((e) => window.removeEventListener(e, once));
+    start();
+  }
+  function arm() {
+    events.forEach((e) => window.addEventListener(e, once, { passive: true }));
+  }
+  if (document.readyState === 'complete') arm();
+  else window.addEventListener('load', arm, { once: true });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 110px);
+    overflow: hidden;
+  }
+  .role {
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2rem, 3.7vw, 3.1rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.45em;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 1.6rem 0 1.4rem;
+  }
+  .meta {
+    font-size: 0.92rem;
+    margin: 0;
+  }
+  .hero-graph {
+    margin: 0;
+  }
+  .stage {
+    position: relative;
+    aspect-ratio: 800 / 520;
+    width: 100%;
+    overflow: hidden;
+  }
+  .fallback,
+  .canvas-mount,
+  .labels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fallback {
+    transition: opacity 0.6s ease;
+  }
+  .canvas-mount :global(canvas) {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+  .labels {
+    pointer-events: none;
+    display: none;
+  }
+  .labels span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, 0);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(8 9 12 / 0.6);
+    border: 1px solid transparent;
+    transition: color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .labels span.on {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--c) 60%, transparent);
+  }
+  :global(.live) .fallback {
+    opacity: 0;
+  }
+  :global(.live) .labels {
+    display: block;
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .labels span {
+      font-size: 0.7rem;
+      padding: 1px 6px;
+    }
+  }
+</style>

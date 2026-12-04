@@ -1,0 +1,193 @@
+---
+import type { ArchitectureFigure, FigureNode } from '../content/types';
+
+interface Props {
+  fig: ArchitectureFigure;
+  id: string;
+}
+const { fig, id } = Astro.props;
+
+const W = 700;
+const BW = 172;
+const BH = 58;
+const ROW = 118;
+const H = 30 + fig.rows.length * ROW - (ROW - BH) + 20;
+
+const pos = new Map<string, { x: number; y: number }>();
+fig.rows.forEach((row, r) => {
+  row.forEach((nid, i) => {
+    pos.set(nid, { x: ((i + 0.5) * W) / row.length, y: 30 + r * ROW + BH / 2 });
+  });
+});
+const node = (nid: string) => fig.nodes.find((n) => n.id === nid) as FigureNode;
+const color: Record<string, string> = {
+  input: '#a3a9b8',
+  model: '#b4a5ff',
+  tool: '#7cc4ff',
+  guard: '#fbbf5a',
+  human: '#f59eb8',
+  output: '#6ee7a0',
+  store: '#5eead4',
+};
+const kindName: Record<string, string> = {
+  input: 'input',
+  model: 'model',
+  tool: 'tool',
+  guard: 'guard',
+  human: 'person',
+  output: 'output',
+  store: 'data',
+};
+
+function path(a: string, b: string) {
+  const p = pos.get(a)!;
+  const q = pos.get(b)!;
+  if (Math.abs(p.y - q.y) < 1) {
+    const dir = q.x > p.x ? 1 : -1;
+    const x1 = p.x + (dir * BW) / 2;
+    const x2 = q.x - (dir * BW) / 2 - dir * 4;
+    return { d: `M${x1},${p.y} L${x2},${q.y}`, mx: (x1 + x2) / 2, my: p.y - 8 };
+  }
+  const down = q.y > p.y ? 1 : -1;
+  const y1 = p.y + (down * BH) / 2;
+  const y2 = q.y - (down * BH) / 2 - down * 4;
+  const my = (y1 + y2) / 2;
+  return { d: `M${p.x},${y1} C${p.x},${my} ${q.x},${my} ${q.x},${y2}`, mx: (p.x + q.x) / 2, my: my - 6 };
+}
+const ordered = fig.rows.flat().map(node);
+---
+
+<figure class="arch" aria-labelledby={`${id}-cap`}>
+  <svg class="arch-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-cap ${id}-desc`}>
+    <desc id={`${id}-desc`}>
+      {fig.edges.map((e) => `${node(e.from).label} to ${node(e.to).label}${e.label ? ` (${e.label})` : ''}.`).join(' ')}
+    </desc>
+    <defs>
+      <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#6b7387"></path>
+      </marker>
+    </defs>
+    {
+      fig.edges.map((e) => {
+        const p = path(e.from, e.to);
+        return (
+          <g>
+            <path d={p.d} fill="none" stroke="#4b5568" stroke-width="1.6" marker-end={`url(#${id}-arrow)`} />
+            {e.label && (
+              <text x={p.mx} y={p.my} text-anchor="middle" font-size="12" fill="#a3a9b8" font-family="ui-monospace, monospace">
+                {e.label}
+              </text>
+            )}
+          </g>
+        );
+      })
+    }
+    {
+      fig.rows.flat().map((nid) => {
+        const n = node(nid);
+        const p = pos.get(nid)!;
+        const c = color[n.kind ?? 'tool'];
+        return (
+          <g transform={`translate(${p.x - BW / 2} ${p.y - BH / 2})`}>
+            <rect width={BW} height={BH} rx="10" fill="#12151c" stroke={c} stroke-width="1.4" />
+            <text x={BW / 2} y={n.note ? 25 : 34} text-anchor="middle" font-size="14.5" font-weight="600" fill="#eceef3" font-family="ui-sans-serif, system-ui, sans-serif">
+              {n.label}
+            </text>
+            {n.note && (
+              <text x={BW / 2} y="43" text-anchor="middle" font-size="11.5" fill="#a3a9b8" font-family="ui-sans-serif, system-ui, sans-serif">
+                {n.note}
+              </text>
+            )}
+          </g>
+        );
+      })
+    }
+  </svg>
+  <ol class="arch-list">
+    {
+      ordered.map((n) => (
+        <li style={`--c:${color[n.kind ?? 'tool']}`}>
+          <span class="k">{kindName[n.kind ?? 'tool']}</span>
+          <span class="l">{n.label}</span>
+          {n.note && <span class="n">{n.note}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption id={`${id}-cap`}>{fig.caption}</figcaption>
+</figure>
+
+<style>
+  .arch {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background:
+      linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
+      radial-gradient(circle at 1px 1px, #1d212b 1px, transparent 0) 0 0 / 18px 18px;
+    background-blend-mode: normal;
+  }
+  .arch-svg {
+    width: 100%;
+    height: auto;
+  }
+  .arch-list {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .arch-list li {
+    position: relative;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: var(--panel);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    align-items: baseline;
+  }
+  .arch-list li + li {
+    margin-top: 16px;
+  }
+  .arch-list li + li::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: -16px;
+    height: 16px;
+    width: 2px;
+    background: var(--line-2);
+  }
+  .arch-list .k {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c);
+  }
+  .arch-list .l {
+    font-weight: 600;
+  }
+  .arch-list .n {
+    color: var(--muted);
+    font-size: 0.85rem;
+    flex-basis: 100%;
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: var(--faint);
+  }
+  @media (max-width: 560px) {
+    .arch-svg {
+      display: none;
+    }
+    .arch-list {
+      display: block;
+    }
+  }
+</style>
