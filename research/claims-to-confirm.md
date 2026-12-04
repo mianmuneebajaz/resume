@@ -53,7 +53,7 @@ These outcome lines have no metric because none was given. A number for any of t
 The site describes these and links none of them. Confirm each may be described:
 
 - [ ] agent-box-portal ("Anyway"), described by features only.
-- [ ] The agent setup for your employer project (sample cards, checks before review), described only as features of the Anyway portal.
+- [ ] The agent setup for your employer project (checks before review, data checks on every change), described only as features.
 - [ ] anyway-chrome (Chrome extension).
 - [ ] shuttle-watch (desktop app that shows service health, logs, error reports, alarms and deploys on one screen).
 - [ ] pr-autopilot (only as "dry run modes" in the capability map).
