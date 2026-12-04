@@ -42,8 +42,8 @@ export const contributions: Contribution[] = [
   {
     title: 'Decide what "correct" means before shipping',
     body:
-      'A model that writes code or email still needs someone to define a right answer. I write that down as evals, sample cards and guard checks, so a change either passes or it does not.',
-    evidence: { label: 'The Anyway portal: sample cards and review checks', href: '#case-harness' },
+      'A model that writes code or email still needs someone to define a right answer. I write that down as checks and guard steps, so a change either passes or it does not, and every card stops for a person before merge.',
+    evidence: { label: 'The Anyway portal: checks and review before merge', href: '#case-harness' },
   },
   {
     title: 'Build the harness around the model',
