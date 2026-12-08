@@ -21,7 +21,8 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="texture" aria-hidden="true">
+  <div class="texture" aria-hidden="true" data-field>
+    <canvas data-field-canvas></canvas>
     <pre>{texture}</pre>
     {traces.map((t) => <span style={`--c:${t.c};left:${t.x};top:${t.y}`}>{t.text}</span>)}
   </div>
@@ -59,9 +60,8 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
           }
         </div>
 
-        <div class="swarm" aria-hidden="true">
-          <canvas data-swarm></canvas>
-          <p class="swarm-word" data-swarm-word>{caseStudies[0].word}.</p>
+        <div class="swarm" aria-hidden="true" data-slot data-word={`${caseStudies[0].word}.`}>
+          <p class="slot-word" data-swarm-word>{caseStudies[0].word}.</p>
         </div>
 
         {
@@ -91,6 +91,18 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
   const root = document.querySelector<HTMLElement>('[data-showcase]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Background field: flickering characters, a drifting light, and work events
+  // that decode out of the noise, glow for a moment and dissolve again.
+  const fieldEl = document.querySelector<HTMLElement>('[data-field]');
+  const fieldCanvas = fieldEl?.querySelector<HTMLCanvasElement>('[data-field-canvas]');
+  const fieldCtx = fieldCanvas?.getContext('2d');
+  if (fieldEl && fieldCanvas && fieldCtx) {
+    document.fonts.load('13px "Departure Mono"').finally(() => {
+      makeField(fieldEl, fieldCanvas, fieldCtx, reduce);
+      fieldEl.classList.add('field-on');
+    });
+  }
+
   if (root) {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
@@ -100,7 +112,7 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
     let autoplay = !reduce;
     let timer = 0;
     const DWELL = 7000;
-    let swarm: { show: (word: string) => void; setActive: (on: boolean) => void } | null = null;
+    const slot = root.querySelector<HTMLElement>('[data-slot]');
 
     function select(i: number, focus = false) {
       current = (i + tabs.length) % tabs.length;
@@ -112,7 +124,8 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
       panels.forEach((p, j) => (p.hidden = j !== current));
       const word = tabs[current].dataset.word ?? '';
       if (wordEl) wordEl.textContent = `${word}.`;
-      swarm?.show(`${word}.`);
+      if (slot) slot.dataset.word = `${word}.`;
+      window.dispatchEvent(new Event('swarm:update'));
       if (focus) tabs[current].focus();
       schedule();
     }
@@ -151,19 +164,9 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
 
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      swarm?.setActive(visible);
       shader?.setActive(visible);
       schedule();
     }).observe(root);
-
-    // Particles that gather into the word for the selected use case.
-    const canvas = root.querySelector<HTMLCanvasElement>('[data-swarm]');
-    const ctx = canvas?.getContext('2d');
-    if (canvas && ctx) {
-      swarm = makeSwarm(canvas, ctx, reduce);
-      root.classList.add('swarm-on');
-      document.fonts.load('400 120px "Newsreader Variable"').finally(() => swarm!.show(`${tabs[0].dataset.word}.`));
-    }
 
     // The moving colour field that shows as the card's border.
     let shader: { setActive: (on: boolean) => void } | null = null;
@@ -176,175 +179,218 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
     else window.addEventListener('load', start, { once: true });
 
     document.addEventListener('visibilitychange', () => {
-      const on = !document.hidden && visible;
-      swarm?.setActive(on);
-      shader?.setActive(on);
+      shader?.setActive(!document.hidden && visible);
     });
 
     schedule();
   }
 
-  function makeSwarm(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, still: boolean) {
-    const COLORS = ['#b4befe', '#89b4fa', '#cdd6f4', '#fab387'];
-    const WEIGHTS = [0.5, 0.3, 0.12, 0.08];
-    let N = 0;
+  function makeField(host: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, still: boolean) {
+    const GLYPHS = '~!@#$%^&*()_+{}[]|<>?/=;:.,0123456789abcdefghijklmnopqrstuvwxyz';
+    const EVENTS: [string, string][] = [
+      ['email · answered', '#89b4fa'],
+      ['price · checked', '#89dceb'],
+      ['order · ready to ship', '#a6e3a1'],
+      ['order · payment failed', '#f38ba8'],
+      ['draft · held for review', '#f9e2af'],
+      ['call · date agreed', '#a6e3a1'],
+      ['call · no answer', '#f38ba8'],
+      ['email · not a question · skipped', '#9399b2'],
+      ['change · approved', '#b4befe'],
+      ['task · sent back for a fix', '#f9e2af'],
+      ['prices · 3 of 3 matched', '#89dceb'],
+      ['patient · details collected', '#a6e3a1'],
+      ['order · address missing', '#f9e2af'],
+      ['reply · sent', '#89b4fa'],
+    ];
+    const FONT = 13;
+    const LH = 20;
+    const LEVELS = 7;
+    const IN = 450;
+    const OUT = 550;
+    type Ev = { text: string; color: string; r: number; c: number; born: number; hold: number };
     let w = 0;
     let h = 0;
-    let dpr = 1;
-    let xs = new Float32Array(0);
-    let ys = new Float32Array(0);
-    let vx = new Float32Array(0);
-    let vy = new Float32Array(0);
-    let tx = new Float32Array(0);
-    let ty = new Float32Array(0);
-    let col = new Uint8Array(0);
-    let word = '';
+    let cw = 7.8;
+    let cols = 0;
+    let rows = 0;
+    let grid: string[] = [];
+    let events: Ev[] = [];
+    let lx = 0.18;
+    let ly = 0.3;
+    let tx = 0.18;
+    let ty = 0.3;
+    let pointer = false;
+    let nextSpawn = 0;
+    let nextDrift = 0;
+    let last = 0;
     let raf = 0;
     let active = true;
-    let mx = -9999;
-    let my = -9999;
+    const rg = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    const font = `${FONT}px "Departure Mono", ui-monospace, monospace`;
 
     function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = host.clientWidth;
+      h = host.clientHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(4200, Math.max(1200, (w * h) / 42)));
-      if (n !== N) {
-        N = n;
-        xs = new Float32Array(N);
-        ys = new Float32Array(N);
-        vx = new Float32Array(N);
-        vy = new Float32Array(N);
-        tx = new Float32Array(N);
-        ty = new Float32Array(N);
-        col = new Uint8Array(N);
-        for (let i = 0; i < N; i++) {
-          xs[i] = Math.random() * w;
-          ys[i] = Math.random() * h;
-          let r = Math.random();
-          let k = 0;
-          while (k < WEIGHTS.length - 1 && r > WEIGHTS[k]) r -= WEIGHTS[k++];
-          col[i] = k;
+      ctx.font = font;
+      cw = ctx.measureText('M').width || 7.8;
+      cols = Math.ceil(w / cw);
+      rows = Math.ceil(h / LH);
+      grid = Array.from({ length: cols * rows }, () => (Math.random() < 0.42 ? rg() : ' '));
+      events = [];
+    }
+
+    function spawn(now: number) {
+      if (w < 700 || events.length >= 5) return;
+      const [text, color] = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+      const len = text.length;
+      const left = Math.random() < 0.5;
+      const lo = left ? 1 : Math.floor(cols * 0.77);
+      const hi = left ? Math.floor(cols * 0.21) - len : cols - len - 1;
+      if (hi <= lo) return;
+      for (let tries = 0; tries < 8; tries++) {
+        const r = 1 + Math.floor(Math.random() * Math.max(1, rows * 0.62));
+        const c = lo + Math.floor(Math.random() * (hi - lo));
+        const clash = events.some((e) => Math.abs(e.r - r) < 2 && c < e.c + e.text.length + 2 && e.c < c + len + 2);
+        if (!clash) {
+          events.push({ text, color, r, c, born: now, hold: 1500 + Math.random() * 1500 });
+          return;
         }
       }
     }
 
-    function targets(text: string) {
-      const off = document.createElement('canvas');
-      off.width = Math.max(1, Math.round(w));
-      off.height = Math.max(1, Math.round(h));
-      const o = off.getContext('2d', { willReadFrequently: true });
-      if (!o) return;
-      let fs = h * 0.92;
-      o.font = `400 ${fs}px "Newsreader Variable", Georgia, serif`;
-      const mw = o.measureText(text).width;
-      if (mw > w * 0.9) fs *= (w * 0.9) / mw;
-      o.font = `400 ${fs}px "Newsreader Variable", Georgia, serif`;
-      o.textAlign = 'center';
-      o.textBaseline = 'middle';
-      o.fillStyle = '#fff';
-      o.fillText(text, w / 2, h * 0.47);
-      const data = o.getImageData(0, 0, off.width, off.height).data;
-      const pts: number[] = [];
-      const gap = 2;
-      for (let y = 0; y < off.height; y += gap)
-        for (let x = 0; x < off.width; x += gap) if (data[(y * off.width + x) * 4 + 3] > 140) pts.push(x, y);
-      const count = pts.length / 2;
-      if (!count) return;
-      for (let i = 0; i < N; i++) {
-        const k = Math.floor(Math.random() * count) * 2;
-        tx[i] = pts[k] + (Math.random() - 0.5) * 1.6;
-        ty[i] = pts[k + 1] + (Math.random() - 0.5) * 1.6;
-        // A small kick so the swarm visibly lifts off before it regroups.
-        vx[i] += (Math.random() - 0.5) * 6;
-        vy[i] += (Math.random() - 0.5) * 6;
-      }
-    }
-
-    function draw() {
+    function draw(now: number) {
       ctx.clearRect(0, 0, w, h);
-      for (let c = 0; c < COLORS.length; c++) {
-        ctx.fillStyle = COLORS[c];
-        for (let i = 0; i < N; i++) if (col[i] === c) ctx.fillRect(xs[i], ys[i], 1.6, 1.6);
+      ctx.font = font;
+      ctx.textBaseline = 'top';
+      // The light eases toward the pointer, or drifts on its own.
+      lx += (tx - lx) * 0.04;
+      ly += (ty - ly) * 0.04;
+      const px = lx * w;
+      const py = ly * h;
+      const R = Math.max(w, h) * 0.32;
+      const buckets: number[][] = Array.from({ length: LEVELS }, () => []);
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          if (grid[i] === ' ') continue;
+          const dx = c * cw - px;
+          const dy = r * LH - py;
+          const d = Math.sqrt(dx * dx + dy * dy) / R;
+          const lvl = d >= 1 ? 0 : Math.min(LEVELS - 1, Math.floor((1 - d) * LEVELS));
+          buckets[lvl].push(i);
+        }
+      }
+      for (let l = 0; l < LEVELS; l++) {
+        ctx.fillStyle = `rgba(205,214,244,${0.07 + l * 0.045})`;
+        for (const i of buckets[l]) ctx.fillText(grid[i], (i % cols) * cw, Math.floor(i / cols) * LH + 3);
+      }
+      events = events.filter((e) => now - e.born < IN + e.hold + OUT);
+      for (const e of events) {
+        const t = now - e.born;
+        const len = e.text.length;
+        const x = e.c * cw;
+        const y = e.r * LH;
+        const fadeOut = t > IN + e.hold ? (t - IN - e.hold) / OUT : 0;
+        ctx.fillStyle = `rgba(17,17,27,${0.9 * (1 - fadeOut)})`;
+        ctx.fillRect(x - 4, y, len * cw + 8, LH);
+        ctx.shadowColor = e.color;
+        ctx.shadowBlur = 10;
+        for (let k = 0; k < len; k++) {
+          const ch = e.text[k];
+          if (ch === ' ') continue;
+          const revealAt = (k / len) * IN;
+          const goneAt = IN + e.hold + (k / len) * OUT;
+          const x0 = x + k * cw;
+          if (t < revealAt || t > goneAt) {
+            // Not decoded yet, or already dissolving: a random glyph in the event colour, dim.
+            if (t > goneAt + OUT * 0.6) continue;
+            ctx.globalAlpha = 0.45;
+            ctx.fillStyle = e.color;
+            ctx.fillText(rg(), x0, y + 3);
+          } else {
+            ctx.globalAlpha = 0.95;
+            ctx.fillStyle = e.color;
+            ctx.fillText(ch, x0, y + 3);
+          }
+        }
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
       }
     }
 
-    function frame() {
+    function frame(now: number) {
       raf = 0;
-      const R = 70;
-      for (let i = 0; i < N; i++) {
-        let ax = (tx[i] - xs[i]) * 0.018;
-        let ay = (ty[i] - ys[i]) * 0.018;
-        const dx = xs[i] - mx;
-        const dy = ys[i] - my;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < R * R) {
-          const d = Math.sqrt(d2) || 1;
-          const f = (1 - d / R) * 2.4;
-          ax += (dx / d) * f;
-          ay += (dy / d) * f;
+      if (now - last > 50) {
+        last = now;
+        // Flicker: a few cells change every tick.
+        const n = Math.ceil(grid.length * 0.006);
+        for (let k = 0; k < n; k++) {
+          const i = Math.floor(Math.random() * grid.length);
+          grid[i] = Math.random() < 0.42 ? rg() : ' ';
         }
-        vx[i] = (vx[i] + ax + (Math.random() - 0.5) * 0.12) * 0.86;
-        vy[i] = (vy[i] + ay + (Math.random() - 0.5) * 0.12) * 0.86;
-        xs[i] += vx[i];
-        ys[i] += vy[i];
+        if (now > nextSpawn) {
+          spawn(now);
+          nextSpawn = now + 650 + Math.random() * 700;
+        }
+        if (!pointer && now > nextDrift) {
+          tx = Math.random() < 0.5 ? 0.08 + Math.random() * 0.2 : 0.72 + Math.random() * 0.2;
+          ty = 0.12 + Math.random() * 0.5;
+          nextDrift = now + 4000 + Math.random() * 3000;
+        }
+        draw(now);
       }
-      draw();
       if (active) raf = requestAnimationFrame(frame);
     }
 
-    function settle() {
-      for (let i = 0; i < N; i++) {
-        xs[i] = tx[i];
-        ys[i] = ty[i];
+    const hero = host.closest('section') ?? host;
+    hero.addEventListener('pointermove', (e) => {
+      const r = host.getBoundingClientRect();
+      tx = ((e as PointerEvent).clientX - r.left) / r.width;
+      ty = ((e as PointerEvent).clientY - r.top) / r.height;
+      pointer = true;
+    });
+    hero.addEventListener('pointerleave', () => {
+      pointer = false;
+      nextDrift = 0;
+    });
+
+    function setActive(on: boolean) {
+      active = on && !still;
+      if (active && !raf) raf = requestAnimationFrame(frame);
+      if (!active && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
       }
-      draw();
     }
 
-    function run() {
-      if (still) settle();
-      else if (!raf && active) raf = requestAnimationFrame(frame);
+    function stillFrame() {
+      const now = performance.now();
+      for (let k = 0; k < 4; k++) spawn(now - IN);
+      events.forEach((e) => (e.hold = 1e9));
+      draw(now);
     }
-
-    canvas.addEventListener('pointermove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      mx = e.clientX - r.left;
-      my = e.clientY - r.top;
-    });
-    canvas.addEventListener('pointerleave', () => {
-      mx = -9999;
-      my = -9999;
-    });
 
     let resizeTimer = 0;
     new ResizeObserver(() => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         size();
-        if (word) targets(word);
-        run();
-      }, 100);
-    }).observe(canvas);
+        if (still) stillFrame();
+      }, 120);
+    }).observe(host);
+    new IntersectionObserver(([e]) => setActive(e.isIntersecting && !document.hidden)).observe(host);
+    document.addEventListener('visibilitychange', () => setActive(!document.hidden));
 
     size();
-    return {
-      show(next: string) {
-        word = next;
-        targets(next);
-        run();
-      },
-      setActive(on: boolean) {
-        active = on;
-        if (on) run();
-        else if (raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-        }
-      },
-    };
+    if (still) stillFrame();
+    else setActive(true);
   }
 
   function makeShader(canvas: HTMLCanvasElement, still: boolean) {
@@ -444,10 +490,18 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
     overflow: hidden;
     pointer-events: none;
     user-select: none;
-    -webkit-mask-image: radial-gradient(ellipse 46% 52% at 50% 40%, transparent 55%, #000 100%), linear-gradient(#000 60%, transparent);
-    mask-image: radial-gradient(ellipse 46% 52% at 50% 40%, transparent 55%, #000 100%), linear-gradient(#000 60%, transparent);
+    -webkit-mask-image: radial-gradient(ellipse 46% 52% at 50% 40%, rgb(0 0 0 / 0.18) 45%, #000 100%), linear-gradient(#000 60%, transparent);
+    mask-image: radial-gradient(ellipse 46% 52% at 50% 40%, rgb(0 0 0 / 0.18) 45%, #000 100%), linear-gradient(#000 60%, transparent);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
+  }
+  .texture canvas {
+    position: absolute;
+    inset: 0;
+  }
+  :global(.field-on) > pre,
+  :global(.field-on) > span {
+    display: none;
   }
   .texture pre {
     margin: 0;
@@ -599,28 +653,6 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
     position: relative;
     height: clamp(120px, 24vw, 220px);
     margin: 10px 0 4px;
-  }
-  .swarm canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .swarm-word {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(4rem, 15vw, 9rem);
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--accent-2);
-  }
-  :global(.swarm-on) .swarm-word {
-    visibility: hidden;
   }
   .panel-lead {
     text-align: center;

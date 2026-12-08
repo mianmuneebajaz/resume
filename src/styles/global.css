@@ -301,6 +301,36 @@ kbd {
   margin-top: 0;
 }
 
+/* Word anchors for the page particle swarm. The text shows when the swarm
+   does not run (no JavaScript or reduced motion). */
+[data-slot] {
+  position: relative;
+}
+
+.slot-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--slot-size, clamp(4rem, 15vw, 9rem));
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+[data-align='left'] .slot-word {
+  justify-content: flex-start;
+}
+
+.swarm-on .slot-word {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

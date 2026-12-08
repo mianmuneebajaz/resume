@@ -16,8 +16,9 @@ must(html.includes('name="form-name" value="contact"'), 'form-name input missing
 must(html.includes('"@type":"Person"'), 'Person JSON-LD missing');
 must(!/\+92|3081694965|tel:/.test(html), 'phone number found');
 must(!/relocat|visa|work authori[sz]ation|sponsorship/i.test(html), 'relocation or work authorization text found');
-// Internal tools are described by features only.
-const internals = /tailscale|fastify|drizzle|dockerode|chakra|socket proxy|AES-256|127\.0\.0\.1|agent sdk|agentbox|kb_note|6,100|claude-(haiku|opus|sonnet)|claude code|codex|mcp servers for|token-like|credential-like|agent prompts|stand-in agent|worktree per task|evidence rules|sample cards|eval set/i;
+// Internal tools are described by features only. Naming the assistants that
+// connect to Anyway (Claude Code, Codex) is allowed; model ids are not.
+const internals = /tailscale|fastify|drizzle|dockerode|chakra|socket proxy|AES-256|127\.0\.0\.1|agent sdk|agentbox|kb_note|6,100|claude-(haiku|opus|sonnet)|mcp servers for|token-like|credential-like|agent prompts|stand-in agent|worktree per task|evidence rules|sample cards|eval set/i;
 for (const f of walk(out).filter((f) => /\.(html|json)$/.test(f))) {
   const m = readFileSync(f, 'utf8').match(internals);
   if (m) errors.push(`internal detail "${m[0]}" in ${f}`);

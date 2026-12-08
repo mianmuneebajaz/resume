@@ -37,7 +37,7 @@ export const caseStudies: CaseStudy[] = [
       'Demo mode lets a person read real drafts against real email before live mode is switched on.',
     ],
     outcome:
-      'Product questions get a drafted answer with catalog prices, and the business chooses when to let it send. Moving from demo to live is a setting, not a rebuild.',
+      'Customers get an answer with the right prices, and the business decides when replies go out on their own.',
     decisions: [
       'Put the send decision behind a mode switch at the very end, so demo runs exercise the full pipeline.',
       'Keep price lookup as a tool call instead of putting the catalog in the prompt. 100,000 products do not fit, and prices change.',
@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
       'Rules run inside the platform, so order data never leaves it.',
     ],
     outcome:
-      'Support agents work from cards that show which orders need action, and support staff change the rules behind those cards themselves.',
+      'The team sees which orders need action at a glance, and changes the rules themselves when the business changes.',
     decisions: [
       'Rules are data that staff edit, not code that engineers deploy. That moves the feedback loop to the people closest to the work.',
       'Colour carries the priority, so a support agent scanning a queue sees it before reading a word.',
@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
       'Patient data is handled under health data rules.',
     ],
     outcome:
-      'Follow up calls run without a staff member dialling, and each call is built to end with the patient\'s data or a deadline the patient agreed to.',
+      'Follow up calls happen without anyone on the team dialling, and each one ends with the details or an agreed date.',
     decisions: [
       'Ask for a commitment to a deadline, not only for the data. A patient who agrees to a date gives the team something to follow up on.',
       'Keep use case questions as configuration, so a new use case does not need a new voice agent.',
@@ -162,7 +162,7 @@ export const caseStudies: CaseStudy[] = [
       'Each project\'s agents see only that project\'s workspace.',
     ],
     outcome:
-      'Agents run cards from backlog to pull request while the browser is closed, and every card stops for a person before merge.',
+      'Tasks get done while nobody is watching, and nothing goes live until a person has checked it.',
     decisions: [
       'A workspace belongs to the project, not to one session, so a new session picks up where the last one stopped.',
       'Each project keeps its own instructions, so one project\'s rules do not leak into another.',

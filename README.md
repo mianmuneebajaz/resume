@@ -4,7 +4,9 @@ Personal site for Muneeb Ajaz, applied AI engineering lead, live at [mianmuneeba
 
 It is a static single page built with [Astro](https://astro.build). Every section is prerendered to HTML, so crawlers and readers without JavaScript get the full text. Two small scripts add the interactive parts:
 
-- The hero showcase: a card on a moving WebGL colour field that shows as its border, with tabs for each use case. A 2D canvas of particles gathers into the use case's word ("emails.", "orders.", "calls.", "code.") and scatters away from the pointer, and three plain-language steps explain what the AI does. The tabs advance on their own until the reader uses them. Both loops stop when the card is off screen or the tab is hidden. With `prefers-reduced-motion` the particles and the colour field are drawn once and nothing advances. Without JavaScript the first use case shows with the word in plain text.
+- The hero background: a canvas of characters that flicker under a drifting light (it follows the pointer), with work events such as "email · answered" or "order · payment failed" that decode out of the noise, glow and dissolve.
+- The hero showcase: a card on a moving WebGL colour field that shows as its border, with tabs for each use case and three plain-language steps that explain what the AI does.
+- The page swarm (`Swarm.astro`): one fixed canvas of particles that gathers into the word of the anchor (`data-slot`) nearest the middle of the screen. Anchors sit in the hero card ("emails.", "orders.", "calls.", "code.", set by the tabs), beside each case study and above the contact form ("hello."). As the page scrolls the particles follow their anchor and stream to the next one, and they scatter away from the pointer. The tabs advance on their own until the reader uses them. The loops stop when off screen or when the tab is hidden. With `prefers-reduced-motion` the swarm does not run, the field and colour border are drawn once, and nothing advances. Without JavaScript, or with reduced motion, each anchor shows its word as plain text.
 - Case study cells: a small animated mock interface beside each case study (an email draft, colour-coded orders, a call in progress, and the Anyway connect card). They are CSS animations that play only while on screen.
 - A scripted agent run: a replay of the email responder handling one message, played in the browser from `public/data/agent-run.json`. No model API is called.
 
@@ -17,8 +19,10 @@ src/
     profile.ts        Name, role, headline, pitch, links, JSON-LD fields, and the
                       "what does an engineer add" points
     capabilities.ts   Capability map, grouped by outcome
-    caseStudies.ts    The four case studies: the plain-language word, lead, paragraph and
-                      hero steps, then the technical detail shown under "How it was built"
+    caseStudies.ts    The four case studies: the plain-language word, lead, paragraph,
+                      hero steps and result shown on the page, then technical notes
+                      (problem, constraints, decisions, stack) kept for interviews and
+                      not rendered
     experience.ts     Timeline, earlier client projects, education, open source
   components/         One Astro component per section, plus CaseCell.astro, the
                       animated picture beside each case study
@@ -57,7 +61,7 @@ npm ci
 npm run build
 ```
 
-`npm run build` runs `astro check` (type checks), `astro build` (writes the site to `docs/`), then `scripts/check-build.mjs`, which fails the build if any of these regress: the Netlify form and its honeypot, Google Analytics, canonical URL, Person JSON-LD, robots.txt, sitemap.xml, the og-image, a phone number or relocation text appearing, an em or en dash in the output, internal details of private tools (network, security, framework, database, MCP tool or model names), the employer named in the rule engine or Voice Ops case studies, an architecture figure on the Anyway portal case study, or first-load JavaScript reaching 250 KB gzipped.
+`npm run build` runs `astro check` (type checks), `astro build` (writes the site to `docs/`), then `scripts/check-build.mjs`, which fails the build if any of these regress: the Netlify form and its honeypot, Google Analytics, canonical URL, Person JSON-LD, robots.txt, sitemap.xml, the og-image, a phone number or relocation text appearing, an em or en dash in the output, internal details of private tools (network, security, framework, database, MCP tool names or model ids; naming Claude Code and Codex as assistants is allowed), the employer named in the rule engine or Voice Ops case studies, an architecture figure on the Anyway portal case study, or first-load JavaScript reaching 250 KB gzipped.
 
 To work on the site with hot reload:
 

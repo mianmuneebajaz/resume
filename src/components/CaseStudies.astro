@@ -20,6 +20,9 @@ import CaseCell from './CaseCell.astro';
         <div class="wrap">
           <div class="case-main">
             <div class="case-copy">
+              <div class="case-slot" aria-hidden="true" data-slot data-align="left" data-word={`${c.word}.`}>
+                <p class="slot-word">{c.word}.</p>
+              </div>
               <p class="case-lead">{c.lead}</p>
               <h3 id={`${c.id}-title`}>{c.title}</h3>
               <p class="plain">{c.plain}</p>
@@ -31,54 +34,6 @@ import CaseCell from './CaseCell.astro';
             <CaseCell id={c.id} />
           </div>
 
-          <details class="deep">
-            <summary>How it was built</summary>
-            <div class="deep-grid">
-              <section class="block">
-                <h4>Problem</h4>
-                <p>{c.problem}</p>
-                <h4>Constraints</h4>
-                <ul>
-                  {c.constraints.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-              </section>
-              <section class="block">
-                <h4>What I built</h4>
-                <ul>
-                  {c.built.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-                <h4>How quality is guarded</h4>
-                <ul>
-                  {c.quality.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-              </section>
-              <section class="block">
-                <h4>Decisions and tradeoffs</h4>
-                <ul>
-                  {c.decisions.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-                {c.stack && (
-                  <Fragment>
-                    <h4>Stack</h4>
-                    <ul class="tags">
-                      {c.stack.map((x) => (
-                        <li class="tag">{x}</li>
-                      ))}
-                    </ul>
-                  </Fragment>
-                )}
-                {c.repoNote && <p class="note">{c.repoNote}</p>}
-              </section>
-            </div>
-          </details>
         </div>
       </article>
     ))
@@ -132,6 +87,11 @@ import CaseCell from './CaseCell.astro';
   .flip .case-copy {
     order: 2;
   }
+  .case-slot {
+    height: clamp(84px, 11vw, 132px);
+    margin: 0 0 12px;
+    --slot-size: clamp(3.6rem, 9vw, 7rem);
+  }
   .case-lead {
     font-family: var(--mono);
     font-size: 0.8rem;
@@ -164,73 +124,12 @@ import CaseCell from './CaseCell.astro';
     color: var(--ok);
     margin-bottom: 4px;
   }
-  .deep {
-    margin-top: clamp(28px, 4vw, 44px);
-    border-radius: 14px;
-    box-shadow: inset 0 0 0 1px var(--line);
-  }
-  .deep summary {
-    cursor: pointer;
-    list-style: none;
-    padding: 14px 18px;
-    font-size: 0.92rem;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .deep summary::-webkit-details-marker {
-    display: none;
-  }
-  .deep summary::before {
-    content: '+';
-    font-family: var(--mono);
-    color: var(--accent-2);
-    width: 1ch;
-  }
-  .deep[open] summary::before {
-    content: '\2212';
-  }
-  .deep summary:hover {
-    color: var(--text);
-  }
-  .deep-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-    padding: 8px 18px 22px;
-  }
-  .block h4 {
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.76rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--faint);
-    margin: 1.2rem 0 0.7rem;
-  }
-  .block h4:first-child {
-    margin-top: 0.4rem;
-  }
-  .block p,
-  .block li {
-    font-size: 0.93rem;
-  }
-  .note {
-    margin-top: 12px;
-    font-size: 0.85rem !important;
-    color: var(--faint);
-  }
   @media (max-width: 960px) {
-    .case-main,
-    .deep-grid {
+    .case-main {
       grid-template-columns: 1fr;
     }
     .flip .case-copy {
       order: 0;
-    }
-    .deep-grid {
-      gap: 0;
     }
   }
 </style>
