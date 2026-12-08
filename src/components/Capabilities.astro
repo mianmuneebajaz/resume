@@ -16,9 +16,6 @@ import { capabilities } from '../content/capabilities';
                 <li>{it}</li>
               ))}
             </ul>
-            <p class="seen">
-              Seen in {c.seenIn.map((s, j) => <Fragment>{j > 0 ? ', ' : ''}<a href={s.href}>{s.label}</a></Fragment>)}
-            </p>
           </article>
         ))
       }
@@ -54,11 +51,6 @@ import { capabilities } from '../content/capabilities';
   }
   li::marker {
     color: #6c7086;
-  }
-  .seen {
-    margin: 1.2rem 0 0;
-    font-size: 0.88rem;
-    color: var(--faint);
   }
   @media (max-width: 1000px) {
     .grid {

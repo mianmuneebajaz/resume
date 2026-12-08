@@ -27,7 +27,6 @@ export interface Profile {
 export interface Contribution {
   title: string;
   body: string;
-  evidence: Link;
 }
 
 export interface CapabilityGroup {
@@ -35,7 +34,6 @@ export interface CapabilityGroup {
   title: string;
   outcome: string;
   items: string[];
-  seenIn: Link[];
 }
 
 export interface CaseStudy {

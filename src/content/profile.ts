@@ -14,13 +14,13 @@ export const profile: Profile = {
   github: 'https://github.com/mianmuneebajaz',
   siteUrl: 'https://mianmuneebajaz.com/',
   description:
-    'Muneeb Ajaz (Mian Muneeb Ajaz) is an applied AI engineering lead and AI solutions architect. He builds agents, agent harnesses, MCP tool servers and evals for real business workflows such as product email replies and patient follow up calls.',
+    'Muneeb Ajaz (Mian Muneeb Ajaz) is an applied AI engineering lead and AI solutions architect. He builds AI that takes repetitive work off business teams, such as answering product emails, checking orders and calling patients for missing details, with a person in charge of the decisions that matter.',
   knowsAbout: [
     'Enterprise AI transformation',
     'Intelligent automation',
     'AI enablement',
     'AI agents',
-    'Agent harnesses',
+    'AI coding agents',
     'Model Context Protocol',
     'LLM evaluation',
     'Guardrails',
@@ -41,25 +41,21 @@ export const contributions: Contribution[] = [
   {
     title: 'Find the work worth automating',
     body:
-      'A company knows its own process but rarely knows which parts an agent can take on. I learn the workflow from the people who run it, then pick the steps where the input is messy but the decision is repeatable.',
-    evidence: { label: 'Order rule engine', href: '#case-rule-engine' },
+      'A company knows its own process but rarely knows which parts AI can take on. I learn the work from the people who do it, then pick the steps where the input is messy but the decision is the same each time.',
   },
   {
     title: 'Decide what "correct" means before shipping',
     body:
-      'A model that writes code or email still needs someone to define a right answer. I write that down as checks and guard steps, so a change either passes or it does not, and every card stops for a person before merge.',
-    evidence: { label: 'The Anyway portal: checks and review before merge', href: '#case-harness' },
+      'AI that writes an email or a change to an order still needs someone to say what a right answer looks like. I turn that into checks the work must pass, and a person signs off before anything goes out.',
   },
   {
-    title: 'Build the harness around the model',
+    title: 'Give the AI safe limits',
     body:
-      'Agents need tools, permissions, sandboxes and a place to stop and ask. I build the workspaces, tools, review steps and board that let agents keep working after the browser closes.',
-    evidence: { label: 'The Anyway portal, where this site was built', href: '#case-harness' },
+      'AI should only touch what its job needs. I decide which systems it can read, what it can change, and where it has to stop and ask a person.',
   },
   {
     title: 'Own it in production',
     body:
-      'I ship behind a draft or dry run mode first, watch logs and errors after release, and explain to the team what the agent does and where it stops.',
-    evidence: { label: 'Email responder: demo mode and live mode', href: '#case-email' },
+      'New AI starts in draft mode, where a person approves every action. I watch how it does after launch and explain to the team what it handles and where it hands over.',
   },
 ];

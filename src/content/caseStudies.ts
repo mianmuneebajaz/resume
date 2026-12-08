@@ -7,13 +7,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'case-email',
     word: 'emails',
-    lead: 'Answers customer price questions',
+    lead: 'Puts your product data to work',
     plain:
-      "When a customer emails to ask what something costs, the AI finds the product in a catalog of about 100,000 items, checks today's price and writes the reply. The team reads the drafts first and switches on sending once they trust them.",
+      "Built for a business with a catalog of about 100,000 products. When a customer emails to ask what something costs, the AI finds the products, checks today's prices and drafts the reply. The same lookup can connect to Claude or Codex, so your team and customers can ask your data questions in plain words.",
     steps: [
       'A customer emails to ask what two products cost.',
-      "The AI finds both in a catalog of 100,000 products and writes a reply with today's prices.",
-      'The team reads the draft, or lets it send on its own once they trust it.',
+      "The AI finds both among 100,000 products and drafts a reply with today's prices.",
+      'The team checks the draft, or lets replies send on their own once they trust them.',
     ],
     title: 'Automated email responder',
     summary:
@@ -37,7 +37,7 @@ export const caseStudies: CaseStudy[] = [
       'Demo mode lets a person read real drafts against real email before live mode is switched on.',
     ],
     outcome:
-      'Customers get an answer with the right prices, and the business decides when replies go out on their own.',
+      'Customers get the right prices without anyone searching the catalog, and your data answers questions wherever people ask them.',
     decisions: [
       'Put the send decision behind a mode switch at the very end, so demo runs exercise the full pipeline.',
       'Keep price lookup as a tool call instead of putting the catalog in the prompt. 100,000 products do not fit, and prices change.',
@@ -48,13 +48,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'case-rule-engine',
     word: 'orders',
-    lead: 'Shows which orders need attention',
+    lead: 'Gives new support staff what the veterans know',
     plain:
-      'Support staff write simple rules, such as "payment failed means red". Every order shows up as a coloured card, so the team sees what needs attention first without opening each order.',
+      'Experienced support staff know which orders spell trouble. New hires do not. The team writes that know-how down as simple rules, such as "payment failed means red", and the system checks every order against them the moment it arrives. People decide the rules, and the system applies them to every order.',
     steps: [
-      'Hundreds of orders wait in one long queue.',
-      'Rules the support staff wrote give each order a colour.',
-      'The team sees at a glance which orders to act on first.',
+      'A new order arrives in a queue of hundreds.',
+      'The rules the team wrote check it at once and give it a colour.',
+      'Anyone, even on their first day, sees which orders to act on first.',
     ],
     title: 'Order rule engine',
     summary:
@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
       'Rules run inside the platform, so order data never leaves it.',
     ],
     outcome:
-      'The team sees which orders need action at a glance, and changes the rules themselves when the business changes.',
+      'New staff work like veterans from day one, every order is checked as it lands, and the team changes the rules when the business changes.',
     decisions: [
       'Rules are data that staff edit, not code that engineers deploy. That moves the feedback loop to the people closest to the work.',
       'Colour carries the priority, so a support agent scanning a queue sees it before reading a word.',
@@ -88,9 +88,9 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'case-voice',
     word: 'calls',
-    lead: "Phones patients so staff don't have to",
+    lead: 'Rebuilds the support team around AI calls',
     plain:
-      'When an order is stuck waiting on a patient, an AI caller phones them, asks the questions for that case and agrees on a date for anything still missing. Nobody on the team has to dial.',
+      'Follow up calls take up a support team. Here an AI caller does them. When an order waits on a patient, it phones them, asks the questions set for that case and agrees on a date for anything still missing. Staff move from dialling to handling the cases that need a person.',
     steps: [
       'An order is stuck until the patient sends a few details.',
       'An AI caller phones the patient and asks the questions for that case.',
@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
       'Patient data is handled under health data rules.',
     ],
     outcome:
-      'Follow up calls happen without anyone on the team dialling, and each one ends with the details or an agreed date.',
+      'Routine calls happen without anyone dialling, and the support team spends its time on the conversations that need a person.',
     decisions: [
       'Ask for a commitment to a deadline, not only for the data. A patient who agrees to a date gives the team something to follow up on.',
       'Keep use case questions as configuration, so a new use case does not need a new voice agent.',

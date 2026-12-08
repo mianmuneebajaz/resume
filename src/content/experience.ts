@@ -24,10 +24,10 @@ export const timeline: TimelineEntry[] = [
     tags: ['TypeScript', 'Node.js', 'Angular', 'PostgreSQL', 'AWS', 'HIPAA'],
   },
   {
-    period: 'Since the LLM wave',
+    period: 'Since 2023',
     title: 'AI engineer',
     body:
-      'AI work since the LLM launch wave: an email responder that drafts replies with prices from a product catalog, Voice Ops follow up calls to patients, and the Anyway portal, an always-on agent harness that runs cards from backlog to pull request.',
+      'An email assistant that drafts replies with prices from a product catalog, follow up phone calls that collect missing details from patients, and the Anyway portal, where AI works on coding tasks and a person reviews each result.',
     tags: ['Agents', 'MCP', 'Evals', 'Voice'],
   },
 ];
