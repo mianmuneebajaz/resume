@@ -1,0 +1,683 @@
+---
+// The animated picture beside each case study. Each one acts out the use case
+// in a small mock interface. The animations run only while the cell is on
+// screen (the parent adds .play), and with reduced motion they show the end state.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const orders = [
+  { n: '#10421', c: 'var(--red)', t: 'Payment failed' },
+  { n: '#10422', c: 'var(--green)', t: 'Ready to ship' },
+  { n: '#10423', c: 'var(--amber)', t: 'Address missing' },
+  { n: '#10424', c: 'var(--green)', t: 'Ready to ship' },
+  { n: '#10425', c: 'var(--red)', t: 'Payment failed' },
+];
+const asks = ['Questions for this case asked', 'Missing details collected', 'Date agreed: Friday'];
+const tools = [
+  { t: 'Update the board', d: 'move and add cards' },
+  { t: 'Save to a knowledge base', d: 'with its sources' },
+  { t: 'Schedule a follow up', d: 'picks up later' },
+  { t: 'Notify the owner', d: 'when a person is needed' },
+];
+---
+
+<div class={`cell cell-${id}`} data-cell aria-hidden="true">
+  {
+    id === 'case-email' && (
+      <div class="ui mail">
+        <div class="mail-in">
+          <span class="who">sara@example.com</span>
+          <p>What do the 20 L dry bag and the trail stove cost?</p>
+        </div>
+        <div class="draft">
+          <span class="draft-label">Draft reply</span>
+          <p class="line" style="--i:0">
+            Roll-top dry bag, 20 L <b>$24.00</b>
+            <i>catalog ✓</i>
+          </p>
+          <p class="line" style="--i:1">
+            Compact trail stove <b>$39.50</b>
+            <i>catalog ✓</i>
+          </p>
+          <p class="line" style="--i:2">
+            Fuel canister it needs <b>$7.25</b>
+            <i>catalog ✓</i>
+          </p>
+        </div>
+        <div class="mail-foot">
+          <span class="mode">
+            <span class="on">Demo</span>
+            <span>Live</span>
+          </span>
+          <span class="held">Held for your review</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    id === 'case-rule-engine' && (
+      <div class="ui rules">
+        <div class="rule-chips">
+          <span style="--c:var(--red)">Payment failed</span>
+          <span style="--c:var(--amber)">Address missing</span>
+          <span style="--c:var(--green)">Ready to ship</span>
+        </div>
+        <ul class="orders">
+          {orders.map((o, i) => (
+            <li style={`--c:${o.c};--i:${i}`}>
+              <span class="strip" />
+              <span class="oid">{o.n}</span>
+              <span class="skel" />
+              <span class="otag">{o.t}</span>
+            </li>
+          ))}
+          <span class="scan" />
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    id === 'case-voice' && (
+      <div class="ui call">
+        <div class="caller">
+          <span class="ring">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+          </span>
+          <span class="who">
+            <b>Calling the patient</b>
+            <span>Order follow up</span>
+          </span>
+          <span class="live">On call</span>
+        </div>
+        <div class="wave">
+          {Array.from({ length: 34 }, (_, i) => (
+            <span style={`--i:${i};--h:${0.25 + ((i * 37) % 11) / 14}`} />
+          ))}
+        </div>
+        <ul class="asks">
+          {asks.map((a, i) => (
+            <li style={`--i:${i}`}>
+              <span class="tick">✓</span>
+              {a}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    id === 'case-harness' && (
+      <div class="mcp">
+        <svg class="trails" viewBox="0 0 600 320" preserveAspectRatio="none">
+          {[40, 90, 140, 190, 240, 280].map((y, i) => (
+            <path d={`M-20 ${y} C 160 ${y - 60 + i * 18}, 420 ${y + 50 - i * 16}, 620 ${y - 10}`} style={`--i:${i}`} />
+          ))}
+        </svg>
+        <div class="mcp-card">
+          <div class="apps">
+            <span class="app ai">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />
+              </svg>
+            </span>
+            <span class="link">
+              <i />
+              <i />
+              <i />
+              <b>✓</b>
+              <i />
+              <i />
+              <i />
+            </span>
+            <span class="app any">A</span>
+          </div>
+          <p class="mcp-title">Your AI assistant is connected to Anyway</p>
+          <ul>
+            {tools.map((t, i) => (
+              <li style={`--i:${i}`}>
+                <span class="tick">✓</span>
+                <span class="tt">{t.t}</span>
+                <span class="td">{t.d}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  @property --sweep {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  .cell {
+    --red: #f38ba8;
+    --amber: #f9e2af;
+    --green: #a6e3a1;
+    position: relative;
+    min-height: 340px;
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 45%, rgb(255 255 255 / 0.04), transparent 70%),
+      radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0) 0 0 / 18px 18px,
+      linear-gradient(#1f1f30, #1a1a29 80%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), inset 0 0 0 1px rgb(255 255 255 / 0.035), 0 12px 32px -12px rgb(0 0 0 / 0.5);
+  }
+  .cell:not(:global(.play)) *,
+  .cell:not(:global(.play)) *::before,
+  .cell:not(:global(.play)) *::after {
+    animation-play-state: paused !important;
+  }
+
+  /* A raised panel, the same build as the panels on trycap.dev. */
+  .ui,
+  .mcp-card {
+    position: relative;
+    width: min(100%, 420px);
+    border-radius: 14px;
+    background: linear-gradient(to bottom right, rgb(255 255 255 / 0.04), transparent 60%), #252538;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      inset 0 0 0 1px rgb(255 255 255 / 0.045),
+      0 0 0 4px rgb(17 17 27 / 0.55),
+      0 2px 4px rgb(0 0 0 / 0.2),
+      0 18px 30px -12px rgb(0 0 0 / 0.5);
+    padding: 16px;
+    font-size: 0.86rem;
+  }
+
+  /* Email */
+  .mail-in {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #181825;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  }
+  .who {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--faint);
+  }
+  .mail-in p {
+    margin: 4px 0 0;
+  }
+  .draft {
+    margin-top: 12px;
+    padding: 4px 2px;
+  }
+  .draft-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  .line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 8px 0 0;
+    color: var(--muted);
+    animation: type-in 8s steps(24, end) infinite backwards;
+    animation-delay: calc(var(--i) * 0.9s);
+  }
+  .line b {
+    color: var(--text);
+    font-weight: 500;
+    margin-left: auto;
+  }
+  .line i {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--green);
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgb(166 227 161 / 0.08);
+  }
+  @keyframes type-in {
+    0%,
+    6% {
+      clip-path: inset(0 100% 0 0);
+    }
+    22%,
+    100% {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .mail-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  .mode {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 8px;
+    background: #181825;
+    font-size: 0.74rem;
+  }
+  .mode span {
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--faint);
+  }
+  .mode .on {
+    color: var(--text);
+    background: rgb(255 255 255 / 0.08);
+  }
+  .held {
+    font-size: 0.76rem;
+    color: #1e1e2e;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: linear-gradient(#f9e2af, #e9cf98);
+    animation: pop 8s ease-out infinite;
+  }
+  @keyframes pop {
+    0%,
+    48% {
+      opacity: 0;
+      transform: translateY(4px) scale(0.96);
+    }
+    56%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Order rules */
+  .rule-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .rule-chips span {
+    font-size: 0.72rem;
+    padding: 2px 8px 2px 6px;
+    border-radius: 6px;
+    background: #181825;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rule-chips span::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--c);
+  }
+  .orders {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .orders li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #181825;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.03);
+  }
+  .orders li + li {
+    margin-top: 6px;
+  }
+  .strip {
+    width: 4px;
+    align-self: stretch;
+    border-radius: 2px;
+    background: var(--c);
+    animation: lit 7s ease-out infinite backwards;
+    animation-delay: calc(var(--i) * 0.35s);
+  }
+  .oid {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--faint);
+  }
+  .skel {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.05);
+  }
+  .otag {
+    font-size: 0.7rem;
+    padding: 1px 7px;
+    border-radius: 5px;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+    animation: lit 7s ease-out infinite backwards;
+    animation-delay: calc(var(--i) * 0.35s);
+  }
+  @keyframes lit {
+    0%,
+    8% {
+      opacity: 0;
+      filter: saturate(0);
+    }
+    16%,
+    100% {
+      opacity: 1;
+      filter: none;
+    }
+  }
+  .scan {
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    top: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+    box-shadow: 0 0 14px 2px rgb(180 190 254 / 0.45);
+    animation: scan 7s ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes scan {
+    0% {
+      top: 0;
+      opacity: 0;
+    }
+    4% {
+      opacity: 1;
+    }
+    34% {
+      top: 100%;
+      opacity: 1;
+    }
+    40%,
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+
+  /* Voice calls */
+  .caller {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #1e1e2e;
+    background: linear-gradient(#b8ecb3, #93d38d);
+    flex-shrink: 0;
+  }
+  .ring::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgb(166 227 161 / 0.5);
+    animation: ring 1.8s ease-out infinite;
+  }
+  @keyframes ring {
+    from {
+      transform: scale(0.9);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.3);
+      opacity: 0;
+    }
+  }
+  .caller .who {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font);
+    font-size: 0.86rem;
+    color: var(--text);
+  }
+  .caller .who b {
+    font-weight: 500;
+  }
+  .caller .who span {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--faint);
+  }
+  .live {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--green);
+  }
+  .wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 54px;
+    margin: 14px 0;
+    padding: 0 4px;
+  }
+  .wave span {
+    flex: 1;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(var(--accent-2), var(--accent));
+    transform: scaleY(calc(var(--h) * 0.6));
+    animation: talk 1.4s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.13s);
+    opacity: 0.85;
+  }
+  @keyframes talk {
+    to {
+      transform: scaleY(calc(var(--h) * 0.18));
+    }
+  }
+  .asks,
+  .mcp ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .asks li,
+  .mcp li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #181825;
+    animation: row-in 8s ease-out infinite backwards;
+    animation-delay: calc(var(--i) * 0.6s);
+  }
+  @keyframes row-in {
+    0%,
+    4% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    10%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .asks li + li,
+  .mcp li + li {
+    margin-top: 6px;
+  }
+  .tick {
+    color: var(--green);
+    font-size: 0.8rem;
+  }
+
+  /* Anyway connect card */
+  .mcp {
+    position: relative;
+    width: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .trails {
+    position: absolute;
+    inset: -20% -10%;
+    width: 120%;
+    height: 140%;
+    pointer-events: none;
+  }
+  .trails path {
+    fill: none;
+    stroke: rgb(180 190 254 / 0.75);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-dasharray: 90 900;
+    animation: travel calc(7s + var(--i) * 1.3s) linear infinite;
+    animation-delay: calc(var(--i) * -1.7s);
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes travel {
+    from {
+      stroke-dashoffset: 960;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .mcp-card {
+    text-align: center;
+    background: #1e1e2e;
+  }
+  /* Dotted border with a light that runs around it. */
+  .mcp-card::before,
+  .mcp-card::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 11px;
+    padding: 3px;
+    background: radial-gradient(circle, rgb(255 255 255 / 0.2) 0.9px, transparent 1.4px) 0 0 / 5px 5px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .mcp-card::after {
+    background: radial-gradient(circle, #a6e3a1 0.9px, transparent 1.5px) 0 0 / 5px 5px;
+    -webkit-mask: conic-gradient(from var(--sweep), transparent 0 60%, #000 92%, transparent), linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: source-in, xor;
+    mask: conic-gradient(from var(--sweep), transparent 0 60%, #000 92%, transparent), linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: intersect, exclude;
+    animation: sweep 5s linear infinite;
+  }
+  @keyframes sweep {
+    to {
+      --sweep: 360deg;
+    }
+  }
+  .apps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 14px;
+  }
+  .app {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: #252538;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 6px 14px -6px rgb(0 0 0 / 0.6);
+  }
+  .app.ai {
+    color: #fab387;
+  }
+  .app.any {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    color: #1e1e2e;
+    background: linear-gradient(#cdd3fb, #a5afef);
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .link i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--faint);
+    animation: dot 1.6s ease-in-out infinite;
+  }
+  .link i:nth-child(2),
+  .link i:nth-child(6) {
+    animation-delay: 0.2s;
+  }
+  .link i:nth-child(3),
+  .link i:nth-child(7) {
+    animation-delay: 0.4s;
+  }
+  @keyframes dot {
+    50% {
+      background: var(--green);
+    }
+  }
+  .link b {
+    color: var(--green);
+    font-weight: 400;
+    margin: 0 4px;
+  }
+  .mcp-title {
+    font-size: 1rem;
+    margin: 0 0 14px;
+  }
+  .mcp li {
+    text-align: left;
+  }
+  .tt {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+  }
+  .td {
+    margin-left: auto;
+    font-size: 0.74rem;
+    color: var(--faint);
+  }
+  @media (max-width: 480px) {
+    .cell {
+      min-height: 0;
+      padding: 18px 12px;
+    }
+    .td {
+      display: none;
+    }
+  }
+</style>

@@ -5,9 +5,9 @@ export const profile: Profile = {
   alternateNames: ['Mian Muneeb Ajaz', 'mianmuneebajaz', 'Muhammad Muneeb Ajaz', 'M Muneeb Ajaz'],
   role: 'Applied AI Engineering Lead',
   focus: ['AI Solutions Architect', 'Enterprise AI Transformation', 'Intelligent Automation & AI Enablement'],
-  headline: 'I learn how a business works, then build the AI agents that do part of that work.',
+  headline: 'I learn how your business runs, then build AI that takes the repetitive work off your team.',
   pitch:
-    'Full stack engineer turned AI engineer. I sit with the people who run a workflow, find the steps where an agent helps, and build the agents, harnesses, tool servers and evals that keep it reliable in production.',
+    'Answering customer emails, sorting orders, phoning patients for missing details. I sit with the people who do the work, find the steps AI can take over safely, and build it so a person stays in charge of the decisions that matter.',
   location: 'Lahore, Pakistan',
   email: 'mianmuneebajaz@gmail.com',
   linkedin: 'https://www.linkedin.com/in/muneebajaz/',
