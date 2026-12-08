@@ -36,9 +36,9 @@ import { capabilities } from '../content/capabilities';
   .cap {
     grid-column: span 2;
     padding: 24px;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
+    box-shadow: var(--shadow-card);
   }
   .cap:nth-child(4),
   .cap:nth-child(5) {
@@ -50,7 +50,10 @@ import { capabilities } from '../content/capabilities';
   }
   ul {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.93rem;
+  }
+  li::marker {
+    color: #6c7086;
   }
   .seen {
     margin: 1.2rem 0 0;

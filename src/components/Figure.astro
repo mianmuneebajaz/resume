@@ -21,13 +21,13 @@ fig.rows.forEach((row, r) => {
 });
 const node = (nid: string) => fig.nodes.find((n) => n.id === nid) as FigureNode;
 const color: Record<string, string> = {
-  input: '#a3a9b8',
-  model: '#b4a5ff',
-  tool: '#7cc4ff',
-  guard: '#fbbf5a',
-  human: '#f59eb8',
-  output: '#6ee7a0',
-  store: '#5eead4',
+  input: '#a6adc8',
+  model: '#cba6f7',
+  tool: '#89dceb',
+  guard: '#f9e2af',
+  human: '#f5c2e7',
+  output: '#a6e3a1',
+  store: '#94e2d5',
 };
 const kindName: Record<string, string> = {
   input: 'input',
@@ -64,7 +64,7 @@ const ordered = fig.rows.flat().map(node);
     </desc>
     <defs>
       <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#6b7387"></path>
+        <path d="M0,0 L10,5 L0,10 z" fill="#7f849c"></path>
       </marker>
     </defs>
     {
@@ -72,9 +72,9 @@ const ordered = fig.rows.flat().map(node);
         const p = path(e.from, e.to);
         return (
           <g>
-            <path d={p.d} fill="none" stroke="#4b5568" stroke-width="1.6" marker-end={`url(#${id}-arrow)`} />
+            <path d={p.d} fill="none" stroke="#585b70" stroke-width="1.6" marker-end={`url(#${id}-arrow)`} />
             {e.label && (
-              <text x={p.mx} y={p.my} text-anchor="middle" font-size="12" fill="#a3a9b8" font-family="ui-monospace, monospace">
+              <text x={p.mx} y={p.my} text-anchor="middle" font-size="12" fill="#a6adc8" font-family="Departure Mono, ui-monospace, monospace">
                 {e.label}
               </text>
             )}
@@ -89,12 +89,12 @@ const ordered = fig.rows.flat().map(node);
         const c = color[n.kind ?? 'tool'];
         return (
           <g transform={`translate(${p.x - BW / 2} ${p.y - BH / 2})`}>
-            <rect width={BW} height={BH} rx="10" fill="#12151c" stroke={c} stroke-width="1.4" />
-            <text x={BW / 2} y={n.note ? 25 : 34} text-anchor="middle" font-size="14.5" font-weight="600" fill="#eceef3" font-family="ui-sans-serif, system-ui, sans-serif">
+            <rect width={BW} height={BH} rx="10" fill="#1e1e2e" stroke={c} stroke-width="1.2" />
+            <text x={BW / 2} y={n.note ? 25 : 34} text-anchor="middle" font-size="14.5" font-weight="500" fill="#cdd6f4" font-family="Inter Variable, ui-sans-serif, system-ui, sans-serif">
               {n.label}
             </text>
             {n.note && (
-              <text x={BW / 2} y="43" text-anchor="middle" font-size="11.5" fill="#a3a9b8" font-family="ui-sans-serif, system-ui, sans-serif">
+              <text x={BW / 2} y="43" text-anchor="middle" font-size="11.5" fill="#a6adc8" font-family="ui-sans-serif, system-ui, sans-serif">
                 {n.note}
               </text>
             )}
@@ -121,12 +121,11 @@ const ordered = fig.rows.flat().map(node);
   .arch {
     margin: 0;
     padding: 16px;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
     background:
-      linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
-      radial-gradient(circle at 1px 1px, #1d212b 1px, transparent 0) 0 0 / 18px 18px;
-    background-blend-mode: normal;
+      radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0) 0 0 / 18px 18px,
+      var(--bg-2);
+    box-shadow: var(--shadow-card);
   }
   .arch-svg {
     width: 100%;
@@ -142,9 +141,9 @@ const ordered = fig.rows.flat().map(node);
     position: relative;
     margin: 0;
     padding: 10px 12px;
-    border: 1px solid var(--line-2);
     border-radius: 10px;
     background: var(--panel);
+    box-shadow: var(--hair);
     display: flex;
     flex-wrap: wrap;
     gap: 2px 10px;

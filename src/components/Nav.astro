@@ -29,38 +29,43 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(8 9 12 / 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+    background: rgb(17 17 27 / 0.8);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: inset 0 -1px 0 var(--line);
   }
   .nav-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    height: 60px;
+    height: 64px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     color: var(--text);
     text-decoration: none;
-    font-weight: 600;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     flex-shrink: 0;
+  }
+  .brand:hover {
+    color: var(--text);
   }
   .brand-photo {
     display: block;
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     object-fit: cover;
     border-radius: 50%;
-    border: 1px solid var(--line);
+    box-shadow: 0 0 0 1px var(--line-2);
   }
   nav ul {
     display: flex;
-    gap: 4px;
+    gap: 2px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -72,21 +77,26 @@ const links = [
   }
   nav a {
     display: block;
-    padding: 8px 10px;
+    padding: 6px 10px;
     color: var(--muted);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.94rem;
     border-radius: 8px;
     white-space: nowrap;
   }
   nav a:hover,
   nav a[aria-current='true'] {
     color: var(--text);
-    background: var(--panel);
+  }
+  nav a[aria-current='true'] {
+    background: rgb(255 255 255 / 0.05);
   }
   .progress {
-    height: 2px;
-    background: transparent;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
   }
   .progress span {
     display: block;
@@ -94,7 +104,7 @@ const links = [
     width: 100%;
     transform-origin: 0 50%;
     transform: scaleX(var(--p, 0));
-    background: var(--accent);
+    background: linear-gradient(90deg, rgb(180 190 254 / 0), var(--accent-2));
   }
   @media (max-width: 860px) {
     .brand-name {
@@ -114,8 +124,8 @@ const links = [
       -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
     }
     nav a {
-      padding: 8px 8px;
-      font-size: 0.85rem;
+      padding: 6px 8px;
+      font-size: 0.86rem;
     }
   }
 </style>
