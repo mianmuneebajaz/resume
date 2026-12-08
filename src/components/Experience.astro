@@ -4,8 +4,10 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
 
 <section class="section exp" id="experience" aria-labelledby="exp-title">
   <div class="wrap">
-    <h2 id="exp-title">From .NET to front end to full stack to AI</h2>
-    <p class="lede">More than seven years of shipping software.</p>
+    <div class="sec-head">
+      <h2 id="exp-title">From .NET to front end to full stack to AI</h2>
+      <p>More than seven years of shipping software.</p>
+    </div>
 
     <ol class="tl">
       {
@@ -101,7 +103,7 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
     left: 150px;
     top: 0;
     bottom: 0;
-    width: 2px;
+    width: 1px;
     background: var(--line-2);
   }
   .tl-item {
@@ -123,24 +125,24 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
     height: 12px;
     border-radius: 50%;
     background: var(--bg);
-    border: 2px solid var(--accent);
+    border: 2px solid var(--accent-2);
   }
   .period {
     text-align: right;
     font-family: var(--mono);
     font-size: 0.85rem;
-    color: var(--accent);
+    color: var(--accent-2);
     padding-top: 20px;
     margin: 0;
   }
   .tl-card {
     padding: 20px 24px;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
+    box-shadow: var(--shadow-card);
   }
   .tl-card h3 {
-    font-size: 1.2rem;
+    font-size: 1.35rem;
   }
   .org {
     font-weight: 600;

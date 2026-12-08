@@ -40,10 +40,10 @@ export const heroEdges: [string, string][] = [
 ];
 
 export const kindColor: Record<HeroKind, string> = {
-  input: '#a3a9b8',
-  model: '#b4a5ff',
-  tool: '#7cc4ff',
-  guard: '#fbbf5a',
-  human: '#f59eb8',
-  output: '#6ee7a0',
+  input: '#a6adc8',
+  model: '#cba6f7',
+  tool: '#89dceb',
+  guard: '#f9e2af',
+  human: '#f5c2e7',
+  output: '#a6e3a1',
 };

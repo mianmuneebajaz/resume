@@ -95,7 +95,7 @@ export function mountHeroScene(root: HTMLElement): void {
     mid.z += 0.8;
     const curve = new QuadraticBezierCurve3(A.pos, mid, B.pos);
     const geo = new BufferGeometry().setFromPoints(curve.getPoints(40));
-    const line = new Line(geo, new LineBasicMaterial({ color: 0x343a49, transparent: true, opacity: 0.9 }));
+    const line = new Line(geo, new LineBasicMaterial({ color: 0x45475a, transparent: true, opacity: 0.9 }));
     graph.add(line);
     const pulses: Mesh[] = [];
     for (let i = 0; i < 3; i++) {
@@ -117,7 +117,7 @@ export function mountHeroScene(root: HTMLElement): void {
   }
   const dustGeo = new BufferGeometry();
   dustGeo.setAttribute('position', new BufferAttribute(dustPos, 3));
-  const dust = new Points(dustGeo, new PointsMaterial({ color: 0x5eead4, size: 0.03, transparent: true, opacity: 0.35, depthWrite: false }));
+  const dust = new Points(dustGeo, new PointsMaterial({ color: 0xb4befe, size: 0.03, transparent: true, opacity: 0.35, depthWrite: false }));
   scene.add(dust);
 
   // Labels follow their nodes in screen space.
@@ -211,7 +211,7 @@ export function mountHeroScene(root: HTMLElement): void {
 
     for (const e of edges) {
       const lit = shown >= e.stage;
-      (e.line.material as LineBasicMaterial).color.set(lit ? 0x4b5568 : 0x262b37);
+      (e.line.material as LineBasicMaterial).color.set(lit ? 0x6c7086 : 0x313244);
       for (const p of e.pulses) {
         const t = (time * 0.35 + p.userData.offset) % 1;
         e.curve.getPoint(t, v);

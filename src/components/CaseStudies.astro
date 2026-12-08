@@ -119,31 +119,32 @@ import Figure from './Figure.astro';
     margin-top: 2rem;
   }
   .toc a {
-    padding: 10px 14px;
-    border: 1px solid var(--line-2);
-    border-radius: 12px;
-    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: var(--muted);
     text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    background: var(--panel);
+    font-weight: 500;
+    font-size: 0.92rem;
+    background: rgb(255 255 255 / 0.03);
+    box-shadow: inset 0 0 0 1px var(--line-2);
   }
   .toc a:hover {
-    border-color: var(--accent);
+    color: var(--text);
+    background: rgb(255 255 255 / 0.07);
   }
   .case {
     padding: clamp(56px, 8vw, 96px) 0 0;
   }
   .case + .case {
     margin-top: clamp(40px, 6vw, 72px);
-    border-top: 1px dashed var(--line);
+    border-top: 1px solid var(--line);
   }
   
   .case-head h3 {
-    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
   }
   .summary {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     color: var(--muted);
     max-width: 68ch;
   }
@@ -164,22 +165,23 @@ import Figure from './Figure.astro';
   }
   .block h4 {
     font-family: var(--mono);
+    font-weight: 400;
     font-size: 0.78rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--faint);
     margin-bottom: 0.8rem;
   }
   .block p,
   .block li {
-    color: #cfd4de;
-    font-size: 0.98rem;
+    color: var(--text);
+    font-size: 0.95rem;
   }
   .guard {
     padding: 16px 20px;
-    border: 1px solid color-mix(in srgb, var(--guard) 35%, var(--line));
     border-radius: var(--radius);
-    background: rgb(251 191 90 / 0.04);
+    background: rgb(249 226 175 / 0.04);
+    box-shadow: inset 0 0 0 1px rgb(249 226 175 / 0.2);
   }
   .guard h4 {
     color: var(--guard);
