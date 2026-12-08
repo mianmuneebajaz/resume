@@ -221,6 +221,7 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
     let tx = 0.18;
     let ty = 0.3;
     let pointer = false;
+    let glow = 0.45; // beam and haze strength: low while idle, full under the pointer
     let nextSpawn = 0;
     let nextDrift = 0;
     let last = 0;
@@ -246,19 +247,35 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
       events = [];
     }
 
+    // Keep events off the headline, intro and buttons so they never sit under words.
+    const copy = host.parentElement?.querySelector<HTMLElement>('.hero-copy');
+    function overText(x: number, y: number, width: number) {
+      if (!copy) return false;
+      const hr = host.getBoundingClientRect();
+      const cr = copy.getBoundingClientRect();
+      const l = cr.left - hr.left - 12;
+      const t = cr.top - hr.top - 8;
+      return x + width > l && x < l + cr.width + 24 && y + LH > t && y < t + cr.height + 16;
+    }
+
     function spawn(now: number) {
-      if (w < 700 || events.length >= 5) return;
+      if (w < 700 || events.length >= (pointer ? 8 : 5)) return;
       const [text, color] = EVENTS[Math.floor(Math.random() * EVENTS.length)];
       const len = text.length;
+      // Under the pointer, events burst out around it. Otherwise they appear at the sides.
+      const pc = Math.round((lx * w) / cw);
+      const pr = Math.round((ly * h) / LH);
       const left = Math.random() < 0.5;
-      const lo = left ? 1 : Math.floor(cols * 0.77);
-      const hi = left ? Math.floor(cols * 0.21) - len : cols - len - 1;
+      const lo = pointer ? Math.max(1, pc - Math.round(cols * 0.14)) : left ? 1 : Math.floor(cols * 0.77);
+      const hi = pointer ? Math.min(cols - len - 1, pc + Math.round(cols * 0.06)) : left ? Math.floor(cols * 0.21) - len : cols - len - 1;
       if (hi <= lo) return;
       for (let tries = 0; tries < 8; tries++) {
-        const r = 1 + Math.floor(Math.random() * Math.max(1, rows * 0.62));
+        const r = pointer
+          ? Math.max(1, Math.min(rows - 2, pr - 5 + Math.floor(Math.random() * 11)))
+          : 1 + Math.floor(Math.random() * Math.max(1, rows * 0.62));
         const c = lo + Math.floor(Math.random() * (hi - lo));
         const clash = events.some((e) => Math.abs(e.r - r) < 2 && c < e.c + e.text.length + 2 && e.c < c + len + 2);
-        if (!clash) {
+        if (!clash && !overText(c * cw, r * LH, len * cw)) {
           events.push({ text, color, r, c, born: now, hold: 1500 + Math.random() * 1500 });
           return;
         }
@@ -269,26 +286,68 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
       ctx.clearRect(0, 0, w, h);
       ctx.font = font;
       ctx.textBaseline = 'top';
-      // The light eases toward the pointer, or drifts on its own.
-      lx += (tx - lx) * 0.04;
-      ly += (ty - ly) * 0.04;
+      // The light eases toward the pointer (quickly) or drifts on its own (slowly).
+      const ease = pointer ? 0.18 : 0.03;
+      lx += (tx - lx) * ease;
+      ly += (ty - ly) * ease;
+      glow += ((pointer ? 1 : 0.45) - glow) * 0.06;
       const px = lx * w;
       const py = ly * h;
-      const R = Math.max(w, h) * 0.32;
+      // A beam from the middle of the hero that turns to point at the light.
+      const ox = w / 2;
+      const oy = h * 0.42;
+      const bx = px - ox;
+      const by = py - oy;
+      const blen = Math.hypot(bx, by) || 1;
+      const ux = bx / blen;
+      const uy = by / blen;
+      const reach = blen + 160;
+      const R = 170 + 60 * glow;
+
+      // Soft blue haze along the beam and around the light.
+      const halo = ctx.createRadialGradient(px, py, 0, px, py, R * 1.3);
+      halo.addColorStop(0, `rgba(137,180,250,${0.2 * glow})`);
+      halo.addColorStop(1, 'rgba(137,180,250,0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(px - R * 1.3, py - R * 1.3, R * 2.6, R * 2.6);
+      const ang = Math.atan2(by, bx);
+      const beam = ctx.createLinearGradient(ox, oy, ox + ux * reach, oy + uy * reach);
+      beam.addColorStop(0, 'rgba(180,190,254,0)');
+      beam.addColorStop(0.6, `rgba(180,190,254,${0.08 * glow})`);
+      beam.addColorStop(1, 'rgba(180,190,254,0)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.arc(ox, oy, reach, ang - 0.16, ang + 0.16);
+      ctx.closePath();
+      ctx.fill();
+
       const buckets: number[][] = Array.from({ length: LEVELS }, () => []);
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const i = r * cols + c;
           if (grid[i] === ' ') continue;
-          const dx = c * cw - px;
-          const dy = r * LH - py;
-          const d = Math.sqrt(dx * dx + dy * dy) / R;
-          const lvl = d >= 1 ? 0 : Math.min(LEVELS - 1, Math.floor((1 - d) * LEVELS));
+          const cx = c * cw;
+          const cy = r * LH;
+          // Near the light.
+          const d = Math.hypot(cx - px, cy - py) / R;
+          let b = d >= 1 ? 0 : 1 - d;
+          // Inside the beam: close to its axis, between the middle and just past the light.
+          const vx = cx - ox;
+          const vy = cy - oy;
+          const along = vx * ux + vy * uy;
+          if (along > 0 && along < reach) {
+            const off = Math.abs(vx * uy - vy * ux) / (along * 0.16 + 12);
+            if (off < 1) b = Math.max(b, (1 - off) * 0.55 * glow);
+          }
+          const lvl = Math.min(LEVELS - 1, Math.floor(b * LEVELS));
           buckets[lvl].push(i);
         }
       }
       for (let l = 0; l < LEVELS; l++) {
-        ctx.fillStyle = `rgba(205,214,244,${0.07 + l * 0.045})`;
+        // The brightest characters take on the light's colour.
+        const a = 0.07 + l * 0.045;
+        ctx.fillStyle = l >= LEVELS - 3 && glow > 0.6 ? `rgba(180,198,254,${a + 0.08})` : `rgba(205,214,244,${a})`;
         for (const i of buckets[l]) ctx.fillText(grid[i], (i % cols) * cw, Math.floor(i / cols) * LH + 3);
       }
       events = events.filter((e) => now - e.born < IN + e.hold + OUT);
@@ -335,9 +394,17 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
           const i = Math.floor(Math.random() * grid.length);
           grid[i] = Math.random() < 0.42 ? rg() : ' ';
         }
+        // Characters near the light churn faster.
+        const pc = Math.round((lx * w) / cw);
+        const pr = Math.round((ly * h) / LH);
+        for (let k = 0; k < 40 * glow; k++) {
+          const r = pr + Math.round((Math.random() - 0.5) * 16);
+          const c = pc + Math.round((Math.random() - 0.5) * 44);
+          if (r >= 0 && r < rows && c >= 0 && c < cols) grid[r * cols + c] = Math.random() < 0.5 ? rg() : ' ';
+        }
         if (now > nextSpawn) {
           spawn(now);
-          nextSpawn = now + 650 + Math.random() * 700;
+          nextSpawn = now + (pointer ? 220 + Math.random() * 260 : 650 + Math.random() * 700);
         }
         if (!pointer && now > nextDrift) {
           tx = Math.random() < 0.5 ? 0.08 + Math.random() * 0.2 : 0.72 + Math.random() * 0.2;
