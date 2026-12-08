@@ -293,34 +293,24 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
       glow += ((pointer ? 0.7 : 0.45) - glow) * 0.03;
       const px = lx * w;
       const py = ly * h;
-      // A beam from the middle of the hero that turns to point at the light.
-      const ox = w / 2;
-      const oy = h * 0.42;
-      const bx = px - ox;
-      const by = py - oy;
-      const blen = Math.hypot(bx, by) || 1;
-      const ux = bx / blen;
-      const uy = by / blen;
-      const reach = blen + 160;
-      const R = 260 + 80 * glow;
-
-      // Soft blue haze along the beam and around the light.
-      const halo = ctx.createRadialGradient(px, py, 0, px, py, R * 1.3);
-      halo.addColorStop(0, `rgba(137,180,250,${0.1 * glow})`);
+      // A soft box light: a wide, rounded glow with no edges, turned to face
+      // the middle of the hero so it reads as light thrown from the centre.
+      const ang = Math.atan2(py - h * 0.42, px - w / 2);
+      const cos = Math.cos(ang);
+      const sin = Math.sin(ang);
+      const A = 300 + 60 * glow; // half length, along the line from the centre
+      const B = 190 + 40 * glow; // half width
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(ang);
+      ctx.scale(1, B / A);
+      const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, A);
+      halo.addColorStop(0, `rgba(137,180,250,${0.09 * glow})`);
+      halo.addColorStop(0.5, `rgba(137,180,250,${0.04 * glow})`);
       halo.addColorStop(1, 'rgba(137,180,250,0)');
       ctx.fillStyle = halo;
-      ctx.fillRect(px - R * 1.3, py - R * 1.3, R * 2.6, R * 2.6);
-      const ang = Math.atan2(by, bx);
-      const beam = ctx.createLinearGradient(ox, oy, ox + ux * reach, oy + uy * reach);
-      beam.addColorStop(0, 'rgba(180,190,254,0)');
-      beam.addColorStop(0.6, `rgba(180,190,254,${0.04 * glow})`);
-      beam.addColorStop(1, 'rgba(180,190,254,0)');
-      ctx.fillStyle = beam;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.arc(ox, oy, reach, ang - 0.28, ang + 0.28);
-      ctx.closePath();
-      ctx.fill();
+      ctx.fillRect(-A, -A, A * 2, A * 2);
+      ctx.restore();
 
       const buckets: number[][] = Array.from({ length: LEVELS }, () => []);
       for (let r = 0; r < rows; r++) {
@@ -329,18 +319,14 @@ const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
           if (grid[i] === ' ') continue;
           const cx = c * cw;
           const cy = r * LH;
-          // Near the light.
-          const d = Math.hypot(cx - px, cy - py) / R;
-          // Squared falloff so the light fades out with no visible edge.
-          let b = d >= 1 ? 0 : (1 - d) * (1 - d) * 0.6 * glow;
-          // Inside the beam: close to its axis, between the middle and just past the light.
-          const vx = cx - ox;
-          const vy = cy - oy;
-          const along = vx * ux + vy * uy;
-          if (along > 0 && along < reach) {
-            const off = Math.abs(vx * uy - vy * ux) / (along * 0.3 + 24);
-            if (off < 1) b = Math.max(b, (1 - off) * (1 - off) * 0.25 * glow);
-          }
+          // Inside the soft box: a rounded falloff with no visible edge.
+          const dx = cx - px;
+          const dy = cy - py;
+          const u = (dx * cos + dy * sin) / A;
+          const v = (-dx * sin + dy * cos) / B;
+          const d = Math.sqrt(u * u + v * v);
+          const f = d >= 1 ? 0 : 1 - d;
+          const b = f * f * (3 - 2 * f) * 0.5 * glow;
           const lvl = Math.min(LEVELS - 1, Math.floor(b * LEVELS));
           buckets[lvl].push(i);
         }
