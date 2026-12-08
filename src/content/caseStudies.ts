@@ -6,6 +6,15 @@ import type { CaseStudy } from './types';
 export const caseStudies: CaseStudy[] = [
   {
     id: 'case-email',
+    word: 'emails',
+    lead: 'Puts your product data to work',
+    plain:
+      "Built for a business with a catalog of about 100,000 products. When a customer emails to ask what something costs, the AI finds the products, checks today's prices and drafts the reply. The same lookup can connect to Claude or Codex, so your team and customers can ask your data questions in plain words.",
+    steps: [
+      'A customer emails to ask what two products cost.',
+      "The AI finds both among 100,000 products and drafts a reply with today's prices.",
+      'The team checks the draft, or lets replies send on their own once they trust them.',
+    ],
     title: 'Automated email responder',
     summary:
       'Reads inbound product questions, decides whether a reply is needed, and drafts one with current prices from a catalog of about 100,000 products.',
@@ -22,40 +31,13 @@ export const caseStudies: CaseStudy[] = [
       'A drafting step that writes the reply from those looked-up prices.',
       'Two modes. Demo mode drafts only. Live mode sends.',
     ],
-    architecture: {
-      caption: 'Email responder pipeline. The mode switch is the last step, so demo and live runs share every other step.',
-      rows: [
-        ['inbox', 'classify', 'decide'],
-        ['catalog', 'draft', 'mode'],
-        ['hold', 'send'],
-      ],
-      nodes: [
-        { id: 'inbox', label: 'Inbound email', kind: 'input' },
-        { id: 'classify', label: 'Classify', note: 'product query or not', kind: 'model' },
-        { id: 'decide', label: 'Respond?', note: 'skip if no reply needed', kind: 'guard' },
-        { id: 'catalog', label: 'Catalog lookup', note: '~100,000 products', kind: 'tool' },
-        { id: 'draft', label: 'Draft reply', note: 'uses looked-up prices', kind: 'model' },
-        { id: 'mode', label: 'Mode switch', kind: 'guard' },
-        { id: 'hold', label: 'Demo: draft held', kind: 'human' },
-        { id: 'send', label: 'Live: send', kind: 'output' },
-      ],
-      edges: [
-        { from: 'inbox', to: 'classify' },
-        { from: 'classify', to: 'decide' },
-        { from: 'decide', to: 'catalog' },
-        { from: 'catalog', to: 'draft' },
-        { from: 'draft', to: 'mode' },
-        { from: 'mode', to: 'hold', label: 'demo' },
-        { from: 'mode', to: 'send', label: 'live' },
-      ],
-    },
     quality: [
       'Prices in a reply come from the catalog lookup, so the model writes the sentence but does not supply the number.',
       'An explicit "should we respond" decision before any drafting work.',
       'Demo mode lets a person read real drafts against real email before live mode is switched on.',
     ],
     outcome:
-      'Product questions get a drafted answer with catalog prices, and the business chooses when to let it send. Moving from demo to live is a setting, not a rebuild.',
+      'Customers get the right prices without anyone searching the catalog, and your data answers questions wherever people ask them.',
     decisions: [
       'Put the send decision behind a mode switch at the very end, so demo runs exercise the full pipeline.',
       'Keep price lookup as a tool call instead of putting the catalog in the prompt. 100,000 products do not fit, and prices change.',
@@ -65,6 +47,15 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'case-rule-engine',
+    word: 'orders',
+    lead: 'Gives new support staff what the veterans know',
+    plain:
+      'Experienced support staff know which orders spell trouble. New hires do not. The team writes that know-how down as simple rules, such as "payment failed means red", and the system checks every order against them the moment it arrives. People decide the rules, and the system applies them to every order.',
+    steps: [
+      'A new order arrives in a queue of hundreds.',
+      'The rules the team wrote check it at once and give it a colour.',
+      'Anyone, even on their first day, sees which orders to act on first.',
+    ],
     title: 'Order rule engine',
     summary:
       'Support staff write rules. Orders show up as colour coded cards, so support agents see what needs action and act on it.',
@@ -80,36 +71,13 @@ export const caseStudies: CaseStudy[] = [
       'Order cards that take their colour from the rules each order matches.',
       'A view where support agents work the cards and act on each order.',
     ],
-    architecture: {
-      caption: 'Rule engine flow. Staff own the rules, the engine applies them, support agents act on the result.',
-      rows: [
-        ['staff', 'rules'],
-        ['orders', 'engine', 'cards'],
-        ['people'],
-      ],
-      nodes: [
-        { id: 'staff', label: 'Support staff', note: 'write and edit rules', kind: 'human' },
-        { id: 'rules', label: 'Rule set', kind: 'store' },
-        { id: 'orders', label: 'Orders', kind: 'input' },
-        { id: 'engine', label: 'Rule engine', note: 'evaluates each order', kind: 'tool' },
-        { id: 'cards', label: 'Coloured cards', note: 'one per order', kind: 'output' },
-        { id: 'people', label: 'Support agents act', kind: 'human' },
-      ],
-      edges: [
-        { from: 'staff', to: 'rules' },
-        { from: 'rules', to: 'engine' },
-        { from: 'orders', to: 'engine' },
-        { from: 'engine', to: 'cards' },
-        { from: 'cards', to: 'people' },
-      ],
-    },
     quality: [
       'People stay in charge of the logic. Staff define the rules and support agents make the final call on each order.',
       'The colour on a card comes from a rule a person wrote, so anyone can trace why a card looks the way it does.',
       'Rules run inside the platform, so order data never leaves it.',
     ],
     outcome:
-      'Support agents work from cards that show which orders need action, and support staff change the rules behind those cards themselves.',
+      'New staff work like veterans from day one, every order is checked as it lands, and the team changes the rules when the business changes.',
     decisions: [
       'Rules are data that staff edit, not code that engineers deploy. That moves the feedback loop to the people closest to the work.',
       'Colour carries the priority, so a support agent scanning a queue sees it before reading a word.',
@@ -119,6 +87,15 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'case-voice',
+    word: 'calls',
+    lead: 'Rebuilds the support team around AI calls',
+    plain:
+      'Follow up calls take up a support team. Here an AI caller does them. When an order waits on a patient, it phones them, asks the questions set for that case and agrees on a date for anything still missing. Staff move from dialling to handling the cases that need a person.',
+    steps: [
+      'An order is stuck until the patient sends a few details.',
+      'An AI caller phones the patient and asks the questions for that case.',
+      'The call ends with the details, or a date the patient agreed to.',
+    ],
     title: 'Voice Ops',
     summary:
       'An AI calling agent phones patients to collect their data, get a commitment to a deadline, and ask the questions set for each use case.',
@@ -133,36 +110,13 @@ export const caseStudies: CaseStudy[] = [
       'Follow up calls placed by an AI voice agent.',
       'A call goal per use case: collect the patient\'s data, ask that use case\'s questions, and get a commitment to a deadline.',
     ],
-    architecture: {
-      caption: 'Voice Ops call. The use case decides the questions, the call returns data and a committed deadline.',
-      rows: [
-        ['order', 'usecase'],
-        ['call', 'patient'],
-        ['data', 'deadline'],
-      ],
-      nodes: [
-        { id: 'order', label: 'Order needs follow up', kind: 'input' },
-        { id: 'usecase', label: 'Use case questions', kind: 'store' },
-        { id: 'call', label: 'AI voice agent', note: 'places the call', kind: 'model' },
-        { id: 'patient', label: 'Patient', kind: 'human' },
-        { id: 'data', label: 'Collected data', kind: 'output' },
-        { id: 'deadline', label: 'Committed deadline', kind: 'output' },
-      ],
-      edges: [
-        { from: 'order', to: 'call' },
-        { from: 'usecase', to: 'call' },
-        { from: 'call', to: 'patient', label: 'phone' },
-        { from: 'call', to: 'data' },
-        { from: 'call', to: 'deadline' },
-      ],
-    },
     quality: [
       'Every call has a defined finish line: the data collected and a deadline the patient agreed to.',
       'Questions are set per use case instead of improvised, so what the voice agent may ask is decided before the call.',
       'Patient data is handled under health data rules.',
     ],
     outcome:
-      'Follow up calls run without a staff member dialling, and each call is built to end with the patient\'s data or a deadline the patient agreed to.',
+      'Routine calls happen without anyone dialling, and the support team spends its time on the conversations that need a person.',
     decisions: [
       'Ask for a commitment to a deadline, not only for the data. A patient who agrees to a date gives the team something to follow up on.',
       'Keep use case questions as configuration, so a new use case does not need a new voice agent.',
@@ -172,7 +126,16 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'case-harness',
-    title: 'The Anyway portal: an always-on agent harness',
+    word: 'code',
+    lead: "Lets AI work on tasks while you're away",
+    plain:
+      'A home base for AI coding helpers. You put a task on a board, the AI works on it in its own space even when your laptop is closed, and a person reviews the result before it goes live. AI assistants can connect to it to read and update the board.',
+    steps: [
+      'A task goes on the board.',
+      'The AI works on it in its own space, even with the laptop closed.',
+      'A person reviews the change before it goes live.',
+    ],
+    title: 'The Anyway portal',
     summary:
       'A portal for an always-on machine that runs coding agent sessions per project, with a card board, knowledge bases and skills. Agents running on it built this site.',
     problem:
@@ -199,7 +162,7 @@ export const caseStudies: CaseStudy[] = [
       'Each project\'s agents see only that project\'s workspace.',
     ],
     outcome:
-      'Agents run cards from backlog to pull request while the browser is closed, and every card stops for a person before merge.',
+      'Tasks get done while nobody is watching, and nothing goes live until a person has checked it.',
     decisions: [
       'A workspace belongs to the project, not to one session, so a new session picks up where the last one stopped.',
       'Each project keeps its own instructions, so one project\'s rules do not leak into another.',

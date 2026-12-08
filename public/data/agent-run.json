@@ -1,7 +1,7 @@
 {
   "id": "email-responder-demo-run",
   "title": "Email responder, one run in demo mode",
-  "disclaimer": "Scripted replay modelled on the email responder. The email, products, SKUs and prices are made up, and the tool and guard names are illustrative. No model is called.",
+  "disclaimer": "A replay of one email with made up products and prices. Click any step to see what the AI saw and decided.",
   "mode": "demo",
   "email": {
     "from": "sara@example.com",

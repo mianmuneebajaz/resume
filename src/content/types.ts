@@ -27,7 +27,6 @@ export interface Profile {
 export interface Contribution {
   title: string;
   body: string;
-  evidence: Link;
 }
 
 export interface CapabilityGroup {
@@ -35,40 +34,23 @@ export interface CapabilityGroup {
   title: string;
   outcome: string;
   items: string[];
-  seenIn: Link[];
-}
-
-/** One box in an architecture figure. `lane` groups boxes into rows. */
-export interface FigureNode {
-  id: string;
-  label: string;
-  note?: string;
-  kind?: 'input' | 'model' | 'tool' | 'guard' | 'human' | 'output' | 'store';
-}
-
-export interface FigureEdge {
-  from: string;
-  to: string;
-  label?: string;
-}
-
-export interface ArchitectureFigure {
-  caption: string;
-  /** Rows of node ids, drawn top to bottom. Each row is laid out left to right. */
-  rows: string[][];
-  nodes: FigureNode[];
-  edges: FigureEdge[];
 }
 
 export interface CaseStudy {
   id: string;
+  /** One word the hero particles spell for this use case. */
+  word: string;
+  /** What it does, in a few words anyone understands. */
+  lead: string;
+  /** A short paragraph for readers who are not engineers. */
+  plain: string;
+  /** Three steps the hero shows: the situation, what the AI does, the result. */
+  steps: [string, string, string];
   title: string;
   summary: string;
   problem: string;
   constraints: string[];
   built: string[];
-  /** Left out for internal tools, which are described by features only. */
-  architecture?: ArchitectureFigure;
   quality: string[];
   outcome: string;
   decisions: string[];

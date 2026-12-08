@@ -12,7 +12,7 @@ interface Props {
 const { title, description, path = '/', noindex = false } = Astro.props;
 const canonical = new URL(path, profile.siteUrl).href;
 const ogImage = new URL('/assets/img/og-image.png', profile.siteUrl).href;
-const ogAlt = 'Muneeb Ajaz, Applied AI Engineering Lead. An agent graph from inbound work through tools and guards to a person.';
+const ogAlt = 'Muneeb Ajaz, Applied AI Engineering Lead. AI that takes repetitive work off a team, with a person in charge.';
 
 const personLd = {
   '@context': 'https://schema.org',

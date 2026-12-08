@@ -1,5 +1,10 @@
 ---
 import { timeline, clientProjects, education, openSource } from '../content/experience';
+
+const projects = [
+  ...clientProjects.map((p) => ({ ...p, kind: 'Client' })),
+  ...openSource.map((p) => ({ ...p, kind: 'Open source' })),
+];
 ---
 
 <section class="section exp" id="experience" aria-labelledby="exp-title">
@@ -9,198 +14,260 @@ import { timeline, clientProjects, education, openSource } from '../content/expe
       <p>More than seven years of shipping software.</p>
     </div>
 
-    <ol class="tl">
+    <ol class="road">
       {
-        timeline.map((t) => (
-          <li class="tl-item">
+        timeline.map((t, i) => (
+          <li class={`stop ${i === timeline.length - 1 ? 'now' : ''}`}>
             <p class="period">{t.period}</p>
-            <div class="tl-card">
-              <h3>
-                {t.title}
-                {t.org && 'href' in t.org && (
-                  <>
-                    {' '}
-                    <a class="org" href={t.org.href} rel="noopener">
-                      {t.org.label}
-                    </a>
-                  </>
-                )}
-              </h3>
-              <p>{t.body}</p>
-              <ul class="tags">
-                {t.tags.map((x) => (
-                  <li class="tag">{x}</li>
-                ))}
-              </ul>
-            </div>
+            <h3>
+              {t.title}
+              {t.org && 'href' in t.org && (
+                <>
+                  {' '}
+                  <a class="org" href={t.org.href} rel="noopener">
+                    {t.org.label}
+                  </a>
+                </>
+              )}
+            </h3>
+            <p class="line">{t.body}</p>
+            <ul class="tags">
+              {t.tags.map((x) => (
+                <li class="tag">{x}</li>
+              ))}
+            </ul>
           </li>
         ))
       }
     </ol>
 
-    <div class="cols">
-      <section aria-labelledby="clients-title">
-        <h3 id="clients-title">Earlier client projects</h3>
-        <ul class="plain">
-          {
-            clientProjects.map((p) => (
-              <li>
-                {p.href ? (
-                  <a href={p.href} rel="noopener">
-                    {p.name}
-                  </a>
-                ) : (
-                  <strong>{p.name}</strong>
-                )}
-                <span>{p.body}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <h3 class="mt">Open source</h3>
-        <ul class="plain">
-          {
-            openSource.map((p) => (
-              <li>
-                <a href={p.href} rel="noopener">
-                  {p.name}
+    <h3 class="sub" id="projects-title">Other projects</h3>
+    <ul class="tiles" aria-labelledby="projects-title">
+      {
+        projects.map((p) => {
+          const body = (
+            <>
+              <span class="kind">{p.kind}</span>
+              <strong>{p.name}</strong>
+              <span class="desc">{p.body}</span>
+            </>
+          );
+          return (
+            <li>
+              {p.href ? (
+                <a class="tile link" href={p.href} rel="noopener">
+                  {body}
+                  <svg class="arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                    <path d="M5 11 11 5M6 5h5v5" />
+                  </svg>
                 </a>
-                <span>{p.body}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+              ) : (
+                <div class="tile">{body}</div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
 
-      <section aria-labelledby="edu-title" id="education">
-        <h3 id="edu-title">Education</h3>
-        <ul class="plain">
-          {
-            education.map((e) => (
-              <li>
-                <strong>{e.school}</strong>
-                <span>{e.award}</span>
-                <span class="when">{e.period}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-    </div>
+    <h3 class="sub" id="edu-title">Education</h3>
+    <ul class="edu" aria-labelledby="edu-title" id="education">
+      {
+        education.map((e) => (
+          <li>
+            <strong>{e.award}</strong>
+            <span>{e.school}</span>
+            <span class="when">{e.period}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <style>
-  .tl {
+  /* Career as a road: four stops on one line, the latest one lit. */
+  .road {
     list-style: none;
     padding: 0;
-    margin: 3rem 0 0;
-    position: relative;
-  }
-  .tl::before {
-    content: '';
-    position: absolute;
-    left: 150px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--line-2);
-  }
-  .tl-item {
+    margin: 3.4rem 0 0;
     display: grid;
-    grid-template-columns: 130px minmax(0, 1fr);
-    gap: 40px;
-    margin: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
     position: relative;
   }
-  .tl-item + .tl-item {
-    margin-top: 24px;
-  }
-  .tl-item::before {
+  .road::before {
     content: '';
     position: absolute;
-    left: 145px;
-    top: 26px;
-    width: 12px;
-    height: 12px;
+    top: 5px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-2), var(--accent-2));
+  }
+  .stop {
+    margin: 0;
+    padding-top: 28px;
+    position: relative;
+  }
+  .stop + .stop {
+    margin-top: 0;
+  }
+  .stop::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: var(--bg);
     border: 2px solid var(--accent-2);
   }
+  .stop.now::before {
+    background: var(--accent-2);
+    box-shadow: 0 0 0 4px rgb(180 190 254 / 0.15), 0 0 16px rgb(180 190 254 / 0.6);
+  }
   .period {
-    text-align: right;
     font-family: var(--mono);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: var(--accent-2);
-    padding-top: 20px;
-    margin: 0;
+    margin: 0 0 6px;
   }
-  .tl-card {
-    padding: 20px 24px;
-    border-radius: var(--radius);
-    background: var(--panel);
-    box-shadow: var(--shadow-card);
-  }
-  .tl-card h3 {
-    font-size: 1.35rem;
+  .stop h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4em;
   }
   .org {
-    font-weight: 600;
+    font-weight: 500;
   }
-  .tl-card p {
+  .line {
     color: var(--muted);
+    font-size: 0.92rem;
+    min-height: 3.2em;
   }
-  .cols {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 40px;
-    margin-top: 4rem;
-  }
-  .cols h3 {
+
+  .sub {
     font-size: 1.15rem;
+    margin: 4rem 0 1rem;
   }
-  .mt {
-    margin-top: 2rem;
-  }
-  .plain {
+  .tiles {
     list-style: none;
     padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
   }
-  .plain li {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
+  .tiles li {
+    margin: 0;
+  }
+  .tile {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: var(--shadow-card);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 150ms ease-out, transform 150ms ease-out;
+  }
+  .tile.link:hover {
+    background: var(--panel-2);
+    transform: translateY(-2px);
+    color: var(--text);
+  }
+  .kind {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--faint);
+  }
+  .tile strong {
+    font-weight: 500;
+    padding-right: 18px;
+  }
+  .desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    color: var(--faint);
+    transition: color 150ms ease-out, transform 150ms ease-out;
+  }
+  .arrow path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tile.link:hover .arrow {
+    color: var(--accent-2);
+    transform: translate(2px, -2px);
+  }
+
+  .edu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .edu li {
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 2px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px var(--line);
   }
-  .plain span {
+  .edu span {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
-  .plain .when {
+  .edu .when {
     font-family: var(--mono);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     color: var(--faint);
   }
-  @media (max-width: 760px) {
-    .tl::before {
-      left: 7px;
-    }
-    .tl-item {
+
+  @media (max-width: 900px) {
+    .road {
       grid-template-columns: 1fr;
-      gap: 6px;
-      padding-left: 32px;
+      gap: 28px;
+      padding-left: 28px;
     }
-    .tl-item::before {
-      left: 2px;
-      top: 4px;
+    .road::before {
+      top: 0;
+      bottom: 0;
+      left: 5px;
+      right: auto;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(var(--line-2), var(--accent-2));
     }
-    .period {
-      text-align: left;
+    .stop {
       padding-top: 0;
     }
-    .cols {
+    .stop::before {
+      left: -28px;
+      top: 4px;
+    }
+    .line {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .edu {
       grid-template-columns: 1fr;
     }
   }

@@ -1,115 +1,54 @@
 ---
 import { caseStudies } from '../content/caseStudies';
-import Figure from './Figure.astro';
+import CaseCell from './CaseCell.astro';
 ---
 
 <section class="section work" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <h2 id="work-title">Four case studies</h2>
+    <div class="sec-head">
+      <h2 id="work-title">Four things I built</h2>
+      <p>Each one takes a slow, repetitive job off a team and leaves the decisions that matter with a person.</p>
+    </div>
     <nav class="toc" aria-label="Case studies">
-      {
-        caseStudies.map((c) => (
-          <a href={`#${c.id}`}>
-            {c.title}
-          </a>
-        ))
-      }
+      {caseStudies.map((c) => <a href={`#${c.id}`}>{c.title}</a>)}
     </nav>
   </div>
 
   {
-    caseStudies.map((c) => (
-      <article class="case" id={c.id} aria-labelledby={`${c.id}-title`}>
+    caseStudies.map((c, i) => (
+      <article class={`case ${i % 2 ? 'flip' : ''}`} id={c.id} aria-labelledby={`${c.id}-title`}>
         <div class="wrap">
-          <header class="case-head">
-            <h3 id={`${c.id}-title`}>{c.title}</h3>
-            <p class="summary">{c.summary}</p>
-          </header>
-
-          <div class="case-grid">
-            <div class="col">
-              <section class="block">
-                <h4>Problem</h4>
-                <p>{c.problem}</p>
-              </section>
-              <section class="block">
-                <h4>Constraints</h4>
-                <ul>
-                  {c.constraints.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-              </section>
-              {c.architecture && (
-                <section class="block">
-                  <h4>What I built</h4>
-                  <ul>
-                    {c.built.map((x) => (
-                      <li>{x}</li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+          <div class="case-main">
+            <div class="case-copy">
+              <div class="case-slot" aria-hidden="true" data-slot data-align="left" data-word={`${c.word}.`}>
+                <p class="slot-word">{c.word}.</p>
+              </div>
+              <p class="case-lead">{c.lead}</p>
+              <h3 id={`${c.id}-title`}>{c.title}</h3>
+              <p class="plain">{c.plain}</p>
+              <p class="result">
+                <span>Result</span>
+                {c.outcome}
+              </p>
             </div>
-            <div class="col">
-              {c.architecture ? (
-                <section class="block">
-                  <h4>Architecture</h4>
-                  <Figure fig={c.architecture} id={`${c.id}-fig`} />
-                </section>
-              ) : (
-                <section class="block">
-                  <h4>Features</h4>
-                  <ul>
-                    {c.built.map((x) => (
-                      <li>{x}</li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-              <section class="block guard">
-                <h4>How quality is guarded</h4>
-                <ul>
-                  {c.quality.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-              </section>
-            </div>
+            <CaseCell id={c.id} />
           </div>
 
-          <div class="case-foot">
-            <section class="block">
-              <h4>Outcome</h4>
-              <p>{c.outcome}</p>
-            </section>
-            <section class="block">
-              <h4>Decisions and tradeoffs</h4>
-              <ul>
-                {c.decisions.map((x) => (
-                  <li>{x}</li>
-                ))}
-              </ul>
-            </section>
-            {c.stack ? (
-              <section class="block">
-                <h4>Stack</h4>
-                <ul class="tags">
-                  {c.stack.map((x) => (
-                    <li class="tag">{x}</li>
-                  ))}
-                </ul>
-                {c.repoNote && <p class="note">{c.repoNote}</p>}
-              </section>
-            ) : (
-              c.repoNote && <p class="note">{c.repoNote}</p>
-            )}
-          </div>
         </div>
       </article>
     ))
   }
 </section>
+
+<script>
+  // Cell animations play only while the cell is on screen.
+  const cells = document.querySelectorAll<HTMLElement>('[data-cell]');
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)),
+    { threshold: 0.25 },
+  );
+  cells.forEach((c) => io.observe(c));
+</script>
 
 <style>
   .toc {
@@ -139,67 +78,58 @@ import Figure from './Figure.astro';
     margin-top: clamp(40px, 6vw, 72px);
     border-top: 1px solid var(--line);
   }
-  
-  .case-head h3 {
-    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
-  }
-  .summary {
-    font-size: 1.08rem;
-    color: var(--muted);
-    max-width: 68ch;
-  }
-  .case-grid {
+  .case-main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 32px;
-    margin-top: 2rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
   }
-  .case-foot {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
-    gap: 32px;
-    margin-top: 8px;
+  .flip .case-copy {
+    order: 2;
   }
-  .block {
-    margin-bottom: 24px;
+  .case-slot {
+    height: clamp(84px, 11vw, 132px);
+    margin: 0 0 12px;
+    --slot-size: clamp(3.6rem, 9vw, 7rem);
   }
-  .block h4 {
+  .case-lead {
     font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--faint);
-    margin-bottom: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--accent-2);
+    margin: 0 0 10px;
   }
-  .block p,
-  .block li {
-    color: var(--text);
-    font-size: 0.95rem;
+  .case-copy h3 {
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
   }
-  .guard {
-    padding: 16px 20px;
-    border-radius: var(--radius);
-    background: rgb(249 226 175 / 0.04);
-    box-shadow: inset 0 0 0 1px rgb(249 226 175 / 0.2);
-  }
-  .guard h4 {
-    color: var(--guard);
-  }
-  .tags .tag {
-    font-size: 0.78rem;
+  .plain {
+    font-size: 1.05rem;
     color: var(--muted);
+    max-width: 52ch;
   }
-  .note {
-    margin-top: 12px;
-    font-size: 0.85rem !important;
-    color: var(--faint) !important;
+  .result {
+    margin: 1.4rem 0 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgb(166 227 161 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(166 227 161 / 0.18);
+    font-size: 0.95rem;
+    max-width: 52ch;
+  }
+  .result span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ok);
+    margin-bottom: 4px;
   }
   @media (max-width: 960px) {
-    .case-grid,
-    .case-foot {
+    .case-main {
       grid-template-columns: 1fr;
-      gap: 0;
+    }
+    .flip .case-copy {
+      order: 0;
     }
   }
 </style>

@@ -5,7 +5,11 @@ import { profile } from '../content/profile';
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap grid">
     <div>
-      <h2 id="contact-title">Hiring an applied AI lead or AI solutions architect?</h2>
+      <div class="contact-slot" aria-hidden="true" data-slot data-align="left" data-word="hello.">
+        <p class="slot-word">hello.</p>
+      </div>
+      <h2 id="contact-title">Have a project like these, or a role to fill?</h2>
+      <p class="contact-note">I take on AI projects for businesses and I'm open to applied AI lead and AI solutions architect roles.</p>
       <ul class="links">
         <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
         <li><a href={profile.linkedin} rel="noopener me">linkedin.com/in/muneebajaz</a></li>
@@ -71,6 +75,15 @@ import { profile } from '../content/profile';
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(32px, 5vw, 72px);
     align-items: start;
+  }
+  .contact-slot {
+    height: clamp(84px, 11vw, 132px);
+    margin: 0 0 16px;
+    --slot-size: clamp(3.6rem, 9vw, 7rem);
+  }
+  .contact-note {
+    color: var(--muted);
+    max-width: 44ch;
   }
   .links {
     list-style: none;

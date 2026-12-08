@@ -1,5 +1,14 @@
 ---
 import { capabilities } from '../content/capabilities';
+
+// Line icons, 24 by 24, drawn with currentColor.
+const icons: Record<string, string> = {
+  agents: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z',
+  tools: 'M6 6h4v4H6zM14 14h4v4h-4zM14 6h4v4h-4zM10 8h4M16 10v4M8 10v6a2 2 0 0 0 2 2h4',
+  evals: 'M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6zM8.8 12l2.2 2.2 4.4-4.4',
+  discovery: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 20 20',
+  production: 'M4 5h16v5H4zM4 14h16v5H4zM7.5 7.5h.01M7.5 16.5h.01',
+};
 ---
 
 <section class="section caps" id="capabilities" aria-labelledby="caps-title">
@@ -9,16 +18,16 @@ import { capabilities } from '../content/capabilities';
       {
         capabilities.map((c) => (
           <article class="cap" aria-labelledby={`cap-${c.id}`}>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path d={icons[c.id]} /></svg>
+            </span>
             <h3 id={`cap-${c.id}`}>{c.title}</h3>
             <p class="outcome">{c.outcome}</p>
-            <ul>
+            <ul class="chips">
               {c.items.map((it) => (
                 <li>{it}</li>
               ))}
             </ul>
-            <p class="seen">
-              Seen in {c.seenIn.map((s, j) => <Fragment>{j > 0 ? ', ' : ''}<a href={s.href}>{s.label}</a></Fragment>)}
-            </p>
           </article>
         ))
       }
@@ -44,21 +53,65 @@ import { capabilities } from '../content/capabilities';
   .cap:nth-child(5) {
     grid-column: span 3;
   }
+  .cap {
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 200ms ease-out;
+  }
+  /* A soft light in the corner on hover. */
+  .cap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px circle at 0 0, rgb(180 190 254 / 0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 250ms ease-out;
+    pointer-events: none;
+  }
+  .cap:hover::after {
+    opacity: 1;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    color: var(--accent-2);
+    background: linear-gradient(rgb(180 190 254 / 0.12), rgb(180 190 254 / 0.03));
+    box-shadow: inset 0 0 0 1px rgb(180 190 254 / 0.22);
+  }
+  .icon path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cap h3 {
+    margin-bottom: 0.35em;
+  }
   .outcome {
-    color: var(--text);
-    font-weight: 500;
-  }
-  ul {
     color: var(--muted);
-    font-size: 0.93rem;
+    font-size: 0.95rem;
   }
-  li::marker {
-    color: #6c7086;
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
-  .seen {
-    margin: 1.2rem 0 0;
-    font-size: 0.88rem;
-    color: var(--faint);
+  .chips li {
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--text);
+    background: rgb(255 255 255 / 0.04);
+    box-shadow: var(--hair);
   }
   @media (max-width: 1000px) {
     .grid {

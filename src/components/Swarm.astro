@@ -1,0 +1,211 @@
+---
+// One particle swarm for the whole page. It sits on a fixed canvas and
+// gathers into the word of whichever anchor ([data-slot]) is nearest the
+// middle of the screen, so it follows the page as it scrolls and flies to
+// the next anchor. The hero tabs change the hero anchor's word and send
+// "swarm:update". With reduced motion it never starts and each anchor shows
+// its word as plain text.
+---
+
+<canvas class="page-swarm" data-page-swarm aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-page-swarm]');
+  const ctx = canvas?.getContext('2d');
+  const slots = Array.from(document.querySelectorAll<HTMLElement>('[data-slot]'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas && ctx && slots.length && !reduce) {
+    document.documentElement.classList.add('swarm-on');
+    document.fonts.load('400 120px "Newsreader Variable"').finally(() => start(canvas, ctx, slots));
+  }
+
+  function start(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, slots: HTMLElement[]) {
+    const COLORS = ['#b4befe', '#89b4fa', '#cdd6f4', '#fab387'];
+    const WEIGHTS = [0.5, 0.3, 0.12, 0.08];
+    type Shape = { key: string; pts: Float32Array };
+    const shapes = new Map<HTMLElement, Shape>();
+    let vw = 0;
+    let vh = 0;
+    let N = 0;
+    let xs = new Float32Array(0);
+    let ys = new Float32Array(0);
+    let vx = new Float32Array(0);
+    let vy = new Float32Array(0);
+    let ox = new Float32Array(0);
+    let oy = new Float32Array(0);
+    let col = new Uint8Array(0);
+    let active: HTMLElement | null = null;
+    let activeKey = '';
+    let mx = -9999;
+    let my = -9999;
+    let raf = 0;
+
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      canvas.width = Math.round(vw * dpr);
+      canvas.height = Math.round(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = vw < 700 ? 1700 : 3400;
+      if (n === N) return;
+      N = n;
+      xs = new Float32Array(N);
+      ys = new Float32Array(N);
+      vx = new Float32Array(N);
+      vy = new Float32Array(N);
+      ox = new Float32Array(N);
+      oy = new Float32Array(N);
+      col = new Uint8Array(N);
+      for (let i = 0; i < N; i++) {
+        xs[i] = Math.random() * vw;
+        ys[i] = Math.random() * vh;
+        let r = Math.random();
+        let k = 0;
+        while (k < WEIGHTS.length - 1 && r > WEIGHTS[k]) r -= WEIGHTS[k++];
+        col[i] = k;
+      }
+      activeKey = '';
+    }
+
+    // Sample the slot's word into points, relative to the slot's top left corner.
+    function shape(slot: HTMLElement, w: number, h: number): Shape {
+      const word = slot.dataset.word ?? '';
+      const align = slot.dataset.align === 'left' ? 'left' : 'center';
+      const key = `${word}|${Math.round(w)}|${Math.round(h)}|${align}`;
+      const cached = shapes.get(slot);
+      if (cached && cached.key === key) return cached;
+      const off = document.createElement('canvas');
+      off.width = Math.max(1, Math.round(w));
+      off.height = Math.max(1, Math.round(h));
+      const o = off.getContext('2d', { willReadFrequently: true })!;
+      let fs = h * 0.92;
+      o.font = `400 ${fs}px "Newsreader Variable", Georgia, serif`;
+      const mw = o.measureText(word).width;
+      if (mw > w * 0.94) fs *= (w * 0.94) / mw;
+      o.font = `400 ${fs}px "Newsreader Variable", Georgia, serif`;
+      o.textAlign = align;
+      o.textBaseline = 'middle';
+      o.fillStyle = '#fff';
+      o.fillText(word, align === 'left' ? 2 : w / 2, h * 0.47);
+      const data = o.getImageData(0, 0, off.width, off.height).data;
+      const pts: number[] = [];
+      for (let y = 0; y < off.height; y += 2)
+        for (let x = 0; x < off.width; x += 2) if (data[(y * off.width + x) * 4 + 3] > 140) pts.push(x, y);
+      const s = { key, pts: new Float32Array(pts) };
+      shapes.set(slot, s);
+      return s;
+    }
+
+    function retarget(s: Shape) {
+      const count = s.pts.length / 2;
+      if (!count) return;
+      for (let i = 0; i < N; i++) {
+        const k = Math.floor(Math.random() * count) * 2;
+        ox[i] = s.pts[k] + (Math.random() - 0.5) * 1.6;
+        oy[i] = s.pts[k + 1] + (Math.random() - 0.5) * 1.6;
+        vx[i] += (Math.random() - 0.5) * 6;
+        vy[i] += (Math.random() - 0.5) * 6;
+      }
+    }
+
+    function nearest(): HTMLElement {
+      let best = slots[0];
+      let bd = Infinity;
+      for (const s of slots) {
+        const r = s.getBoundingClientRect();
+        if (!r.height) continue;
+        const d = Math.abs(r.top + r.height / 2 - vh * 0.45);
+        if (d < bd) {
+          bd = d;
+          best = s;
+        }
+      }
+      return best;
+    }
+
+    function frame() {
+      raf = 0;
+      const slot = nearest();
+      const r = slot.getBoundingClientRect();
+      const s = shape(slot, r.width, r.height);
+      if (slot !== active || s.key !== activeKey) {
+        active = slot;
+        activeKey = s.key;
+        retarget(s);
+      }
+      const R = 70;
+      const MAXA = 2.4;
+      for (let i = 0; i < N; i++) {
+        const dx = r.left + ox[i] - xs[i];
+        const dy = r.top + oy[i] - ys[i];
+        let ax = dx * 0.02;
+        let ay = dy * 0.02;
+        // Far from home: cap the pull and add a sideways swirl, so the swarm
+        // streams and curves around the page instead of snapping across it.
+        const a = Math.hypot(ax, ay);
+        if (a > MAXA) {
+          ax = (ax / a) * MAXA - (dy / a) * 0.03;
+          ay = (ay / a) * MAXA + (dx / a) * 0.03;
+        }
+        const px = xs[i] - mx;
+        const py = ys[i] - my;
+        const d2 = px * px + py * py;
+        if (d2 < R * R) {
+          const d = Math.sqrt(d2) || 1;
+          const f = (1 - d / R) * 2.4;
+          ax += (px / d) * f;
+          ay += (py / d) * f;
+        }
+        vx[i] = (vx[i] + ax + (Math.random() - 0.5) * 0.12) * 0.86;
+        vy[i] = (vy[i] + ay + (Math.random() - 0.5) * 0.12) * 0.86;
+        xs[i] += vx[i];
+        ys[i] += vy[i];
+      }
+      ctx.clearRect(0, 0, vw, vh);
+      for (let c = 0; c < COLORS.length; c++) {
+        ctx.fillStyle = COLORS[c];
+        for (let i = 0; i < N; i++) {
+          if (col[i] !== c) continue;
+          const x = xs[i];
+          const y = ys[i];
+          if (x > -4 && x < vw + 4 && y > -4 && y < vh + 4) ctx.fillRect(x, y, 1.6, 1.6);
+        }
+      }
+      if (!document.hidden) raf = requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+    });
+    document.addEventListener('pointerleave', () => {
+      mx = -9999;
+      my = -9999;
+    });
+    window.addEventListener('swarm:update', () => (activeKey = ''));
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(size, 120);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !raf) raf = requestAnimationFrame(frame);
+    });
+
+    size();
+    raf = requestAnimationFrame(frame);
+  }
+</script>
+
+<style>
+  .page-swarm {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 40;
+    pointer-events: none;
+  }
+</style>
