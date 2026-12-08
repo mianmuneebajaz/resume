@@ -38,24 +38,8 @@ export const profile: Profile = {
 
 /** The answer to "what does an engineer add when AI writes and validates code". */
 export const contributions: Contribution[] = [
-  {
-    title: 'Find the work worth automating',
-    body:
-      'A company knows its own process but rarely knows which parts AI can take on. I learn the work from the people who do it, then pick the steps where the input is messy but the decision is the same each time.',
-  },
-  {
-    title: 'Decide what "correct" means before shipping',
-    body:
-      'AI that writes an email or a change to an order still needs someone to say what a right answer looks like. I turn that into checks the work must pass, and a person signs off before anything goes out.',
-  },
-  {
-    title: 'Give the AI safe limits',
-    body:
-      'AI should only touch what its job needs. I decide which systems it can read, what it can change, and where it has to stop and ask a person.',
-  },
-  {
-    title: 'Own it in production',
-    body:
-      'New AI starts in draft mode, where a person approves every action. I watch how it does after launch and explain to the team what it handles and where it hands over.',
-  },
+  { title: 'Find the work worth automating', body: 'I learn the work from your team and pick the steps that repeat.' },
+  { title: 'Decide what right looks like', body: 'The work must pass checks, and a person signs off.' },
+  { title: 'Give the AI safe limits', body: 'It reads and changes only what its job needs.' },
+  { title: 'Own it in production', body: 'Draft mode first, then I watch it live and brief the team.' },
 ];

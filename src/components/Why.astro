@@ -7,15 +7,49 @@ import { contributions } from '../content/profile';
     <div class="sec-head">
       <h2 id="why-title">AI writes the code. I decide what it should do, what counts as right, and what happens when it is wrong.</h2>
       <p>
-        Writing code was never the slow part. Most companies know their own process but not which parts of it AI can safely take
-        on. I go into the business, learn how the work runs, pick those parts, and ship the AI with the checks that keep it honest
-        and a person in charge.
+        Most companies know their process but not which parts AI can safely take on. I find those parts and ship the AI with
+        checks and a person in charge.
       </p>
     </div>
     <ol class="steps">
       {
-        contributions.map((c) => (
+        contributions.map((c, i) => (
           <li class="step">
+            <div class={`viz viz-${i}`} aria-hidden="true">
+              {i === 0 && (
+                <div class="rows">
+                  <span class="row"><i></i><b>Answer price emails</b><em>AI</em></span>
+                  <span class="row"><i></i><b>Approve refunds</b></span>
+                  <span class="row"><i></i><b>Flag late orders</b><em>AI</em></span>
+                  <span class="row"><i></i><b>Calm an angry client</b></span>
+                </div>
+              )}
+              {i === 1 && (
+                <div class="checks">
+                  <span class="chk"><b>Price matches catalog</b><em>pass</em></span>
+                  <span class="chk"><b>Right customer</b><em>pass</em></span>
+                  <span class="chk human"><b>Person approves</b><em>signed</em></span>
+                </div>
+              )}
+              {i === 2 && (
+                <div class="limits">
+                  <span class="lim ok"><b>Orders</b><em>read</em></span>
+                  <span class="lim ok"><b>Email drafts</b><em>write</em></span>
+                  <span class="lim no">
+                    <b>Payroll</b>
+                    <svg viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+                  </span>
+                </div>
+              )}
+              {i === 3 && (
+                <div class="prod">
+                  <span class="switch"><span class="lbl d">Draft</span><span class="knob"></span><span class="lbl l">Live</span></span>
+                  <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+                    <path d="M0 30 L15 26 L30 28 L45 18 L60 20 L75 12 L90 14 L105 6 L120 8" />
+                  </svg>
+                </div>
+              )}
+            </div>
             <h3>{c.title}</h3>
             <p>{c.body}</p>
           </li>
@@ -26,38 +60,290 @@ import { contributions } from '../content/profile';
 </section>
 
 <style>
-
   .steps {
     list-style: none;
     padding: 0;
-    margin: 3rem 0 0;
+    margin: 3.4rem 0 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+    position: relative;
+  }
+  /* A line joining the four steps, with a light that runs along it. */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-2) 8%, var(--line-2) 92%, transparent);
+  }
+  .steps::after {
+    content: '';
+    position: absolute;
+    top: -19px;
+    left: 12.5%;
+    width: 60px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+    animation: run 5s linear infinite;
+  }
+  @keyframes run {
+    from { left: 12.5%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    to { left: calc(87.5% - 60px); opacity: 0; }
   }
   .step {
     margin: 0;
-    padding: 24px;
+    padding: 16px 16px 20px;
     background: var(--panel);
     box-shadow: var(--shadow-card);
     border-radius: var(--radius);
-    display: flex;
-    flex-direction: column;
+    position: relative;
   }
   .step + .step {
     margin-top: 0;
   }
+  .step::before {
+    content: '';
+    position: absolute;
+    top: -23px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent-2);
+  }
   .step h3 {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
+    margin: 18px 4px 6px;
   }
   .step p {
     color: var(--muted);
-    font-size: 0.94rem;
-    flex: 1;
+    font-size: 0.92rem;
+    margin: 0 4px;
   }
+
+  .viz {
+    height: 132px;
+    border-radius: 12px;
+    background: var(--bg-2);
+    box-shadow: var(--hair);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 0.74rem;
+    overflow: hidden;
+  }
+  .viz b {
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .viz em {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    margin-left: auto;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* 1. A scan picks the repeatable tasks out of a list. */
+  .rows,
+  .checks,
+  .limits {
+    display: grid;
+    gap: 6px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: rgb(255 255 255 / 0.03);
+    animation: pick 6s ease-in-out infinite;
+  }
+  .row i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6c7086;
+    flex: none;
+  }
+  .row b {
+    color: var(--muted);
+  }
+  .row em {
+    color: var(--bg);
+    background: var(--accent-2);
+    opacity: 0;
+    animation: tag 6s ease-in-out infinite;
+  }
+  .row:nth-child(2),
+  .row:nth-child(4) {
+    animation-name: skip;
+  }
+  .row:nth-child(1), .row:nth-child(1) em { animation-delay: 0.2s; }
+  .row:nth-child(2) { animation-delay: 0.7s; }
+  .row:nth-child(3), .row:nth-child(3) em { animation-delay: 1.2s; }
+  .row:nth-child(4) { animation-delay: 1.7s; }
+  @keyframes pick {
+    0%, 6% { box-shadow: none; }
+    10%, 85% { box-shadow: inset 0 0 0 1px rgb(180 190 254 / 0.45); background: rgb(180 190 254 / 0.08); }
+    100% { box-shadow: none; }
+  }
+  @keyframes skip {
+    0%, 6% { box-shadow: none; }
+    10% { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); }
+    18%, 100% { box-shadow: none; opacity: 0.55; }
+  }
+  @keyframes tag {
+    0%, 8% { opacity: 0; transform: translateX(6px); }
+    14%, 85% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+
+  /* 2. Checks pass one by one, then a person signs off. */
+  .chk {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: rgb(255 255 255 / 0.03);
+  }
+  .chk em {
+    color: var(--ok);
+    background: rgb(166 227 161 / 0.1);
+    opacity: 0;
+    animation: tag 6s ease-in-out infinite;
+  }
+  .chk:nth-child(2) em { animation-delay: 0.8s; }
+  .chk.human em {
+    color: var(--human);
+    background: rgb(245 194 231 / 0.1);
+    animation-delay: 1.8s;
+  }
+
+  /* 3. Two systems open, one locked. */
+  .lim {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: rgb(255 255 255 / 0.03);
+  }
+  .lim.ok {
+    box-shadow: inset 0 0 0 1px rgb(137 220 235 / 0.25);
+    animation: open 4s ease-in-out infinite;
+  }
+  .lim.ok:nth-child(2) { animation-delay: 0.6s; }
+  .lim.ok em {
+    color: var(--tool);
+    background: rgb(137 220 235 / 0.1);
+  }
+  .lim.no {
+    opacity: 0.5;
+  }
+  .lim.no b {
+    text-decoration: line-through;
+    text-decoration-color: #6c7086;
+  }
+  .lim.no svg {
+    margin-left: auto;
+    color: var(--guard);
+  }
+  @keyframes open {
+    0%, 100% { box-shadow: inset 0 0 0 1px rgb(137 220 235 / 0.15); }
+    50% { box-shadow: inset 0 0 0 1px rgb(137 220 235 / 0.5), 0 0 14px -4px rgb(137 220 235 / 0.5); }
+  }
+
+  /* 4. A switch flips from draft to live and the chart climbs. */
+  .prod {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+  }
+  .switch {
+    position: relative;
+    display: inline-flex;
+    gap: 26px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.04);
+    box-shadow: var(--hair);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+  }
+  .knob {
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 46px;
+    height: calc(100% - 6px);
+    border-radius: 999px;
+    background: rgb(249 226 175 / 0.18);
+    box-shadow: inset 0 0 0 1px rgb(249 226 175 / 0.4);
+    animation: flip 6s ease-in-out infinite;
+  }
+  .lbl {
+    position: relative;
+    z-index: 1;
+    color: var(--faint);
+  }
+  .lbl.d { animation: on-d 6s ease-in-out infinite; }
+  .lbl.l { animation: on-l 6s ease-in-out infinite; }
+  @keyframes flip {
+    0%, 35% { left: 4px; background: rgb(249 226 175 / 0.18); box-shadow: inset 0 0 0 1px rgb(249 226 175 / 0.4); }
+    45%, 90% { left: calc(100% - 46px); background: rgb(166 227 161 / 0.18); box-shadow: inset 0 0 0 1px rgb(166 227 161 / 0.45); }
+    100% { left: 4px; }
+  }
+  @keyframes on-d {
+    0%, 35%, 100% { color: var(--guard); }
+    45%, 90% { color: var(--faint); }
+  }
+  @keyframes on-l {
+    0%, 35%, 100% { color: var(--faint); }
+    45%, 90% { color: var(--ok); }
+  }
+  .spark {
+    width: 100%;
+    height: 40px;
+  }
+  .spark path {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: draw 6s ease-in-out infinite;
+  }
+  @keyframes draw {
+    0%, 42% { stroke-dashoffset: 200; }
+    80%, 92% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+
   @media (max-width: 1000px) {
     .steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 2.6rem;
+    }
+    .steps::before,
+    .steps::after,
+    .step::before {
+      display: none;
     }
   }
   @media (max-width: 600px) {
