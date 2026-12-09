@@ -33,7 +33,6 @@ export interface CapabilityGroup {
   id: string;
   title: string;
   outcome: string;
-  items: string[];
 }
 
 export interface CaseStudy {
