@@ -1,4 +1,4 @@
-import type { Contribution, Profile } from './types';
+import type { Profile } from './types';
 
 export const profile: Profile = {
   name: 'Muneeb Ajaz',
@@ -35,11 +35,3 @@ export const profile: Profile = {
     '.NET',
   ],
 };
-
-/** The answer to "what does an engineer add when AI writes and validates code". */
-export const contributions: Contribution[] = [
-  { title: 'Find the work worth automating', body: 'I learn the work from your team and pick the steps that repeat.' },
-  { title: 'Decide what right looks like', body: 'The work must pass checks, and a person signs off.' },
-  { title: 'Give the AI safe limits', body: 'It reads and changes only what its job needs.' },
-  { title: 'Own it in production', body: 'Draft mode first, then I watch it live and brief the team.' },
-];

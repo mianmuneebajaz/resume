@@ -15,6 +15,24 @@ import { profile } from '../content/profile';
         <li><a href={profile.linkedin} rel="noopener me">linkedin.com/in/muneebajaz</a></li>
         <li><a href={profile.github} rel="noopener me">github.com/mianmuneebajaz</a></li>
       </ul>
+      <div class="zones" data-zones>
+        <p class="z-note">Based in Lahore. I work with US teams.</p>
+        <ul>
+          {
+            [
+              ['Lahore', 'Asia/Karachi', true],
+              ['London', 'Europe/London', false],
+              ['New York', 'America/New_York', false],
+            ].map(([city, tz, home]) => (
+              <li class={home ? 'home' : ''} data-tz={tz}>
+                <span class="z-city">{city}</span>
+                <span class="z-time" data-time>--:--</span>
+                <span class="z-state" data-state></span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
 
     <form
@@ -49,6 +67,26 @@ import { profile } from '../content/profile';
 </section>
 
 <script>
+  // Live local time in each city, with a working hours hint (9:00 to 18:00).
+  const zones = Array.from(document.querySelectorAll<HTMLElement>('[data-zones] [data-tz]'));
+  const tick = () => {
+    const now = new Date();
+    for (const z of zones) {
+      const tz = z.dataset.tz!;
+      const time = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      const hour = Number(time.slice(0, 2));
+      const on = hour >= 9 && hour < 18;
+      z.querySelector('[data-time]')!.textContent = time;
+      const st = z.querySelector<HTMLElement>('[data-state]')!;
+      st.textContent = on ? 'working hours' : 'after hours';
+      st.classList.toggle('on', on);
+    }
+  };
+  if (zones.length) {
+    tick();
+    window.setInterval(tick, 30_000);
+  }
+
   // Submit in place when JS runs; without JS the form posts to /thanks/.
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = form?.querySelector<HTMLElement>('[data-status]');
@@ -80,6 +118,57 @@ import { profile } from '../content/profile';
     height: clamp(84px, 11vw, 132px);
     margin: 0 0 16px;
     --slot-size: clamp(3.6rem, 9vw, 7rem);
+  }
+  .zones {
+    margin-top: 2rem;
+  }
+  .z-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 10px;
+  }
+  .zones ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .zones li {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .zones .home {
+    box-shadow: inset 0 0 0 1px rgb(180 190 254 / 0.35), var(--shadow-card);
+  }
+  .z-city {
+    font-size: 0.78rem;
+    color: var(--faint);
+  }
+  .z-time {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .z-state {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--faint);
+  }
+  .z-state.on {
+    color: var(--ok);
   }
   .contact-note {
     color: var(--muted);
