@@ -5,6 +5,53 @@ import type { CaseStudy } from './types';
 
 export const caseStudies: CaseStudy[] = [
   {
+    id: 'case-harness',
+    word: 'code',
+    lead: "Lets AI work on tasks while you're away",
+    plain:
+      'A home base for AI coding helpers. You put a task on a board, the AI works on it in its own space even when your laptop is closed, and a person reviews the result before it goes live. AI assistants can connect to it to read and update the board.',
+    steps: [
+      'A task goes on the board.',
+      'The AI works on it in its own space, even with the laptop closed.',
+      'A person reviews the change before it goes live.',
+    ],
+    title: 'The Anyway portal',
+    summary:
+      'A portal for an always-on machine that runs coding agent sessions per project, with a card board, knowledge bases and skills. Agents running on it built this site.',
+    problem:
+      'Coding agents can work for long stretches, but a session tied to a laptop stops when the browser closes, an agent with broad access can reach things it should not, and its output still needs review before it merges.',
+    constraints: [
+      'Agents get the access their project needs and nothing more.',
+      'Sessions have to survive a closed browser and a restart.',
+      'Work goes through review before it merges, the same as a teammate\'s.',
+      'Sessions can hit a usage limit mid task.',
+    ],
+    built: [
+      'A workspace per project with its own repos, so agents on one project cannot touch another.',
+      'Sessions that keep running after the browser closes and pick up where they stopped after a restart, so long tasks finish without anyone watching.',
+      'A card board. Each card moves from backlog through build, checks and review, and ends as a branch and a pull request for a person to read.',
+      'Tools that let agents read and write knowledge bases, update the board, schedule follow ups and notify the owner.',
+      'Knowledge bases that cite the code they describe, so out of date pages can be found and fixed.',
+      'Skills, which are written procedures an agent loads only when a task calls for them.',
+      'At a usage limit a session pauses, waits for the limit to reset and resumes on its own, and the card says when.',
+      'A browser extension that turns any page into a backlog card, a session or an idea.',
+    ],
+    quality: [
+      'Every card stops in Review for a person before anything merges.',
+      'Checks run before review and can send a change back for another pass.',
+      'Each project\'s agents see only that project\'s workspace.',
+    ],
+    outcome:
+      'Tasks get done while nobody is watching, and nothing goes live until a person has checked it.',
+    decisions: [
+      'A workspace belongs to the project, not to one session, so a new session picks up where the last one stopped.',
+      'Each project keeps its own instructions, so one project\'s rules do not leak into another.',
+      'Procedures live in reusable skills, so a team writes a process down once and every project can use it.',
+      'A card ends in a pull request and a person, never in a direct merge.',
+    ],
+    repoNote: 'Private repository. Described here, not linked.',
+  },
+  {
     id: 'case-email',
     word: 'emails',
     lead: 'Puts your product data to work',
@@ -122,53 +169,6 @@ export const caseStudies: CaseStudy[] = [
       'Keep use case questions as configuration, so a new use case does not need a new voice agent.',
     ],
     stack: ['AI voice agent', 'Telephony', 'Per use case question sets'],
-    repoNote: 'Private repository. Described here, not linked.',
-  },
-  {
-    id: 'case-harness',
-    word: 'code',
-    lead: "Lets AI work on tasks while you're away",
-    plain:
-      'A home base for AI coding helpers. You put a task on a board, the AI works on it in its own space even when your laptop is closed, and a person reviews the result before it goes live. AI assistants can connect to it to read and update the board.',
-    steps: [
-      'A task goes on the board.',
-      'The AI works on it in its own space, even with the laptop closed.',
-      'A person reviews the change before it goes live.',
-    ],
-    title: 'The Anyway portal',
-    summary:
-      'A portal for an always-on machine that runs coding agent sessions per project, with a card board, knowledge bases and skills. Agents running on it built this site.',
-    problem:
-      'Coding agents can work for long stretches, but a session tied to a laptop stops when the browser closes, an agent with broad access can reach things it should not, and its output still needs review before it merges.',
-    constraints: [
-      'Agents get the access their project needs and nothing more.',
-      'Sessions have to survive a closed browser and a restart.',
-      'Work goes through review before it merges, the same as a teammate\'s.',
-      'Sessions can hit a usage limit mid task.',
-    ],
-    built: [
-      'A workspace per project with its own repos, so agents on one project cannot touch another.',
-      'Sessions that keep running after the browser closes and pick up where they stopped after a restart, so long tasks finish without anyone watching.',
-      'A card board. Each card moves from backlog through build, checks and review, and ends as a branch and a pull request for a person to read.',
-      'Tools that let agents read and write knowledge bases, update the board, schedule follow ups and notify the owner.',
-      'Knowledge bases that cite the code they describe, so out of date pages can be found and fixed.',
-      'Skills, which are written procedures an agent loads only when a task calls for them.',
-      'At a usage limit a session pauses, waits for the limit to reset and resumes on its own, and the card says when.',
-      'A browser extension that turns any page into a backlog card, a session or an idea.',
-    ],
-    quality: [
-      'Every card stops in Review for a person before anything merges.',
-      'Checks run before review and can send a change back for another pass.',
-      'Each project\'s agents see only that project\'s workspace.',
-    ],
-    outcome:
-      'Tasks get done while nobody is watching, and nothing goes live until a person has checked it.',
-    decisions: [
-      'A workspace belongs to the project, not to one session, so a new session picks up where the last one stopped.',
-      'Each project keeps its own instructions, so one project\'s rules do not leak into another.',
-      'Procedures live in reusable skills, so a team writes a process down once and every project can use it.',
-      'A card ends in a pull request and a person, never in a direct merge.',
-    ],
     repoNote: 'Private repository. Described here, not linked.',
   },
 ];
