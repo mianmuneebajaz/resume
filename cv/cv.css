@@ -1,0 +1,122 @@
+@page {
+  size: Letter;
+  margin: 0.5in 0.6in;
+}
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #5a5f66;
+  --accent: #1d4e89;
+  --rule: #c9d3df;
+}
+
+html {
+  font-family: "Carlito", "Calibri", "Liberation Sans", Arial, sans-serif;
+  font-size: 10.6pt;
+  line-height: 1.32;
+  color: var(--ink);
+  font-variant-ligatures: none;
+  font-kerning: normal;
+}
+
+body {
+  margin: 0;
+  hyphens: manual;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Header */
+
+h1 {
+  font-size: 24pt;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0;
+  line-height: 1.1;
+}
+
+h1 + p {
+  font-size: 12.5pt;
+  font-weight: 500;
+  margin: 2pt 0 4pt 0;
+}
+
+h1 + p + p {
+  font-size: 9.8pt;
+  color: var(--muted);
+  margin: 0 0 4pt 0;
+}
+
+/* Sections */
+
+h2 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 11pt 0 5pt 0;
+  padding-bottom: 2pt;
+  border-bottom: 0.8pt solid var(--rule);
+  break-after: avoid;
+}
+
+/* Role line: title on the left, dates on the right of the same line */
+h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 8pt 0 3pt 0;
+  break-after: avoid;
+}
+
+.when {
+  font-size: 10pt;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-left: 12pt;
+}
+
+/* Project name inside a role */
+h4 {
+  font-size: 10.6pt;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 6pt 0 1.5pt 0;
+  break-after: avoid;
+}
+
+p {
+  margin: 0 0 3pt 0;
+}
+
+ul {
+  margin: 0 0 2pt 0;
+  padding-left: 12pt;
+}
+
+li {
+  margin: 0 0 2pt 0;
+  padding-left: 2pt;
+  break-inside: avoid;
+}
+
+li::marker {
+  color: var(--accent);
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* Lines with a right aligned date, such as education entries */
+p:has(> .when) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
