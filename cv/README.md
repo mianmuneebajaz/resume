@@ -12,10 +12,10 @@ Both share the same header, education, open source and contact details.
 
 ## Rebuild the PDFs
 
-The build needs pandoc and Chromium. On Debian or Ubuntu:
+The build needs pandoc, Chromium and the Carlito font, a free font with Calibri's metrics. On Debian or Ubuntu:
 
 ```bash
-sudo apt-get install -y pandoc chromium poppler-utils
+sudo apt-get install -y pandoc chromium poppler-utils fonts-crosextra-carlito
 ```
 
 From the repository root, this rebuilds both PDFs in place:
@@ -24,7 +24,7 @@ From the repository root, this rebuilds both PDFs in place:
 cv/build.sh
 ```
 
-`build.sh` turns each Markdown file into HTML with pandoc, using `template.html` and `cv.css`, then prints it to a US Letter PDF with headless Chromium. The HTML goes to a temporary folder that is deleted afterwards. To check that the text extracts in reading order:
+`build.sh` turns each Markdown file into HTML with pandoc, using `template.html` and `cv.css`, then prints it to a US Letter PDF with headless Chromium. The layout is one column with dates on the right of each role line, and Carlito embeds as a normal TrueType font so applicant tracking systems can read the text. The HTML goes to a temporary folder that is deleted afterwards. To check that the text extracts in reading order:
 
 ```bash
 pdftotext -layout cv/applied-ai-engineer.pdf /dev/stdout | less
