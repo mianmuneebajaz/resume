@@ -2,3 +2,6 @@ node_modules/
 .vscode/
 *.log
 .astro/
+
+# Working notes and reference material, kept locally, not part of the site.
+research/

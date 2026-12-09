@@ -37,9 +37,11 @@ public/               Copied to docs/ as is
 scripts/
   check-build.mjs     Post-build checks (see below)
   og-image.html       Source for the social image
-research/             Positioning, job posting and design research, the content
-                      source map, claims to confirm, proposed case studies.
-                      Not served.
+cv/                   Applied AI and software engineer CVs (Markdown and PDF)
+                      and the script that builds the PDFs. Not served.
+research/             Local only, in .gitignore: positioning, job posting and
+                      design research, the content source map, claims to
+                      confirm, proposed case studies.
 docs/                 Build output, published by Netlify. Committed.
 ```
 
