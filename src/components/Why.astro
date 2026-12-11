@@ -1,5 +1,62 @@
 ---
-import { contributions } from '../content/profile';
+// "How I work" as a pinned scroll story. One demo support app stays on
+// screen while five stages play over it: twelve asks arrive, six get picked,
+// the AI is built into the app, the change ships through checks, and each
+// picked ask comes back with a result. Scroll position picks the stage.
+// The company and every number in it are made up, and the app says so.
+
+type Note = {
+  who: string;
+  ask: string;
+  // Listen position and tilt, in percent of the board.
+  l: [number, number, number];
+  // Pinned position once picked. Absent for asks that are not picked.
+  p?: [number, number, number];
+  // Where its line ends inside the app, in percent of the board.
+  to?: [number, number];
+  result?: [string, string];
+};
+
+// The six picked asks come first: the phone layout places them by order.
+const notes: Note[] = [
+  { who: 'Support lead', ask: 'Half our emails ask what something costs.', l: [8, 6, -3], p: [0.5, 4, -2], to: [50.8, 21], result: ['−50%', 'emails typed by hand'] },
+  { who: 'Ops', ask: 'Customers keep asking where their order is.', l: [78, 62, 2], p: [0.5, 37, 2], to: [49.2, 46], result: ['Minutes', 'not hours, for a tracking reply'] },
+  { who: 'Owner', ask: 'Support costs keep climbing.', l: [56, 38, -3], p: [0.5, 70, -1], to: [50.8, 55], result: ['−30%', 'cost per ticket'] },
+  { who: 'New hire', ask: 'Which orders do I handle first?', l: [40, 2, 2], p: [84.5, 4, 2], to: [59.7, 27], result: ['Day 1', 'works the queue alone'] },
+  { who: 'Finance', ask: 'We find failed payments too late.', l: [70, 10, -2], p: [84.5, 37, -2], to: [78.4, 21], result: ['Same day', 'every failed payment flagged'] },
+  { who: 'Care team', ask: 'Mornings go on phoning for missing details.', l: [22, 40, 3], p: [84.5, 70, 1], to: [60, 54], result: ['−3 hrs', 'of phoning each morning'] },
+  { who: 'Sales', ask: 'Put a chatbot on every page.', l: [2, 28, 2] },
+  { who: 'Investor', ask: 'Can AI replace the whole team?', l: [36, 22, -2] },
+  { who: 'Marketing', ask: "Copy the competitor's AI feature.", l: [62, 22, 3] },
+  { who: 'IT', ask: 'Rebuild the website first?', l: [4, 66, -2] },
+  { who: 'Accounts', ask: 'Let AI send refunds on its own.', l: [32, 70, 2] },
+  { who: 'Exec', ask: 'Every language, by Friday.', l: [52, 76, -3] },
+];
+
+const stages = [
+  { name: 'Listen', text: 'Twelve asks, from the owner to the front desk. Only some of them belong with AI.' },
+  { name: 'Pick', text: 'Six repeat every day and have a clear right answer. The rest stay with people, or wait.' },
+  { name: 'Build', text: 'The AI drafts replies, sorts orders and makes calls, inside the tools the team already uses.' },
+  { name: 'Ship', text: 'Checks pass, a person approves, and it runs in draft mode before it goes live.' },
+  { name: 'Measure', text: 'Every ask comes back as a number. Sample numbers from a demo company.' },
+];
+
+const inbox = [
+  ['DR', 'Dana R.', 'Price for the 20L dry bag?', 'AI draft', 'ai'],
+  ['OK', 'Omar K.', 'Stove and fuel, what is the total?', 'AI draft', 'ai'],
+  ['PS', 'Priya S.', 'Refund for a torn tent', 'For a person', 'human'],
+  ['LM', 'Leo M.', 'Where is my order?', 'Tracking sent', 'tool'],
+  ['AP', 'Ana P.', 'Bulk price for 40 jackets', 'AI draft', 'ai'],
+];
+
+const orders = [
+  ['#10421', 'Payment failed', 'red'],
+  ['#10422', 'Ready to ship', 'green'],
+  ['#10423', 'Address missing', 'yellow'],
+  ['#10424', 'Ready to ship', 'green'],
+];
+
+const picked = notes.filter((n) => n.p);
 ---
 
 <section class="section why" id="why" aria-labelledby="why-title">
@@ -7,348 +64,722 @@ import { contributions } from '../content/profile';
     <div class="sec-head">
       <h2 id="why-title">AI writes the code. I decide what it should do, what counts as right, and what happens when it is wrong.</h2>
       <p>
-        Most companies know their process but not which parts AI can safely take on. I find those parts and ship the AI with
-        checks and a person in charge.
+        Most companies know their process but not which parts AI can safely take on. Scroll through one demo to see how I find
+        those parts and ship them.
       </p>
     </div>
-    <ol class="steps">
-      {
-        contributions.map((c, i) => (
-          <li class="step">
-            <div class={`viz viz-${i}`} aria-hidden="true">
-              {i === 0 && (
-                <div class="rows">
-                  <span class="row"><i></i><b>Answer price emails</b><em>AI</em></span>
-                  <span class="row"><i></i><b>Approve refunds</b></span>
-                  <span class="row"><i></i><b>Flag late orders</b><em>AI</em></span>
-                  <span class="row"><i></i><b>Calm an angry client</b></span>
-                </div>
-              )}
-              {i === 1 && (
-                <div class="checks">
-                  <span class="chk"><b>Price matches catalog</b><em>pass</em></span>
-                  <span class="chk"><b>Right customer</b><em>pass</em></span>
-                  <span class="chk human"><b>Person approves</b><em>signed</em></span>
-                </div>
-              )}
-              {i === 2 && (
-                <div class="limits">
-                  <span class="lim ok"><b>Orders</b><em>read</em></span>
-                  <span class="lim ok"><b>Email drafts</b><em>write</em></span>
-                  <span class="lim no">
-                    <b>Payroll</b>
-                    <svg viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
-                  </span>
-                </div>
-              )}
-              {i === 3 && (
-                <div class="prod">
-                  <span class="switch"><span class="lbl d">Draft</span><span class="knob"></span><span class="lbl l">Live</span></span>
-                  <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
-                    <path d="M0 30 L15 26 L30 28 L45 18 L60 20 L75 12 L90 14 L105 6 L120 8" />
-                  </svg>
-                </div>
+  </div>
+
+  <div class="story" data-story data-stage="4" style={`--n:${stages.length}`}>
+    <div class="pin">
+      <ol class="tabs">
+        {
+          stages.map((s, i) => (
+            <li>
+              <button type="button" data-go={i} aria-current={i === 4 ? 'step' : undefined}>
+                {s.name}
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="board s1 s2 s3 s4" data-board data-stage="4">
+        <div class="app" aria-hidden="true">
+          <div class="bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="title">Fieldnote Outdoor · demo company, sample numbers</span>
+            <span class="badge">
+              <span data-for="0">12 new asks</span>
+              <span data-for="1">6 that matter</span>
+              <span data-for="2">Building</span>
+              <span data-for="3">Live</span>
+              <span data-for="4">Measured</span>
+            </span>
+          </div>
+          <div class="body">
+            <div class="side">
+              <b>Fieldnote</b>
+              <span class="on">Inbox</span>
+              <span>Orders</span>
+              <span>Calls</span>
+              <span>Rules</span>
+            </div>
+            <div class="main">
+              <p class="h">Support inbox</p>
+              <ul class="mail">
+                {
+                  inbox.map(([ini, name, subj, chip, kind]) => (
+                    <li>
+                      <span class="av">{ini}</span>
+                      <span class="who">{name}</span>
+                      <span class="subj">{subj}</span>
+                      <span class="chip">
+                        <span class="pre">Waiting</span>
+                        <span class={`post ${kind}`}>{chip}</span>
+                      </span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div class="rail">
+              <div class="panel">
+                <p class="h">Orders</p>
+                <ul class="orders">
+                  {
+                    orders.map(([id, state, c]) => (
+                      <li class={c}>
+                        <i></i>
+                        <span>{id}</span>
+                        <em>
+                          <span class="pre">Unsorted</span>
+                          <span class="post">{state}</span>
+                        </em>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+              <div class="panel">
+                <p class="h">Calls today</p>
+                <p class="calls">
+                  <span class="pre">3 orders waiting on details</span>
+                  <span class="post"><b>AI caller</b> 14 done, 2 for a person</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="review">
+            <p class="rv-k">Change #31 · support assistant</p>
+            <p class="rv-t">Price replies, order colours, follow up calls</p>
+            <ul>
+              <li><i></i>Prices match the catalog<span>412 / 412</span></li>
+              <li><i></i>Rules checked by the support lead<span>signed</span></li>
+              <li><i></i>Draft mode, two weeks<span>passed</span></li>
+              <li><i></i>Refunds always go to a person<span>locked</span></li>
+            </ul>
+            <span class="rv-go">Live for the whole team</span>
+          </div>
+        </div>
+
+        <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {
+            picked.map((n) => {
+              const left = n.p![0] < 50;
+              const x1 = left ? n.p![0] + 15 : n.p![0];
+              const y1 = n.p![1] + 9;
+              return <path d={`M${x1} ${y1} L${n.to![0]} ${n.to![1]}`} />;
+            })
+          }
+        </svg>
+
+        {
+          notes.map((n) => (
+            <div
+              class={`note ${n.p ? 'picked' : 'noise'}`}
+              style={`--lx:${n.l[0]}%;--ly:${n.l[1]}%;--lr:${n.l[2]}deg;${n.p ? `--px:${n.p[0]}%;--py:${n.p[1]}%;--pr:${n.p[2]}deg;` : ''}`}
+            >
+              <span class="n-who">{n.who}</span>
+              <span class="n-ask">{n.ask}</span>
+              {n.result && (
+                <span class="n-res">
+                  <b>{n.result[0]}</b>
+                  {n.result[1]}
+                </span>
               )}
             </div>
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
-          </li>
-        ))
-      }
-    </ol>
+          ))
+        }
+      </div>
+
+      <p class="caption" aria-live="polite">
+        {
+          stages.map((s, i) => (
+            <span data-for={i}>
+              <b>{s.name}.</b> {s.text}
+            </span>
+          ))
+        }
+      </p>
+    </div>
   </div>
 </section>
 
-<style>
-  .steps {
-    list-style: none;
-    padding: 0;
-    margin: 3.4rem 0 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    position: relative;
-  }
-  /* A line joining the four steps, with a light that runs along it. */
-  .steps::before {
-    content: '';
-    position: absolute;
-    top: -18px;
-    left: 12.5%;
-    right: 12.5%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--line-2) 8%, var(--line-2) 92%, transparent);
-  }
-  .steps::after {
-    content: '';
-    position: absolute;
-    top: -19px;
-    left: 12.5%;
-    width: 60px;
-    height: 3px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
-    animation: run 5s linear infinite;
-  }
-  @keyframes run {
-    from { left: 12.5%; opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    to { left: calc(87.5% - 60px); opacity: 0; }
-  }
-  .step {
-    margin: 0;
-    padding: 16px 16px 20px;
-    background: var(--panel);
-    box-shadow: var(--shadow-card);
-    border-radius: var(--radius);
-    position: relative;
-  }
-  .step + .step {
-    margin-top: 0;
-  }
-  .step::before {
-    content: '';
-    position: absolute;
-    top: -23px;
-    left: calc(50% - 5px);
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--accent-2);
-  }
-  .step h3 {
-    font-size: 1.2rem;
-    margin: 18px 4px 6px;
-  }
-  .step p {
-    color: var(--muted);
-    font-size: 0.92rem;
-    margin: 0 4px;
-  }
+<script>
+  const story = document.querySelector<HTMLElement>('[data-story]');
+  const board = story?.querySelector<HTMLElement>('[data-board]');
+  const tabs = Array.from(story?.querySelectorAll<HTMLButtonElement>('[data-go]') ?? []);
 
-  .viz {
-    height: 132px;
-    border-radius: 12px;
-    background: var(--bg-2);
-    box-shadow: var(--hair);
-    padding: 12px;
+  if (story && board) {
+    const n = tabs.length;
+    let current = -1;
+
+    const set = (k: number) => {
+      if (k === current) return;
+      current = k;
+      board.dataset.stage = String(k);
+      story.dataset.stage = String(k);
+      for (let i = 1; i < n; i++) board.classList.toggle(`s${i}`, i <= k);
+      tabs.forEach((t, i) => (i === k ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current')));
+    };
+
+    // Progress through the tall story box, from its top reaching the pin
+    // position to its bottom leaving the screen, mapped onto the stages.
+    const range = () => {
+      const top = story.getBoundingClientRect().top + window.scrollY - 64;
+      return { top, span: story.offsetHeight - (window.innerHeight - 64) };
+    };
+    let ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const { top, span } = range();
+      const p = Math.min(0.999, Math.max(0, (window.scrollY - top) / span));
+      set(Math.floor(p * n));
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    tabs.forEach((t, i) =>
+      t.addEventListener('click', () => {
+        const { top, span } = range();
+        window.scrollTo({ top: top + ((i + 0.5) / n) * span });
+      }),
+    );
+  }
+</script>
+
+<style>
+  /* The tall box gives the scroll distance; the pin stays on screen. */
+  .story {
+    height: calc(var(--n) * 70vh + 100vh);
+    margin-top: 2rem;
+  }
+  .pin {
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    font-size: 0.74rem;
+    gap: 18px;
+    padding: 0 var(--gutter);
     overflow: hidden;
   }
-  .viz b {
+
+  .tabs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+  .tabs li {
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+  .tabs li + li::before {
+    content: '';
+    width: clamp(8px, 3vw, 36px);
+    height: 1px;
+    background: var(--line-2);
+  }
+  .tabs button {
+    font: inherit;
+    font-size: 0.88rem;
     font-weight: 500;
+    color: var(--faint);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: color 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
+  }
+  .tabs button:hover {
     color: var(--text);
+  }
+  .tabs button[aria-current] {
+    color: #1e1e2e;
+    background: linear-gradient(#e4e8f7, #c9d0ec);
+    box-shadow: 0 6px 16px -6px rgb(180 190 254 / 0.45);
+  }
+
+  .board {
+    position: relative;
+    width: min(1180px, 100%);
+    height: clamp(360px, 58vh, 520px);
+  }
+
+  /* The demo app. */
+  .app {
+    position: absolute;
+    inset: 0 16.5%;
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: var(--shadow-card), 0 30px 80px -30px rgb(0 0 0 / 0.6);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.74rem;
+    transition: opacity 500ms ease-out, filter 500ms ease-out;
+  }
+  .board:not(.s2) .app {
+    opacity: 0.5;
+    filter: saturate(0.4);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--faint);
+  }
+  .dots {
+    display: flex;
+    gap: 5px;
+  }
+  .dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--raised);
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .viz em {
-    font-style: normal;
+  .badge {
     font-family: var(--mono);
     font-size: 0.68rem;
-    margin-left: auto;
-    padding: 1px 6px;
-    border-radius: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: var(--bg);
+    background: var(--accent-2);
+    white-space: nowrap;
+  }
+  .board[data-stage='3'] .badge,
+  .board[data-stage='4'] .badge {
+    background: var(--ok);
+  }
+  .badge span,
+  .caption span {
+    display: none;
+  }
+  .story[data-stage='0'] .caption [data-for='0'],
+  .board[data-stage='0'] [data-for='0'],
+  .board[data-stage='1'] [data-for='1'],
+  .board[data-stage='2'] [data-for='2'],
+  .board[data-stage='3'] [data-for='3'],
+  .board[data-stage='4'] [data-for='4'],
+  .story[data-stage='1'] .caption [data-for='1'],
+  .story[data-stage='2'] .caption [data-for='2'],
+  .story[data-stage='3'] .caption [data-for='3'],
+  .story[data-stage='4'] .caption [data-for='4'] {
+    display: inline;
   }
 
-  /* 1. A scan picks the repeatable tasks out of a list. */
-  .rows,
-  .checks,
-  .limits {
+  .body {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 10px;
+    border-right: 1px solid var(--line);
+    color: var(--faint);
+  }
+  .side b {
+    color: var(--text);
+    font-weight: 600;
+    margin: 0 6px 8px;
+  }
+  .side span {
+    padding: 5px 8px;
+    border-radius: 7px;
+  }
+  .side .on {
+    color: var(--text);
+    background: rgb(255 255 255 / 0.05);
+  }
+  .main,
+  .rail {
+    padding: 12px;
+    min-width: 0;
+  }
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 1px solid var(--line);
+  }
+  .h {
+    margin: 0 0 8px;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.8rem;
+  }
+  .mail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mail li {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 22px 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .av {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.6rem;
+    background: var(--raised);
+    color: var(--muted);
+  }
+  .who {
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .subj {
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chip > span {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .chip .pre {
+    color: var(--faint);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .chip .ai {
+    color: var(--accent-2);
+    background: rgb(180 190 254 / 0.12);
+  }
+  .chip .human {
+    color: var(--human);
+    background: rgb(245 194 231 / 0.12);
+  }
+  .chip .tool {
+    color: var(--tool);
+    background: rgb(137 220 235 / 0.12);
+  }
+  /* Before Build the app shows its old state; from Build on, the new one. */
+  .post {
+    display: none;
+  }
+  .board.s2 .pre {
+    display: none;
+  }
+  .board.s2 .post {
+    display: inline;
+  }
+  .panel {
+    padding: 10px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.025);
+    box-shadow: var(--hair);
+  }
+  .orders {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
     gap: 6px;
   }
-  .row {
+  .orders li {
+    margin: 0;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 4px 8px;
-    border-radius: 7px;
-    background: rgb(255 255 255 / 0.03);
-    animation: pick 6s ease-in-out infinite;
-  }
-  .row i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #6c7086;
-    flex: none;
-  }
-  .row b {
     color: var(--muted);
   }
-  .row em {
-    color: var(--bg);
-    background: var(--accent-2);
-    opacity: 0;
-    animation: tag 6s ease-in-out infinite;
+  .orders i {
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: #585b70;
+    transition: background-color 400ms ease-out;
   }
-  .row:nth-child(2),
-  .row:nth-child(4) {
-    animation-name: skip;
-  }
-  .row:nth-child(1), .row:nth-child(1) em { animation-delay: 0.2s; }
-  .row:nth-child(2) { animation-delay: 0.7s; }
-  .row:nth-child(3), .row:nth-child(3) em { animation-delay: 1.2s; }
-  .row:nth-child(4) { animation-delay: 1.7s; }
-  @keyframes pick {
-    0%, 6% { box-shadow: none; }
-    10%, 85% { box-shadow: inset 0 0 0 1px rgb(180 190 254 / 0.45); background: rgb(180 190 254 / 0.08); }
-    100% { box-shadow: none; }
-  }
-  @keyframes skip {
-    0%, 6% { box-shadow: none; }
-    10% { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); }
-    18%, 100% { box-shadow: none; opacity: 0.55; }
-  }
-  @keyframes tag {
-    0%, 8% { opacity: 0; transform: translateX(6px); }
-    14%, 85% { opacity: 1; transform: none; }
-    100% { opacity: 0; }
-  }
-
-  /* 2. Checks pass one by one, then a person signs off. */
-  .chk {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    border-radius: 7px;
-    background: rgb(255 255 255 / 0.03);
-  }
-  .chk em {
-    color: var(--ok);
-    background: rgb(166 227 161 / 0.1);
-    opacity: 0;
-    animation: tag 6s ease-in-out infinite;
-  }
-  .chk:nth-child(2) em { animation-delay: 0.8s; }
-  .chk.human em {
-    color: var(--human);
-    background: rgb(245 194 231 / 0.1);
-    animation-delay: 1.8s;
-  }
-
-  /* 3. Two systems open, one locked. */
-  .lim {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    border-radius: 7px;
-    background: rgb(255 255 255 / 0.03);
-  }
-  .lim.ok {
-    box-shadow: inset 0 0 0 1px rgb(137 220 235 / 0.25);
-    animation: open 4s ease-in-out infinite;
-  }
-  .lim.ok:nth-child(2) { animation-delay: 0.6s; }
-  .lim.ok em {
-    color: var(--tool);
-    background: rgb(137 220 235 / 0.1);
-  }
-  .lim.no {
-    opacity: 0.5;
-  }
-  .lim.no b {
-    text-decoration: line-through;
-    text-decoration-color: #6c7086;
-  }
-  .lim.no svg {
+  .orders em {
     margin-left: auto;
-    color: var(--guard);
-  }
-  @keyframes open {
-    0%, 100% { box-shadow: inset 0 0 0 1px rgb(137 220 235 / 0.15); }
-    50% { box-shadow: inset 0 0 0 1px rgb(137 220 235 / 0.5), 0 0 14px -4px rgb(137 220 235 / 0.5); }
-  }
-
-  /* 4. A switch flips from draft to live and the chart climbs. */
-  .prod {
-    display: grid;
-    gap: 14px;
-    justify-items: center;
-  }
-  .switch {
-    position: relative;
-    display: inline-flex;
-    gap: 26px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.04);
-    box-shadow: var(--hair);
-    font-family: var(--mono);
-    font-size: 0.68rem;
-  }
-  .knob {
-    position: absolute;
-    top: 3px;
-    left: 4px;
-    width: 46px;
-    height: calc(100% - 6px);
-    border-radius: 999px;
-    background: rgb(249 226 175 / 0.18);
-    box-shadow: inset 0 0 0 1px rgb(249 226 175 / 0.4);
-    animation: flip 6s ease-in-out infinite;
-  }
-  .lbl {
-    position: relative;
-    z-index: 1;
+    font-style: normal;
+    font-size: 0.66rem;
     color: var(--faint);
   }
-  .lbl.d { animation: on-d 6s ease-in-out infinite; }
-  .lbl.l { animation: on-l 6s ease-in-out infinite; }
-  @keyframes flip {
-    0%, 35% { left: 4px; background: rgb(249 226 175 / 0.18); box-shadow: inset 0 0 0 1px rgb(249 226 175 / 0.4); }
-    45%, 90% { left: calc(100% - 46px); background: rgb(166 227 161 / 0.18); box-shadow: inset 0 0 0 1px rgb(166 227 161 / 0.45); }
-    100% { left: 4px; }
+  .board.s2 .orders .red i { background: #f38ba8; }
+  .board.s2 .orders .yellow i { background: var(--guard); }
+  .board.s2 .orders .green i { background: var(--ok); }
+  .board.s2 .orders .red em { color: #f38ba8; }
+  .calls {
+    margin: 0;
+    color: var(--muted);
   }
-  @keyframes on-d {
-    0%, 35%, 100% { color: var(--guard); }
-    45%, 90% { color: var(--faint); }
-  }
-  @keyframes on-l {
-    0%, 35%, 100% { color: var(--faint); }
-    45%, 90% { color: var(--ok); }
-  }
-  .spark {
-    width: 100%;
-    height: 40px;
-  }
-  .spark path {
-    fill: none;
-    stroke: var(--ok);
-    stroke-width: 1.6;
-    vector-effect: non-scaling-stroke;
-    stroke-dasharray: 200;
-    stroke-dashoffset: 200;
-    animation: draw 6s ease-in-out infinite;
-  }
-  @keyframes draw {
-    0%, 42% { stroke-dashoffset: 200; }
-    80%, 92% { stroke-dashoffset: 0; }
-    100% { stroke-dashoffset: 0; opacity: 0; }
+  .calls b {
+    color: var(--ok);
+    font-weight: 500;
+    margin-right: 4px;
   }
 
-  @media (max-width: 1000px) {
-    .steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: 2.6rem;
+  /* Ship: a review card over the app. */
+  .review {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(330px, 86%);
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 60px -16px rgb(0 0 0 / 0.7);
+    transform: translate(-50%, -44%) scale(0.96);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 350ms ease-out, transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    font-size: 0.8rem;
+  }
+  .board[data-stage='3'] .review {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  .rv-k {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--faint);
+  }
+  .rv-t {
+    margin: 2px 0 10px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .review ul {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+  }
+  .review li {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+  .review li i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2311111b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+    flex: none;
+  }
+  .review li span {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--faint);
+  }
+  .rv-go {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #11111b;
+    background: var(--ok);
+  }
+
+  /* Lines from each picked ask to the part of the app that answers it. */
+  .links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+  .links path {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 4;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transition: opacity 400ms ease-out 250ms;
+  }
+  .board.s2 .links path {
+    opacity: 0.6;
+  }
+
+  /* The asks, as paper notes. */
+  .note {
+    position: absolute;
+    left: var(--lx);
+    top: var(--ly);
+    width: 15%;
+    min-width: 150px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #e6e9f5;
+    color: #1e1e2e;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 10px 24px -10px rgb(0 0 0 / 0.7);
+    transform: rotate(var(--lr));
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition:
+      left 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      top 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      width 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 400ms ease-out;
+    z-index: 2;
+  }
+  .n-who {
+    font-size: 0.66rem;
+    color: #6c6f85;
+  }
+  .n-ask {
+    font-size: 0.8rem;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+  .n-res {
+    display: none;
+    font-size: 0.66rem;
+    color: #40a02b;
+    margin-top: 4px;
+  }
+  .n-res b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .board.s1 .picked {
+    left: var(--px);
+    top: var(--py);
+    transform: rotate(var(--pr));
+  }
+  .board.s1 .noise {
+    opacity: 0;
+    transform: translateY(-24px) rotate(var(--lr)) scale(0.92);
+    pointer-events: none;
+  }
+  .board.s4 .n-res {
+    display: block;
+  }
+
+  .caption {
+    margin: 0;
+    min-height: 3em;
+    max-width: 64ch;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .caption b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Phones: no room beside the app. Picked asks leave with the rest and come
+     back at the end in a grid over the dimmed app, showing their results. */
+  @media (max-width: 900px) {
+    .app {
+      inset: 0;
     }
-    .steps::before,
-    .steps::after,
-    .step::before {
+    .body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    }
+    .side {
+      display: none;
+    }
+    .note {
+      left: min(var(--lx), 66%);
+      min-width: 0;
+      width: 32%;
+      padding: 8px 10px;
+    }
+    .n-ask {
+      font-size: 0.72rem;
+    }
+    .links {
+      display: none;
+    }
+    .board.s1 .picked {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .board.s4 .app {
+      opacity: 0.3;
+    }
+    .board.s4 .picked {
+      opacity: 1;
+      width: 47%;
+      transform: rotate(var(--pr));
+    }
+    .board.s4 .note:nth-of-type(2) { left: 2%; top: 2%; }
+    .board.s4 .note:nth-of-type(3) { left: 51%; top: 2%; }
+    .board.s4 .note:nth-of-type(4) { left: 2%; top: 35%; }
+    .board.s4 .note:nth-of-type(5) { left: 51%; top: 35%; }
+    .board.s4 .note:nth-of-type(6) { left: 2%; top: 68%; }
+    .board.s4 .note:nth-of-type(7) { left: 51%; top: 68%; }
+    .board.s4 .n-ask {
       display: none;
     }
   }
-  @media (max-width: 600px) {
-    .steps {
+  @media (max-width: 560px) {
+    .mail li {
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+    }
+    .who {
+      display: none;
+    }
+    .body {
       grid-template-columns: 1fr;
+    }
+    .rail {
+      display: none;
+    }
+    .tabs button {
+      padding: 6px 9px;
+      font-size: 0.8rem;
     }
   }
 </style>
