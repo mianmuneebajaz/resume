@@ -24,10 +24,6 @@ export interface Profile {
   knowsAbout: string[];
 }
 
-export interface Contribution {
-  title: string;
-  body: string;
-}
 
 export interface CapabilityGroup {
   id: string;
