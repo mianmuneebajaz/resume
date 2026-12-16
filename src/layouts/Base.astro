@@ -70,6 +70,39 @@ const websiteLd = {
     <meta name="keywords" content={[profile.name, ...profile.alternateNames, profile.role, ...profile.focus].join(', ')} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="theme-color" content="#11111b" />
+    <!-- Sets the theme before first paint: the saved choice, else the system
+         setting. Without a saved choice it follows system changes live. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const mq = window.matchMedia('(prefers-color-scheme: light)');
+        const saved = () => {
+          try {
+            return localStorage.getItem('theme');
+          } catch {
+            return null;
+          }
+        };
+        const apply = (t) => {
+          root.dataset.theme = t;
+          meta?.setAttribute('content', t === 'light' ? '#eff1f5' : '#11111b');
+        };
+        apply(saved() ?? (mq.matches ? 'light' : 'dark'));
+        mq.addEventListener('change', (e) => {
+          if (saved()) return;
+          apply(e.matches ? 'light' : 'dark');
+          window.dispatchEvent(new Event('theme:change'));
+        });
+        window.setTheme = (t) => {
+          try {
+            localStorage.setItem('theme', t);
+          } catch {}
+          apply(t);
+          window.dispatchEvent(new Event('theme:change'));
+        };
+      })();
+    </script>
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content="profile" />

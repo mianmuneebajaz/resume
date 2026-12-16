@@ -63,7 +63,7 @@ const icons: Record<string, string> = {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(400px circle at 0 0, rgb(180 190 254 / 0.08), transparent 60%);
+    background: radial-gradient(400px circle at 0 0, rgb(var(--accent-2-rgb) / 0.08), transparent 60%);
     opacity: 0;
     transition: opacity 250ms ease-out;
     pointer-events: none;
@@ -79,8 +79,8 @@ const icons: Record<string, string> = {
     border-radius: 12px;
     margin-bottom: 18px;
     color: var(--accent-2);
-    background: linear-gradient(rgb(180 190 254 / 0.12), rgb(180 190 254 / 0.03));
-    box-shadow: inset 0 0 0 1px rgb(180 190 254 / 0.22);
+    background: linear-gradient(rgb(var(--accent-2-rgb) / 0.12), rgb(var(--accent-2-rgb) / 0.03));
+    box-shadow: inset 0 0 0 1px rgb(var(--accent-2-rgb) / 0.22);
   }
   .icon path {
     fill: none;
@@ -110,7 +110,7 @@ const icons: Record<string, string> = {
     border-radius: 999px;
     font-size: 0.8rem;
     color: var(--text);
-    background: rgb(255 255 255 / 0.04);
+    background: rgb(var(--ink) / 0.04);
     box-shadow: var(--hair);
   }
   @media (max-width: 1000px) {

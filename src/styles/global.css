@@ -1,37 +1,120 @@
-/* Global styles. Colour tokens are checked for at least 4.5:1 contrast on --bg.
-   Palette: Catppuccin Mocha. Type: Newsreader for headings, Inter for text,
-   Departure Mono for code and labels. */
+/* Global styles. Colour tokens are checked for at least 4.5:1 contrast on every
+   background surface of their theme. Palette: Catppuccin Mocha for dark and
+   Latte for light, with the Latte accents darkened where they fell short.
+   Type: Newsreader for headings, Inter for text, Departure Mono for code and
+   labels.
+
+   The theme lives on <html data-theme>. An inline script in Base.astro sets it
+   before first paint from the saved choice or the system setting. Tokens that
+   end in -rgb are bare channels for rgb(var(--x-rgb) / alpha). */
 @import '@fontsource-variable/inter/index.css';
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource/departure-mono/latin-400.css';
 
 :root {
   --bg: #11111b; /* crust */
+  --bg-rgb: 17 17 27;
   --bg-2: #181825; /* mantle */
   --panel: #1a1a29;
   --panel-2: #1e1e2e; /* base */
   --raised: #252538;
-  --line: rgb(255 255 255 / 0.063);
-  --line-2: rgb(255 255 255 / 0.12);
-  --hair: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  /* Translucent fills and lines are drawn in --ink, shadows in --shadow
+     scaled by --shade. */
+  --ink: 255 255 255;
+  --shadow: 0 0 0;
+  --shade: 1;
+  --line: rgb(var(--ink) / 0.063);
+  --line-2: rgb(var(--ink) / 0.12);
+  --hair: inset 0 0 0 1px rgb(var(--ink) / 0.05);
+  --node: #45475a; /* surface1 */
+  --track: #585b70; /* surface2 */
   --text: #cdd6f4;
+  --text-rgb: 205 214 244;
   --muted: #a6adc8;
   --faint: #9399b2;
   --accent: #89b4fa; /* blue */
+  --accent-rgb: 137 180 250;
   --accent-2: #b4befe; /* lavender */
+  --accent-2-rgb: 180 190 254;
   --model: #cba6f7;
   --tool: #89dceb;
+  --tool-rgb: 137 220 235;
   --guard: #f9e2af;
   --human: #f5c2e7;
+  --human-rgb: 245 194 231;
   --ok: #a6e3a1;
+  --ok-rgb: 166 227 161;
+  --red: #f38ba8;
+  --peach: #fab387;
+  /* Text on --ok and other light fills. */
+  --on-fill: #11111b;
+  --btn-fill: linear-gradient(#e4e8f7, #c9d0ec);
+  --btn-ink: #1e1e2e;
+  --btn-glow: rgb(180 190 254 / 0.35);
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2311111b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --note: #e6e9f5;
+  --note-ink: #1e1e2e;
+  --note-muted: #6c6f85;
+  --note-ok: #40a02b;
+  --cell-fill: linear-gradient(#1f1f30, #1a1a29 80%);
+  --showcase: conic-gradient(from 210deg, #1e1e2e, #3b4a8c, #b4befe 18%, #1e1e2e 30%, #262a4d 60%, #89b4fa 75%, #1e1e2e);
   --radius: 16px;
   --frame: 1180px;
   --gutter: clamp(16px, 4vw, 48px);
   --font: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --serif: 'Newsreader Variable', Newsreader, 'Iowan Old Style', Georgia, serif;
   --mono: 'Departure Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), var(--hair), 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 32px -12px rgb(0 0 0 / 0.4);
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), var(--hair), 0 1px 2px rgb(var(--shadow) / calc(0.2 * var(--shade))),
+    0 12px 32px -12px rgb(var(--shadow) / calc(0.4 * var(--shade)));
   color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #eff1f5; /* base */
+  --bg-rgb: 239 241 245;
+  --bg-2: #e6e9ef; /* mantle */
+  --panel: #f6f7fa;
+  --panel-2: #fafbfc;
+  --raised: #ffffff;
+  --ink: 76 79 105;
+  --shadow: 76 79 105;
+  --shade: 0.35;
+  --line: rgb(var(--ink) / 0.12);
+  --line-2: rgb(var(--ink) / 0.2);
+  --hair: inset 0 0 0 1px rgb(var(--ink) / 0.1);
+  --node: #bcc0cc; /* surface1 */
+  --track: #acb0be; /* surface2 */
+  --text: #4c4f69;
+  --text-rgb: 76 79 105;
+  --muted: #5c5f77;
+  --faint: #5f6278;
+  --accent: #1a56d6;
+  --accent-rgb: 26 86 214;
+  --accent-2: #4655c8;
+  --accent-2-rgb: 70 85 200;
+  --model: #7a2ee0;
+  --tool: #086c85;
+  --tool-rgb: 8 108 133;
+  --guard: #865400;
+  --human: #a42d85;
+  --human-rgb: 164 45 133;
+  --ok: #2a721b;
+  --ok-rgb: 42 114 27;
+  --red: #c00d33;
+  --peach: #fe640b;
+  --on-fill: #ffffff;
+  --btn-fill: linear-gradient(#4c4f69, #3c3f56);
+  --btn-ink: #ffffff;
+  --btn-glow: rgb(76 79 105 / 0.3);
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --note: #ffffff;
+  --note-ink: #4c4f69;
+  --note-muted: #5f6278;
+  --note-ok: #2a721b;
+  --cell-fill: linear-gradient(#f4f5f8, #eceef3 80%);
+  --showcase: conic-gradient(from 210deg, #dce0e8, #a5b4f5, #4655c8 18%, #dce0e8 30%, #c8cff0 60%, #1a56d6 75%, #dce0e8);
+  --shadow-card: var(--hair), 0 1px 2px rgb(var(--shadow) / 0.06), 0 12px 32px -12px rgb(var(--shadow) / 0.18);
+  color-scheme: light;
 }
 
 *,
@@ -91,7 +174,7 @@ svg {
 
 a {
   color: var(--accent);
-  text-decoration-color: rgb(137 180 250 / 0.4);
+  text-decoration-color: rgb(var(--accent-rgb) / 0.4);
   text-underline-offset: 3px;
   transition: color 150ms ease-out, text-decoration-color 150ms ease-out;
 }
@@ -108,7 +191,7 @@ a:hover {
 }
 
 ::selection {
-  background: rgb(180 190 254 / 0.3);
+  background: rgb(var(--accent-2-rgb) / 0.3);
 }
 
 h1,
@@ -177,8 +260,8 @@ kbd {
   height: 9px;
   transform: translateX(-50%);
   background:
-    radial-gradient(circle, #45475a 2.5px, transparent 3px) left center / 9px 9px no-repeat,
-    radial-gradient(circle, #45475a 2.5px, transparent 3px) right center / 9px 9px no-repeat;
+    radial-gradient(circle, var(--node) 2.5px, transparent 3px) left center / 9px 9px no-repeat,
+    radial-gradient(circle, var(--node) 2.5px, transparent 3px) right center / 9px 9px no-repeat;
   pointer-events: none;
 }
 
@@ -248,7 +331,7 @@ kbd {
   padding: 0.7em 1.1em;
   border-radius: 10px;
   border: 0;
-  background: rgb(255 255 255 / 0.03);
+  background: rgb(var(--ink) / 0.03);
   box-shadow: inset 0 0 0 1px var(--line-2);
   color: var(--text);
   font: inherit;
@@ -261,19 +344,19 @@ kbd {
 }
 
 .btn:hover {
-  background: rgb(255 255 255 / 0.07);
+  background: rgb(var(--ink) / 0.07);
   color: var(--text);
 }
 
 .btn.primary {
-  background: linear-gradient(#e4e8f7, #c9d0ec);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 16px -6px rgb(180 190 254 / 0.35);
-  color: #1e1e2e;
+  background: var(--btn-fill);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 2px rgb(var(--shadow) / calc(0.25 * var(--shade))), 0 6px 16px -6px var(--btn-glow);
+  color: var(--btn-ink);
 }
 
 .btn.primary:hover {
   filter: brightness(1.06);
-  color: #1e1e2e;
+  color: var(--btn-ink);
 }
 
 .tag {
@@ -282,7 +365,7 @@ kbd {
   font-size: 0.75rem;
   padding: 0.2em 0.6em;
   border-radius: 6px;
-  background: rgb(255 255 255 / 0.04);
+  background: rgb(var(--ink) / 0.04);
   box-shadow: var(--hair);
   color: var(--muted);
   white-space: nowrap;

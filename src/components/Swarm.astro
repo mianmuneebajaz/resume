@@ -21,7 +21,14 @@
   }
 
   function start(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, slots: HTMLElement[]) {
-    const COLORS = ['#b4befe', '#89b4fa', '#cdd6f4', '#fab387'];
+    // Theme tokens, read again whenever the theme changes.
+    const TOKENS = ['--accent-2', '--accent', '--text', '--peach'];
+    const palette = () => {
+      const cs = getComputedStyle(document.documentElement);
+      return TOKENS.map((t) => cs.getPropertyValue(t).trim());
+    };
+    let COLORS = palette();
+    window.addEventListener('theme:change', () => (COLORS = palette()));
     const WEIGHTS = [0.5, 0.3, 0.12, 0.08];
     type Shape = { key: string; pts: Float32Array };
     const shapes = new Map<HTMLElement, Shape>();

@@ -313,9 +313,9 @@ const picked = notes.filter((n) => n.p);
     color: var(--text);
   }
   .tabs button[aria-current] {
-    color: #1e1e2e;
-    background: linear-gradient(#e4e8f7, #c9d0ec);
-    box-shadow: 0 6px 16px -6px rgb(180 190 254 / 0.45);
+    color: var(--btn-ink);
+    background: var(--btn-fill);
+    box-shadow: 0 6px 16px -6px var(--btn-glow);
   }
 
   .board {
@@ -330,7 +330,7 @@ const picked = notes.filter((n) => n.p);
     inset: 0 16.5%;
     border-radius: 16px;
     background: var(--panel);
-    box-shadow: var(--shadow-card), 0 30px 80px -30px rgb(0 0 0 / 0.6);
+    box-shadow: var(--shadow-card), 0 30px 80px -30px rgb(var(--shadow) / calc(0.6 * var(--shade)));
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -421,7 +421,7 @@ const picked = notes.filter((n) => n.p);
   }
   .side .on {
     color: var(--text);
-    background: rgb(255 255 255 / 0.05);
+    background: rgb(var(--ink) / 0.05);
   }
   .main,
   .rail {
@@ -483,19 +483,19 @@ const picked = notes.filter((n) => n.p);
   }
   .chip .pre {
     color: var(--faint);
-    background: rgb(255 255 255 / 0.04);
+    background: rgb(var(--ink) / 0.04);
   }
   .chip .ai {
     color: var(--accent-2);
-    background: rgb(180 190 254 / 0.12);
+    background: rgb(var(--accent-2-rgb) / 0.12);
   }
   .chip .human {
     color: var(--human);
-    background: rgb(245 194 231 / 0.12);
+    background: rgb(var(--human-rgb) / 0.12);
   }
   .chip .tool {
     color: var(--tool);
-    background: rgb(137 220 235 / 0.12);
+    background: rgb(var(--tool-rgb) / 0.12);
   }
   /* Before Build the app shows its old state; from Build on, the new one. */
   .post {
@@ -510,7 +510,7 @@ const picked = notes.filter((n) => n.p);
   .panel {
     padding: 10px;
     border-radius: 10px;
-    background: rgb(255 255 255 / 0.025);
+    background: rgb(var(--ink) / 0.025);
     box-shadow: var(--hair);
   }
   .orders {
@@ -531,7 +531,7 @@ const picked = notes.filter((n) => n.p);
     width: 3px;
     height: 14px;
     border-radius: 2px;
-    background: #585b70;
+    background: var(--track);
     transition: background-color 400ms ease-out;
   }
   .orders em {
@@ -540,10 +540,10 @@ const picked = notes.filter((n) => n.p);
     font-size: 0.66rem;
     color: var(--faint);
   }
-  .board.s2 .orders .red i { background: #f38ba8; }
+  .board.s2 .orders .red i { background: var(--red); }
   .board.s2 .orders .yellow i { background: var(--guard); }
   .board.s2 .orders .green i { background: var(--ok); }
-  .board.s2 .orders .red em { color: #f38ba8; }
+  .board.s2 .orders .red em { color: var(--red); }
   .calls {
     margin: 0;
     color: var(--muted);
@@ -563,7 +563,7 @@ const picked = notes.filter((n) => n.p);
     padding: 16px 18px;
     border-radius: 14px;
     background: var(--raised);
-    box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 60px -16px rgb(0 0 0 / 0.7);
+    box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 60px -16px rgb(var(--shadow) / calc(0.7 * var(--shade)));
     transform: translate(-50%, -44%) scale(0.96);
     opacity: 0;
     pointer-events: none;
@@ -603,7 +603,7 @@ const picked = notes.filter((n) => n.p);
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2311111b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+    background: var(--ok) var(--check-icon) center / 12px no-repeat;
     flex: none;
   }
   .review li span {
@@ -617,7 +617,7 @@ const picked = notes.filter((n) => n.p);
     padding: 6px 12px;
     border-radius: 999px;
     font-weight: 600;
-    color: #11111b;
+    color: var(--on-fill);
     background: var(--ok);
   }
 
@@ -653,9 +653,9 @@ const picked = notes.filter((n) => n.p);
     min-width: 150px;
     padding: 10px 12px;
     border-radius: 6px;
-    background: #e6e9f5;
-    color: #1e1e2e;
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 10px 24px -10px rgb(0 0 0 / 0.7);
+    background: var(--note);
+    color: var(--note-ink);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 10px 24px -10px rgb(var(--shadow) / calc(0.7 * var(--shade)));
     transform: rotate(var(--lr));
     display: flex;
     flex-direction: column;
@@ -670,7 +670,7 @@ const picked = notes.filter((n) => n.p);
   }
   .n-who {
     font-size: 0.66rem;
-    color: #6c6f85;
+    color: var(--note-muted);
   }
   .n-ask {
     font-size: 0.8rem;
@@ -680,7 +680,7 @@ const picked = notes.filter((n) => n.p);
   .n-res {
     display: none;
     font-size: 0.66rem;
-    color: #40a02b;
+    color: var(--note-ok);
     margin-top: 4px;
   }
   .n-res b {
