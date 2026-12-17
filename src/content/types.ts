@@ -18,6 +18,8 @@ export interface Profile {
   location: string;
   email: string;
   linkedin: string;
+  /** Number in international format, digits only after the plus. */
+  whatsapp: string;
   github: string;
   siteUrl: string;
   description: string;

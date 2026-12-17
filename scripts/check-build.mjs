@@ -14,7 +14,9 @@ must(/<form[^>]*name="contact"[^>]*data-netlify="true"/.test(html), 'Netlify for
 must(html.includes('netlify-honeypot="bot-field"') && html.includes('name="bot-field"'), 'honeypot missing');
 must(html.includes('name="form-name" value="contact"'), 'form-name input missing');
 must(html.includes('"@type":"Person"'), 'Person JSON-LD missing');
-must(!/\+92|3081694965|tel:/.test(html), 'phone number found');
+// The WhatsApp number is published on purpose. Any other number, or a tel: link, fails.
+const whatsapp = /\+92 310 6480200|wa\.me\/923106480200/g;
+must(!/\+92|3081694965|tel:/.test(html.replace(whatsapp, '')), 'phone number found');
 must(!/relocat|visa|work authori[sz]ation|sponsorship/i.test(html), 'relocation or work authorization text found');
 // Internal tools are described by features only. Naming the assistants that
 // connect to Anyway (Claude Code, Codex) is allowed; model ids are not.

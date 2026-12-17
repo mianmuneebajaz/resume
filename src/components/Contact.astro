@@ -1,5 +1,7 @@
 ---
 import { profile } from '../content/profile';
+// +923106480200 shows as +92 310 6480200.
+const waDisplay = profile.whatsapp.replace(/^\+92(\d{3})(\d{7})$/, '+92 $1 $2');
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -10,10 +12,14 @@ import { profile } from '../content/profile';
       </div>
       <h2 id="contact-title">Have a project like these, or a role to fill?</h2>
       <p class="contact-note">I take on AI projects for businesses and I'm open to applied AI lead and AI solutions architect roles.</p>
+      <p class="contact-note">Use the form, or message me on LinkedIn or WhatsApp if you prefer.</p>
       <ul class="links">
-        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-        <li><a href={profile.linkedin} rel="noopener me">linkedin.com/in/muneebajaz</a></li>
-        <li><a href={profile.github} rel="noopener me">github.com/mianmuneebajaz</a></li>
+        <li><span class="l-kind">Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><span class="l-kind">LinkedIn</span><a href={profile.linkedin} rel="noopener me">linkedin.com/in/muneebajaz</a></li>
+        <li>
+          <span class="l-kind">WhatsApp</span><a href={`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`} rel="noopener">{waDisplay}</a>
+        </li>
+        <li><span class="l-kind">GitHub</span><a href={profile.github} rel="noopener me">github.com/mianmuneebajaz</a></li>
       </ul>
       <div class="zones" data-zones>
         <p class="z-note">Based in Lahore. I work with US teams.</p>
@@ -183,6 +189,14 @@ import { profile } from '../content/profile';
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
     margin: 0;
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .l-kind {
+    flex: 0 0 5.5rem;
+    font-size: 0.85rem;
+    color: var(--faint);
   }
   .form {
     padding: 32px;
