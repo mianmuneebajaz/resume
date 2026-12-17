@@ -11,6 +11,7 @@ export const profile: Profile = {
   location: 'Lahore, Pakistan',
   email: 'mianmuneebajaz@gmail.com',
   linkedin: 'https://www.linkedin.com/in/muneebajaz/',
+  whatsapp: '+923106480200',
   github: 'https://github.com/mianmuneebajaz',
   siteUrl: 'https://mianmuneebajaz.com/',
   description:
