@@ -9,6 +9,27 @@ const icons: Record<string, string> = {
   discovery: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 20 20',
   production: 'M4 5h16v5H4zM4 14h16v5H4zM7.5 7.5h.01M7.5 16.5h.01',
 };
+
+// Each card opens on a small stage that acts out what the card promises.
+const steps = ['Read the request', 'Look up the order', 'Draft the reply'];
+const systems = ['Orders', 'Tickets', 'Catalog', 'Docs'];
+const checks = ['Prices match the catalog', 'No promise we cannot keep'];
+const flow = [
+  { t: 'Inbox', d: 'staff' },
+  { t: 'Sort', d: 'AI' },
+  { t: 'Check', d: 'AI' },
+  { t: 'Decide', d: 'staff' },
+];
+const log = [
+  { k: 'build', v: 'ok' },
+  { k: 'tests', v: '142 passed' },
+  { k: 'evals', v: '98% pass' },
+  { k: 'deploy', v: 'live on AWS' },
+];
+// Fixed positions so the dots do not shift between builds.
+const dots = [
+  [12, 22], [28, 78], [44, 14], [63, 86], [81, 30], [92, 70], [8, 58], [71, 12],
+];
 ---
 
 <section class="section caps" id="capabilities" aria-labelledby="caps-title">
@@ -17,17 +38,105 @@ const icons: Record<string, string> = {
     <div class="grid">
       {
         capabilities.map((c) => (
-          <article class="cap" aria-labelledby={`cap-${c.id}`}>
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22"><path d={icons[c.id]} /></svg>
-            </span>
-            <h3 id={`cap-${c.id}`}>{c.title}</h3>
-            <p class="outcome">{c.outcome}</p>
-            <ul class="chips">
-              {c.items.map((it) => (
-                <li>{it}</li>
-              ))}
-            </ul>
+          <article class={`cap cap-${c.id}`} aria-labelledby={`cap-${c.id}`}>
+            <div class="cap-in">
+              <div class="stage" data-cap-stage aria-hidden="true">
+                {dots.map(([x, y], i) => (
+                  <span class="dot" style={`left:${x}%;top:${y}%;--d:${i * 0.7}s`} />
+                ))}
+
+                {c.id === 'agents' && (
+                  <div class="mock steps">
+                    {steps.map((s, i) => (
+                      <p class="step" style={`--i:${i}`}>
+                        <span class="tick" />
+                        {s}
+                      </p>
+                    ))}
+                    <p class="step ask" style="--i:3">
+                      <span class="tick" />
+                      Refund over limit, asking you
+                    </p>
+                  </div>
+                )}
+
+                {c.id === 'tools' && (
+                  <div class="mock hub">
+                    <svg class="wires" viewBox="0 0 300 150" preserveAspectRatio="none">
+                      <path d="M150 75 L58 34" />
+                      <path d="M150 75 L242 34" />
+                      <path d="M150 75 L58 116" />
+                      <path d="M150 75 L242 116" />
+                    </svg>
+                    {systems.map((s, i) => (
+                      <span class={`sys s${i}`} style={`--i:${i}`}>
+                        {s}
+                      </span>
+                    ))}
+                    <span class="orb">
+                      <svg viewBox="0 0 24 24" width="22" height="22">
+                        <path d={icons.agents} />
+                      </svg>
+                    </span>
+                  </div>
+                )}
+
+                {c.id === 'evals' && (
+                  <div class="mock gate">
+                    <p class="draft-line">
+                      <span>Draft reply</span>
+                      <b class="verdict">Pass</b>
+                    </p>
+                    {checks.map((t, i) => (
+                      <p class="check" style={`--i:${i}`}>
+                        <span class="tick" />
+                        {t}
+                      </p>
+                    ))}
+                    <div class="bar">
+                      <span />
+                    </div>
+                  </div>
+                )}
+
+                {c.id === 'discovery' && (
+                  <div class="mock flow">
+                    {flow.map((f, i) => (
+                      <>
+                        {i > 0 && <span class="arrow" />}
+                        <div class={`box ${f.d === 'AI' ? 'ai' : ''}`} style={`--i:${i}`}>
+                          <b>{f.t}</b>
+                          <span>{f.d === 'AI' ? 'AI' : 'Staff'}</span>
+                        </div>
+                      </>
+                    ))}
+                  </div>
+                )}
+
+                {c.id === 'production' && (
+                  <div class="mock term">
+                    <p class="cmd">
+                      <span class="pr">$</span> npm run release
+                    </p>
+                    {log.map((l, i) => (
+                      <p class="out" style={`--i:${i}`}>
+                        <span class="k">{l.k}</span>
+                        <span class="v">{l.v}</span>
+                      </p>
+                    ))}
+                  </div>
+                )}
+
+              </div>
+
+              <h3 id={`cap-${c.id}`}>{c.title}</h3>
+              <p class="outcome">{c.outcome}</p>
+              <ul class="chips">
+                {c.items.map((it) => (
+                  <li>{it}</li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))
       }
@@ -35,73 +144,521 @@ const icons: Record<string, string> = {
   </div>
 </section>
 
+<script>
+  // Stage animations run only while the card is on screen.
+  const stages = document.querySelectorAll<HTMLElement>('[data-cap-stage]');
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)),
+    { threshold: 0.3 },
+  );
+  stages.forEach((s) => io.observe(s));
+</script>
+
 <style>
   .grid {
     margin-top: 2.6rem;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
   }
+
+  /* The card is two layers: a 1px gradient rim that is brighter at the top,
+     and the body inside it with a soft light falling from the top edge. */
   .cap {
+    --rim-top: rgb(var(--ink) / 0.16);
+    --rim-bottom: rgb(var(--ink) / 0.03);
+    --glow: rgb(var(--ink) / 0.07);
     grid-column: span 2;
-    padding: 24px;
-    border-radius: var(--radius);
-    background: var(--panel);
-    box-shadow: var(--shadow-card);
+    position: relative;
+    padding: 1px;
+    border-radius: 24px;
+    background: linear-gradient(var(--rim-top), var(--rim-bottom));
+    box-shadow: 0 4px 32px rgb(var(--shadow) / calc(0.25 * var(--shade)));
+    transition:
+      transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 300ms ease-out;
   }
   .cap:nth-child(4),
   .cap:nth-child(5) {
     grid-column: span 3;
   }
-  .cap {
-    position: relative;
-    overflow: hidden;
-    transition: box-shadow 200ms ease-out;
+  .cap-in {
+    height: 100%;
+    padding: 18px 18px 28px;
+    border-radius: 23px;
+    background:
+      radial-gradient(50% 32% at 50% 0%, var(--glow), transparent 100%),
+      var(--panel);
+    text-align: center;
   }
-  /* A soft light in the corner on hover. */
-  .cap::after {
+  .cap:hover {
+    transform: translateY(-3px);
+    --rim-top: rgb(var(--accent-2-rgb) / 0.45);
+    box-shadow: 0 18px 48px -12px rgb(var(--accent-2-rgb) / calc(0.25 * var(--shade) + 0.05));
+  }
+
+  /* The inset stage: darker than the card, a faint grid that fades out
+     towards the edges, and a few dots that twinkle. */
+  .stage {
+    position: relative;
+    height: 172px;
+    margin-bottom: 24px;
+    border-radius: 17px;
+    overflow: hidden;
+    background: radial-gradient(60% 70% at 50% 50%, var(--panel-2), var(--bg) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--ink) / 0.07),
+      inset 0 1px 0 rgb(var(--ink) / 0.06);
+    display: grid;
+    place-items: center;
+  }
+  .stage::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(400px circle at 0 0, rgb(var(--accent-2-rgb) / 0.08), transparent 60%);
-    opacity: 0;
-    transition: opacity 250ms ease-out;
+    background-image:
+      linear-gradient(rgb(var(--ink) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--ink) / 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: center;
+    mask-image: radial-gradient(55% 60% at 50% 50%, #000, transparent);
     pointer-events: none;
   }
-  .cap:hover::after {
-    opacity: 1;
+  .stage::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 180px;
+    height: 120px;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(var(--accent-2-rgb) / 0.14), transparent);
+    pointer-events: none;
   }
-  .icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-    color: var(--accent-2);
-    background: linear-gradient(rgb(var(--accent-2-rgb) / 0.12), rgb(var(--accent-2-rgb) / 0.03));
-    box-shadow: inset 0 0 0 1px rgb(var(--accent-2-rgb) / 0.22);
+  :root[data-theme='light'] .stage {
+    background: radial-gradient(60% 70% at 50% 50%, #ffffff, var(--bg-2) 100%);
   }
-  .icon path {
+  .dot {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgb(var(--ink) / 0.45);
+    opacity: 0.4;
+  }
+  .play .dot {
+    animation: cap-twinkle 4s ease-in-out var(--d) infinite;
+  }
+  @keyframes cap-twinkle {
+    50% {
+      opacity: 1;
+      transform: translateY(-6px);
+    }
+  }
+
+  .mock {
+    position: relative;
+    z-index: 1;
+    font-size: 0.78rem;
+    text-align: left;
+  }
+  .mock p {
+    margin: 0;
+  }
+  .orb path {
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.6;
+    stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+
+  /* Small rounded rows shared by the step and check lists. */
+  .step,
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    color: var(--text);
+    background: rgb(var(--ink) / 0.04);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.08);
+  }
+  .tick {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--track);
+  }
+
+  /* 1. Steps tick off one by one, then the agent stops and asks. */
+  .steps {
+    display: grid;
+    gap: 6px;
+    width: min(240px, 80%);
+  }
+  .play .step {
+    animation: cap-step-in 7s ease-out calc(var(--i) * 0.9s) infinite both;
+  }
+  .play .step .tick {
+    animation: cap-tick-on 7s ease-out calc(var(--i) * 0.9s + 0.35s) infinite both;
+  }
+  .ask {
+    color: var(--human);
+    background: rgb(var(--human-rgb) / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(var(--human-rgb) / 0.3);
+  }
+  .ask .tick {
+    box-shadow: inset 0 0 0 1.5px var(--human);
+  }
+  .play .ask .tick {
+    animation: cap-ping 1.4s ease-out 3.4s infinite;
+  }
+  @keyframes cap-step-in {
+    0% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    8%,
+    88% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes cap-tick-on {
+    0% {
+      background: transparent;
+    }
+    6%,
+    86% {
+      background: var(--ok) var(--check-icon) center / 11px no-repeat;
+      box-shadow: none;
+    }
+  }
+  @keyframes cap-ping {
+    0% {
+      box-shadow:
+        inset 0 0 0 1.5px var(--human),
+        0 0 0 0 rgb(var(--human-rgb) / 0.6);
+    }
+    100% {
+      box-shadow:
+        inset 0 0 0 1.5px var(--human),
+        0 0 0 8px rgb(var(--human-rgb) / 0);
+    }
+  }
+
+  /* 2. A hub with pulses running out to the systems it uses. */
+  .hub {
+    position: absolute;
+    inset: 0;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .wires path {
+    fill: none;
+    stroke: rgb(var(--ink) / 0.18);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+    vector-effect: non-scaling-stroke;
+  }
+  .play .wires path {
+    animation: cap-flow 1.2s linear infinite;
+  }
+  @keyframes cap-flow {
+    to {
+      stroke-dashoffset: -14;
+    }
+  }
+  .orb {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    color: var(--btn-ink);
+    background: var(--btn-fill);
+    box-shadow:
+      0 0 0 6px rgb(var(--accent-2-rgb) / 0.1),
+      0 0 32px var(--btn-glow);
+  }
+  .play .orb {
+    animation: cap-breathe 3s ease-in-out infinite;
+  }
+  @keyframes cap-breathe {
+    50% {
+      box-shadow:
+        0 0 0 10px rgb(var(--accent-2-rgb) / 0.06),
+        0 0 44px var(--btn-glow);
+    }
+  }
+  .sys {
+    position: absolute;
+    translate: -50% -50%;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--tool);
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px rgb(var(--tool-rgb) / 0.3);
+  }
+  .s0 {
+    left: 19%;
+    top: 23%;
+  }
+  .s1 {
+    left: 81%;
+    top: 23%;
+  }
+  .s2 {
+    left: 19%;
+    top: 77%;
+  }
+  .s3 {
+    left: 81%;
+    top: 77%;
+  }
+  .play .sys {
+    animation: cap-lit 4s ease-in-out calc(var(--i) * 1s) infinite;
+  }
+  @keyframes cap-lit {
+    0%,
+    30%,
+    100% {
+      box-shadow: inset 0 0 0 1px rgb(var(--tool-rgb) / 0.3);
+    }
+    12% {
+      box-shadow:
+        inset 0 0 0 1px rgb(var(--tool-rgb) / 0.8),
+        0 0 16px rgb(var(--tool-rgb) / 0.35);
+    }
+  }
+
+  /* 3. Two checks pass, the bar fills and the draft gets its verdict. */
+  .gate {
+    display: grid;
+    gap: 6px;
+    width: min(250px, 82%);
+  }
+  .draft-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--faint);
+    padding: 0 2px 2px;
+  }
+  .verdict {
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: var(--on-fill);
+    background: var(--ok);
+  }
+  .bar {
+    height: 4px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: rgb(var(--ink) / 0.08);
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: var(--ok);
+    transform-origin: left;
+  }
+  .play .check .tick {
+    animation: cap-tick-on 6s ease-out calc(var(--i) * 1s + 0.6s) infinite both;
+  }
+  .play .bar span {
+    animation: cap-fill 6s ease-out infinite both;
+  }
+  .play .verdict {
+    animation: cap-verdict 6s ease-out infinite both;
+  }
+  @keyframes cap-fill {
+    0% {
+      transform: scaleX(0);
+    }
+    38%,
+    90% {
+      transform: scaleX(1);
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  @keyframes cap-verdict {
+    0%,
+    36% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    44%,
+    90% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* 4. A process map with a light sweeping across the steps AI can take. */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .box {
+    display: grid;
+    gap: 2px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.1);
+  }
+  .box b {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .box span {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+  .box.ai {
+    box-shadow: inset 0 0 0 1px rgb(var(--accent-2-rgb) / 0.45);
+  }
+  .box.ai span {
+    color: var(--accent-2);
+  }
+  .arrow {
+    width: 18px;
+    height: 1px;
+    background: rgb(var(--ink) / 0.25);
+    position: relative;
+  }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    border: 3.5px solid transparent;
+    border-left: 5px solid rgb(var(--ink) / 0.25);
+    border-right: 0;
+  }
+  .play .box {
+    animation: cap-scan 5s ease-in-out calc(var(--i) * 0.6s) infinite;
+  }
+  @keyframes cap-scan {
+    0%,
+    24%,
+    100% {
+      transform: none;
+    }
+    10% {
+      transform: translateY(-4px);
+    }
+  }
+  .play .box.ai {
+    animation-name: cap-scan-ai;
+  }
+  @keyframes cap-scan-ai {
+    0%,
+    24%,
+    100% {
+      transform: none;
+    }
+    10% {
+      transform: translateY(-4px);
+      box-shadow:
+        inset 0 0 0 1px rgb(var(--accent-2-rgb) / 0.8),
+        0 8px 24px -6px rgb(var(--accent-2-rgb) / 0.45);
+    }
+  }
+
+  /* 5. A release log that writes itself out line by line. */
+  .term {
+    width: min(330px, 84%);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    line-height: 1.75;
+    background: rgb(var(--bg-rgb) / 0.7);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.1);
+  }
+  :root[data-theme='light'] .term {
+    background: #ffffff;
+  }
+  .cmd {
+    color: var(--text);
+  }
+  .pr {
+    color: var(--accent-2);
+  }
+  .out {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .out .k {
+    color: var(--faint);
+  }
+  .out .v {
+    color: var(--ok);
+  }
+  .play .out {
+    animation: cap-line-in 7s steps(1) calc(var(--i) * 0.7s + 0.4s) infinite both;
+  }
+  @keyframes cap-line-in {
+    0% {
+      opacity: 0;
+    }
+    2%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
   .cap h3 {
-    margin-bottom: 0.35em;
+    margin: 0 0 0.35em;
   }
   .outcome {
     color: var(--muted);
     font-size: 0.95rem;
+    max-width: 38ch;
+    margin-inline: auto;
   }
   .chips {
     list-style: none;
-    padding: 0;
+    padding: 0 6px;
     margin: 0;
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 6px;
   }
   .chips li {
@@ -113,6 +670,7 @@ const icons: Record<string, string> = {
     background: rgb(var(--ink) / 0.04);
     box-shadow: var(--hair);
   }
+
   @media (max-width: 1000px) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -132,6 +690,36 @@ const icons: Record<string, string> = {
     }
     .cap:nth-child(5) {
       grid-column: span 1;
+    }
+    .flow {
+      gap: 4px;
+    }
+    .box {
+      padding: 7px 8px;
+    }
+    .arrow {
+      width: 10px;
+    }
+  }
+
+  /* Without motion, every stage shows its finished state. */
+  @media (prefers-reduced-motion: reduce) {
+    .cap,
+    .cap:hover {
+      transform: none;
+    }
+    .stage *,
+    .play * {
+      animation: none !important;
+    }
+    .step .tick,
+    .check .tick {
+      background: var(--ok) var(--check-icon) center / 11px no-repeat;
+      box-shadow: none;
+    }
+    .ask .tick {
+      background: none;
+      box-shadow: inset 0 0 0 1.5px var(--human);
     }
   }
 </style>
