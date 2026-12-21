@@ -33,7 +33,6 @@ const waDisplay = profile.whatsapp.replace(/^\+92(\d{3})(\d{7})$/, '+92 $1 $2');
               <li class={home ? 'home' : ''} data-tz={tz}>
                 <span class="z-city">{city}</span>
                 <span class="z-time" data-time>--:--</span>
-                <span class="z-state" data-state></span>
               </li>
             ))
           }
@@ -73,19 +72,18 @@ const waDisplay = profile.whatsapp.replace(/^\+92(\d{3})(\d{7})$/, '+92 $1 $2');
 </section>
 
 <script>
-  // Live local time in each city, with a working hours hint (9:00 to 18:00).
+  // Live local time in each city.
   const zones = Array.from(document.querySelectorAll<HTMLElement>('[data-zones] [data-tz]'));
   const tick = () => {
     const now = new Date();
     for (const z of zones) {
       const tz = z.dataset.tz!;
-      const time = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
-      const hour = Number(time.slice(0, 2));
-      const on = hour >= 9 && hour < 18;
-      z.querySelector('[data-time]')!.textContent = time;
-      const st = z.querySelector<HTMLElement>('[data-state]')!;
-      st.textContent = on ? 'working hours' : 'after hours';
-      st.classList.toggle('on', on);
+      z.querySelector('[data-time]')!.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(now);
     }
   };
   if (zones.length) {
@@ -164,17 +162,6 @@ const waDisplay = profile.whatsapp.replace(/^\+92(\d{3})(\d{7})$/, '+92 $1 $2');
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-  }
-  .z-state {
-    font-family: var(--mono);
-    font-size: 0.66rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--faint);
-  }
-  .z-state.on {
-    color: var(--ok);
   }
   .contact-note {
     color: var(--muted);
